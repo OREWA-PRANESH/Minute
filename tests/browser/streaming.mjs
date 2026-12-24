@@ -1,0 +1,166 @@
+// YouTube and Netflix page structure, and everything the card does.
+import assert from 'node:assert/strict';
+import { cards, checks, launch, serve, shots, sleep, until, waitWord } from './lib.mjs';
+
+const { browser, worker, close } = await launch();
+const t = checks('streaming');
+const youtube = `<title>(3) The Siege of Winter - Episode 4 - YouTube</title><style>body{margin:0;background:#0f0f0f}#movie_player{position:relative;width:1280px;height:720px}#movie_player:fullscreen{width:100vw;height:100vh}video{width:100%;height:100%;object-fit:cover}
+.ytp-caption-window-container{position:absolute;inset:0;pointer-events:none}.caption-window{position:absolute;bottom:6%;width:100%;text-align:center;font:26px sans-serif;color:#fff}.ytp-caption-segment{background:rgb(8 8 8/.75);padding:2px 8px}</style>
+<div id="movie_player"><video src="/v.webm" autoplay loop muted></video><div class="ytp-caption-window-container"></div></div>
+<script>window.playerClicks=0;window.keys=0;movie_player.addEventListener('click',()=>playerClicks++);document.addEventListener('click',()=>playerClicks++);document.addEventListener('keydown',()=>keys++);
+window.say=(...rows)=>{document.querySelector('.ytp-caption-window-container').innerHTML='<div class="caption-window"><span class="captions-text">'+rows.map(r=>'<span class="caption-visual-line" style="display:block"><span class="ytp-caption-segment">'+r+'</span></span>').join('')+'</span></div>'}</script>`;
+const netflix = `<title>Netflix</title><style>body{margin:0;background:#000}video{width:1280px;height:720px}.player-timedtext{position:absolute;inset:0;pointer-events:none}.player-timedtext-text-container{position:absolute;bottom:10%;width:100%;text-align:center;color:#fff;font:28px sans-serif}</style>
+<div class="watch-video"><video src="/v.webm" autoplay loop muted></video><div class="player-timedtext"></div><div data-uia="video-title">Dark Harbor</div></div>
+<script>window.say=(...rows)=>{document.querySelector('.player-timedtext').innerHTML='<div class="player-timedtext-text-container"><span style="display:block">'+rows.map(r=>'<span>'+r+'</span>').join('<br>')+'</span></div>'}</script>`;
+
+const page = await browser.newPage();
+await serve(page, { 'www.youtube.com/watch': youtube, 'www.netflix.com/watch/1': netflix });
+const errors = [];
+page.on('pageerror', (e) => errors.push(e.message));
+await page.goto('https://www.youtube.com/watch?v=x');
+await page.bringToFront();
+await until(() => page.evaluate(() => document.querySelector('video').currentTime > 0), 'video plays');
+const say = (...rows) => page.evaluate((r) => window.say(...r), rows);
+const stored = (key) => worker.evaluate((k) => chrome.storage.local.get(k).then((v) => v[k]), key);
+const click = (word, cls) => page.evaluate((w, c) => { const card = [...document.querySelector('[data-minute-overlay]').shadowRoot.querySelectorAll('.card')].find((x) => x.innerText.includes(w)); const r = card.querySelector(c).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, word, cls).then(([x, y]) => page.mouse.click(x, y));
+
+await sleep(900);
+await t.step('YouTube: explains a hard word across two rows', async () => {
+  await say('I have always loathed', 'the winters in this place.');
+  const c = await waitWord(page, 'loathe');
+  assert.equal(c.def, 'To hate someone or something very strongly.');
+  assert.equal((await cards(page)).length, 1);
+  await page.screenshot({ path: `${shots}/youtube.png` });
+  return `${Math.round(c.w)}x${Math.round(c.h)}px on 1280x720 (${((c.w * c.h) / (1280 * 720) * 100).toFixed(1)}% of the picture)`;
+});
+await t.step('speed from subtitle change to card', async () => {
+  const times = [];
+  for (const [line, word] of [['That was a preposterous thing to say.', 'preposterous'], ['He is such a sycophant, you know.', 'sycophant'], ['It was a heinous thing to do.', 'heinous'], ['We need to thwart them now.', 'thwart'], ['She gave me an ominous look.', 'ominous']]) {
+    times.push(await page.evaluate((l, w) => new Promise((done) => {
+      const start = performance.now();
+      window.say(l);
+      const poll = () => { const h = document.querySelector('[data-minute-overlay]'); [...h.shadowRoot.querySelectorAll('.word')].some((x) => x.textContent === w) ? done(performance.now() - start) : setTimeout(poll, 1); };
+      poll();
+    }), line, word));
+    await sleep(60);
+  }
+  assert.ok(Math.max(...times) < 250, times.join());
+  return times.map((x) => `${x.toFixed(0)}ms`).join(', ');
+});
+await t.step('never shows more than two words at once', async () => { assert.equal((await cards(page)).length, 2); });
+await t.step('Save stores the word with its line and title; the player gets no click', async () => {
+  await click('ominous', '.save');
+  const w = await until(() => stored('w:ominous'), 'saved word');
+  assert.equal(w.status, 'saved'); assert.equal(w.line, 'She gave me an ominous look.'); assert.equal(w.source, 'The Siege of Winter - Episode 4');
+  assert.equal(await page.evaluate(() => window.playerClicks), 0);
+  assert.equal((await cards(page)).find((c) => c.word === 'ominous').saved, true);
+  await page.screenshot({ path: `${shots}/saved.png`, clip: { x: 880, y: 0, width: 400, height: 240 } });
+});
+await t.step('Know it, then Undo, puts everything back', async () => {
+  const before = (await stored('settings'))?.level ?? 5000;
+  await click('thwart', '.know');
+  await until(async () => (await stored('w:thwart'))?.status === 'known', 'known word');
+  await click('thwart', '.undo');
+  await until(async () => !(await stored('w:thwart')), 'undone');
+  assert.equal((await stored('settings')).level, before);
+});
+await t.step('cards leave by themselves, but stay while paused', async () => {
+  await page.mouse.move(100, 400);
+  await page.evaluate(() => document.querySelector('video').pause());
+  await sleep(500);
+  const n = (await cards(page)).length;
+  await sleep(8000);
+  assert.equal((await cards(page)).length, n); assert.ok(n > 0);
+  await page.evaluate(() => document.querySelector('video').play());
+  await until(async () => (await cards(page)).length === 0, 'cards gone', 9000);
+});
+await t.step('does not repeat a word it just explained', async () => {
+  await say('What an ominous and preposterous idea.');
+  await sleep(700);
+  assert.deepEqual(await cards(page), []);
+});
+await t.step('Alt+K and Alt+S work without reaching the player', async () => {
+  await say('You insolent child.');
+  await waitWord(page, 'insolent');
+  const keys = await page.evaluate(() => window.keys);
+  await page.keyboard.down('Alt'); await page.keyboard.press('KeyK'); await page.keyboard.up('Alt');
+  await until(async () => (await stored('w:insolent'))?.status === 'known', 'marked known');
+  assert.ok((await page.evaluate(() => window.keys)) - keys <= 1); // only Alt itself
+});
+await t.step('shows in player fullscreen', async () => {
+  await page.evaluate(() => document.getElementById('movie_player').requestFullscreen());
+  await until(() => page.evaluate(() => !!document.fullscreenElement), 'fullscreen');
+  await say('A frivolous complaint, my lord.');
+  const c = await waitWord(page, 'frivolous');
+  const hit = await page.evaluate((x, y) => document.elementFromPoint(x, y)?.hasAttribute('data-minute-overlay'), c.x + 10, c.y + 10);
+  assert.equal(hit, true);
+  await page.screenshot({ path: `${shots}/fullscreen.png` });
+  await click('frivolous', '.save');
+  await until(() => stored('w:frivolous'), 'saved in fullscreen');
+  assert.equal(await page.evaluate(() => window.playerClicks), 0);
+  await page.evaluate(() => document.exitFullscreen());
+});
+await t.step('shows when the video element itself is fullscreen, even if it enters later', async () => {
+  await say('His penchant for lying is known.');
+  await waitWord(page, 'penchant');
+  await page.evaluate(() => document.querySelector('video').requestFullscreen());
+  await until(() => page.evaluate(() => document.fullscreenElement?.tagName === 'VIDEO'), 'fullscreen');
+  await sleep(400);
+  const image = { path: `${shots}/video-fullscreen.png`, clip: { x: 900, y: 0, width: 380, height: 200 } };
+  const withCard = await page.screenshot(image);
+  await page.keyboard.down('Alt'); await page.keyboard.press('KeyS'); await page.keyboard.up('Alt');
+  await until(() => stored('w:penchant'), 'saved by keyboard');
+  await page.evaluate(() => { document.querySelector('[data-minute-overlay]').style.opacity = 0; }); await sleep(150);
+  assert.ok(!Buffer.from(withCard).equals(Buffer.from(await page.screenshot({ clip: image.clip })))); // it really was drawn on top
+  await page.evaluate(() => { document.querySelector('[data-minute-overlay]').style.opacity = ''; return document.exitFullscreen(); });
+  await sleep(400);
+});
+await t.step('dragging moves the card and is remembered', async () => {
+  await say('Such an audacious plan.');
+  const c = await waitWord(page, 'audacious');
+  await page.mouse.move(c.x + 20, c.y + c.h - 8); await page.mouse.down();
+  await page.mouse.move(300, 400, { steps: 5 }); await page.mouse.move(40, 690, { steps: 5 }); await page.mouse.up();
+  const s = await until(async () => { const v = await stored('settings'); return v?.x < 0.1 && v; }, 'position saved');
+  assert.ok(s.y > 0.9);
+  await sleep(300);
+  const after = (await cards(page))[0];
+  assert.ok(after.x < 60 && after.y > 500 && after.y + after.h <= 720, JSON.stringify(after));
+});
+await t.step('turning Minute off hides it, on brings it back', async () => {
+  const set = (enabled) => worker.evaluate(async (e) => { const { settings } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, enabled: e } }); }, enabled);
+  await set(false); await sleep(200);
+  await say('Her tenacious spirit never fades.'); await sleep(600);
+  assert.deepEqual(await cards(page), []);
+  await set(true);
+  await waitWord(page, 'tenacious');
+});
+await t.step('Netflix: explains words and records the show title', async () => {
+  await page.goto('https://www.netflix.com/watch/1');
+  await until(() => page.evaluate(() => document.querySelector('video').currentTime > 0), 'video plays');
+  await sleep(900);
+  await say('The prognosis is not good,', 'I am afraid.');
+  await waitWord(page, 'prognosis');
+  await click('prognosis', '.save');
+  assert.equal((await until(() => stored('w:prognosis'), 'saved')).source, 'Dark Harbor');
+});
+await t.step('a newer copy takes over on a page that is already open, as after an update', async () => {
+  await worker.evaluate(async () => {
+    const [tab] = await chrome.tabs.query({ url: 'https://www.netflix.com/*' });
+    const add = () => chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['content.js'] });
+    await Promise.all([add(), add()]);
+  });
+  await sleep(900);
+  await say('Such an egregious mistake.');
+  await waitWord(page, 'egregious');
+  assert.equal(await page.evaluate(() => document.querySelectorAll('[data-minute-overlay]').length), 1);
+});
+await t.step('wakes up after Chrome puts the extension to sleep', async () => {
+  await worker.close(); await sleep(500);
+  const start = Date.now();
+  await say('He is a recalcitrant boy.');
+  await waitWord(page, 'recalcitrant');
+  return `${Date.now() - start}ms`;
+});
+await t.step('no page errors', async () => assert.deepEqual(errors, []));
+await close();
+t.end();

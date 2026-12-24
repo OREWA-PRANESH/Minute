@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Minute: my vocabulary</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="page.css">
+<style>
+  body { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
+  aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 30px; padding: 26px 16px 20px; background: var(--panel); }
+  aside .logo { padding: 0 10px; }
+  nav { display: grid; gap: 3px; }
+  nav a { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--dim); }
+  nav a:hover { background: var(--raised); color: var(--ink); }
+  nav a[aria-current] { background: var(--raised); color: var(--ink); }
+  nav a span { font-variant-numeric: tabular-nums; font-weight: 500; }
+  .level { margin-top: auto; padding: 16px; border-radius: 12px; background: var(--raised); display: grid; gap: 4px; }
+  .level b { font: 700 26px/1.1 var(--display); }
+  .gauge { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 10px; }
+  .gauge i { height: 6px; border-radius: 3px; background: #3a4158; }
+  .gauge i.on { background: var(--sub); }
+  .level button { background: #2a3044; padding: 8px; }
+  .level button:hover { background: #363d55; }
+
+  .banner { position: relative; height: 200px; overflow: hidden; display: flex; align-items: flex-end; padding: 0 clamp(20px, 4vw, 48px) 26px; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 12 20 / .97), rgb(10 12 20 / .9) 34%, rgb(10 12 20 / .1) 72%); }
+  .banner > div { position: relative; z-index: 1; }
+  .banner h1 { font-size: 46px; font-weight: 800; letter-spacing: -.03em; }
+  .banner p { margin-top: 6px; color: #dcdfe9; }
+  main { padding: 26px clamp(20px, 4vw, 48px) 64px; max-width: 1240px; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+  .tools input { flex: 1 1 200px; }
+  #list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  #list > li { display: flex; flex-direction: column; background: var(--panel); border-radius: 14px; padding: 20px; min-width: 0; }
+  #list h3 { font-size: 25px; overflow-wrap: anywhere; }
+  #list .pos { font: 500 14px/1 "Hanken", sans-serif; letter-spacing: 0; color: var(--dim); margin-left: 8px; }
+  #list .def { margin-top: 8px; font-size: 16px; }
+  #list .line { margin-top: 16px; line-height: 1.85; font-size: 14.5px; }
+  #list .from { margin-top: 8px; font-size: 13.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list .from a:not(:hover) { text-decoration: none; }
+  #list .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 18px; }
+  #list .acts button { padding: 7px 12px; font-size: 14px; }
+  .empty { max-width: 46ch; padding: 44px 0; }
+  .empty h2 { font-size: 28px; }
+  .empty p { margin-top: 10px; color: var(--dim); font-size: 16px; }
+
+  #settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 20px 40px; align-items: start; }
+  .set > * { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .set > :first-child { padding-top: 4px; }
+  .set > * > :first-child { font-weight: 600; min-width: 0; }
+  .set > * > :last-child { flex: none; }
+  .preview { position: sticky; top: 24px; }
+  .preview .screen { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; }
+  #preview-card { position: absolute; top: 12px; right: 12px; }
+  .preview .screen .line { position: absolute; inset: auto 0 16px; text-align: center; font-size: 15px; }
+  .preview p.dim { margin-top: 12px; font-size: 14px; }
+  .fine { margin-top: 34px; color: var(--dim); font-size: 14px; display: grid; gap: 8px; max-width: 70ch; }
+
+  #toast { position: fixed; left: 50%; bottom: 26px; translate: -50% 0; z-index: 5; background: var(--ink); color: var(--night); font-weight: 500; padding: 12px 18px; border-radius: 11px; display: flex; gap: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / .5); }
+  #toast button { background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 1060px) { #settings { grid-template-columns: 1fr; } .preview { position: static; order: -1; max-width: 460px; } }
+  @media (max-width: 460px) { .set > * { flex-wrap: wrap; } }
+  @media (max-width: 760px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    aside { position: static; height: auto; gap: 14px; padding: 16px; }
+    nav { grid-template-columns: repeat(3, 1fr); } nav a { justify-content: center; gap: 7px; padding: 9px 6px; }
+    .level { display: none; } .banner { height: 140px; } .banner h1 { font-size: 34px; }
+    #list { grid-template-columns: 1fr; }
+  }
+</style>
+<body>
+<aside>
+  <span class="logo"><img src="icons/128.png" alt="">Minute</span>
+  <nav aria-label="Pages"><a href="#saved">Saved <span id="n-saved"></span></a><a href="#known">Known <span id="n-known"></span></a><a href="#settings">Settings</a></nav>
+  <div class="level"><span class="dim">You know about</span><b id="level"></b><span id="level-name" class="dim"></span><div id="gauge" class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="check">Check again</button></div>
+</aside>
+<div>
+  <div class="banner"><canvas id="scene" class="scene" aria-hidden="true"></canvas><div><h1 id="title"></h1><p id="intro"></p></div></div>
+  <main>
+    <section id="words">
+      <div class="tools">
+        <input id="filter" type="search" placeholder="Search words, meanings or shows" aria-label="Search words, meanings or shows">
+        <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="az">A to Z</option><option value="hard">Rarest first</option></select>
+        <button id="export">Export CSV</button>
+      </div>
+      <ul id="list"></ul>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+    <section id="settings" hidden>
+      <div class="set">
+        <div><span id="l-amount">Words to explain</span><div class="choice" role="radiogroup" aria-labelledby="l-amount"><label><input type="radio" name="amount" value="fewer">Fewer</label><label><input type="radio" name="amount" value="balanced">Balanced</label><label><input type="radio" name="amount" value="more">More</label></div></div>
+        <div><span id="l-max">Most words on screen at once</span><div class="choice" role="radiogroup" aria-labelledby="l-max"><label><input type="radio" name="maxCards" value="1">1</label><label><input type="radio" name="maxCards" value="2">2</label><label><input type="radio" name="maxCards" value="3">3</label></div></div>
+        <div><span id="l-sec">Keep each word on screen for</span><div class="choice" role="radiogroup" aria-labelledby="l-sec"><label><input type="radio" name="seconds" value="4">4 s</label><label><input type="radio" name="seconds" value="7">7 s</label><label><input type="radio" name="seconds" value="12">12 s</label></div></div>
+        <div><span id="l-scale">Card size</span><div class="choice" role="radiogroup" aria-labelledby="l-scale"><label><input type="radio" name="scale" value="0.85">Small</label><label><input type="radio" name="scale" value="1">Medium</label><label><input type="radio" name="scale" value="1.25">Large</label></div></div>
+        <div><span id="l-shade">Card background</span><div class="choice" role="radiogroup" aria-labelledby="l-shade"><label><input type="radio" name="shade" value="light">Clearer</label><label><input type="radio" name="shade" value="medium">Medium</label><label><input type="radio" name="shade" value="dark">Darker</label></div></div>
+        <div><span>Card position</span><button id="corner">Move back to the top right</button></div>
+        <label><span>Work on all other video sites too</span><input id="sites" class="switch" type="checkbox"></label>
+      </div>
+      <div class="preview"><div class="screen"><canvas id="preview-scene" class="scene" aria-hidden="true"></canvas><div id="preview-card"></div><p class="line"><span class="subtitle">What a <mark>preposterous</mark>, <mark>audacious</mark>, <mark>futile</mark> plan.</span></p></div>
+        <p class="dim">Cards stay while the video is paused or the pointer is on them. Alt+S saves the newest word, Alt+K marks it as known.</p></div>
+      <div class="fine"><p>Your words and subtitles stay on this computer.</p><p>Some meanings come from <a href="data/WORDNET-LICENSE.txt">WordNet, © Princeton University</a>.</p></div>
+    </section>
+  </main>
+</div>
+<div id="toast" role="status" hidden></div>
+<script src="library.js"></script>
+</body>
+</html>

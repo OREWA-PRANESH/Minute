@@ -1,0 +1,237 @@
+import css from './overlay.css';
+import { cardFontSize, fillCard, make, SHADES } from '../shared/card.ts';
+import type { Card, Settings, Status } from '../shared/types.ts';
+
+interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean }
+
+export interface OverlayEvents {
+  mark(card: Card, status: Status | null, line: string): void;
+  moved(x: number, y: number): void;
+}
+
+const TICK = 200;
+const MARGIN = 14;
+
+/** The small see-through card. It lives in the browser's top layer, so it also shows in fullscreen. */
+export class Overlay {
+  private host = document.createElement('div');
+  private stack = document.createElement('div');
+  private items: Item[] = [];
+  private timer = 0;
+  private hovering = false;
+  private dragging = false;
+  private video: HTMLVideoElement | null = null;
+  private settings: Settings;
+  private events: OverlayEvents;
+
+  constructor(settings: Settings, events: OverlayEvents) {
+    this.settings = settings;
+    this.events = events;
+    this.host.setAttribute('popover', 'manual');
+    this.host.setAttribute('data-minute-overlay', '');
+    const root = this.host.attachShadow({ mode: 'open' });
+    const sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    root.adoptedStyleSheets = [sheet];
+    this.stack.className = 'stack';
+    root.append(this.stack);
+
+    // Keep clicks and keys on the card away from the player underneath.
+    for (const type of ['click', 'dblclick', 'mousedown', 'mouseup', 'pointerdown', 'pointerup', 'touchstart', 'touchend', 'contextmenu', 'wheel', 'keydown', 'keyup']) {
+      this.host.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
+    }
+    this.host.addEventListener('pointerenter', () => { this.hovering = true; });
+    this.host.addEventListener('pointerleave', () => { this.hovering = false; });
+    this.stack.addEventListener('mousedown', (e) => e.preventDefault()); // the player keeps keyboard focus
+    this.stack.addEventListener('pointerdown', (e) => this.startDrag(e));
+    document.addEventListener('fullscreenchange', this.raise);
+    window.addEventListener('resize', this.place);
+  }
+
+  setVideo(video: HTMLVideoElement | null) {
+    if (video === this.video) return;
+    this.video = video;
+    this.clear();
+  }
+
+  setSettings(settings: Settings) { this.settings = settings; this.place(); }
+
+  /** Shows words from a new line. Words already on screen just stay a little longer. */
+  show(cards: Card[], line: string) {
+    if (!this.video) return;
+    const { maxCards, seconds } = this.settings;
+    for (const card of cards.slice(0, maxCards)) {
+      const same = this.items.find((i) => i.card.word === card.word && !i.done);
+      if (same) { same.left = seconds * 1000; continue; }
+      const item: Item = { card, line, el: document.createElement('div'), left: seconds * 1000, done: false };
+      this.render(item);
+      this.items.unshift(item);
+      this.stack.prepend(item.el);
+    }
+    // Never cover more of the picture than asked for; the word under the pointer stays.
+    while (this.items.length > maxCards) {
+      const oldest = this.items.findLastIndex((i) => !i.el.matches(':hover'));
+      this.remove(this.items[oldest < 0 ? this.items.length - 1 : oldest], true);
+    }
+    this.open();
+  }
+
+  /** The newest word on screen, for keyboard shortcuts. */
+  markLatest(status: Status): boolean {
+    const item = this.items.find((i) => !i.done);
+    if (!item) return false;
+    this.mark(item, status);
+    return true;
+  }
+
+  get visible() { return this.items.length > 0; }
+
+  clear() {
+    for (const i of [...this.items]) this.remove(i, true);
+    this.close();
+  }
+
+  destroy() {
+    this.clear();
+    document.removeEventListener('fullscreenchange', this.raise);
+    window.removeEventListener('resize', this.place);
+    this.host.remove();
+  }
+
+  private render(item: Item) {
+    const { card, el } = item;
+    if (item.done) {
+      const row = make('div', 'done');
+      const undo = make('button', 'undo', 'Undo');
+      undo.addEventListener('click', () => { item.done = false; item.left = this.settings.seconds * 1000; this.events.mark(card, card.saved ? 'saved' : null, item.line); this.render(item); });
+      row.append(make('span', '', `You know “${card.word}”`), undo);
+      el.className = 'card';
+      el.replaceChildren(row);
+      return;
+    }
+    const { save, know } = fillCard(el, card);
+    save.title = card.saved ? 'Remove from my vocabulary' : 'Add to my vocabulary (Alt+S)';
+    know.title = 'I know this word, stop showing it (Alt+K)';
+    save.dataset.key = 'Alt+S';
+    know.dataset.key = 'Alt+K';
+    save.addEventListener('click', () => this.mark(item, 'saved'));
+    know.addEventListener('click', () => this.mark(item, 'known'));
+  }
+
+  private mark(item: Item, status: Status) {
+    if (status === 'saved') {
+      item.card = { ...item.card, saved: !item.card.saved };
+      item.left = Math.max(item.left, 2500);
+      this.events.mark(item.card, item.card.saved ? 'saved' : null, item.line);
+    } else {
+      item.done = true;
+      item.left = 2500;
+      this.events.mark(item.card, 'known', item.line);
+    }
+    this.render(item);
+    this.place();
+  }
+
+  private remove(item: Item, now = false) {
+    const at = this.items.indexOf(item);
+    if (at < 0) return;
+    this.items.splice(at, 1);
+    const finish = () => { item.el.remove(); if (!this.items.length && !this.stack.childElementCount) this.close(); };
+    if (now) return finish();
+    item.el.classList.add('leaving');
+    setTimeout(finish, 260);
+  }
+
+  private tick = () => {
+    // Paused or pointing at the card: take your time reading.
+    if (!this.hovering && !this.dragging && !this.video?.paused) {
+      for (const i of [...this.items]) if ((i.left -= TICK) <= 0) this.remove(i);
+    }
+    this.place();
+  };
+
+  private open() {
+    this.settle();
+    if (!this.host.matches(':popover-open')) this.host.showPopover();
+    if (!this.timer) this.timer = window.setInterval(this.tick, TICK);
+    this.place();
+  }
+
+  private close() {
+    clearInterval(this.timer);
+    this.timer = 0;
+    this.hovering = false;
+    if (this.host.isConnected && this.host.matches(':popover-open')) this.host.hidePopover();
+  }
+
+  /**
+   * In fullscreen, the browser ignores clicks on anything outside the fullscreen element,
+   * so the card has to live inside it. A bare <video> cannot hold it: there the card is
+   * still visible on top, and shows its keyboard shortcuts instead.
+   */
+  private settle() {
+    let full = document.fullscreenElement;
+    while (full?.shadowRoot?.fullscreenElement) full = full.shadowRoot.fullscreenElement;
+    const bare = full instanceof HTMLVideoElement;
+    const home = !full || bare ? document.documentElement : full.shadowRoot ?? full;
+    if (this.host.parentNode !== home) home.append(this.host);
+    this.stack.classList.toggle('keys', bare);
+  }
+
+  /** Whatever enters the top layer last is on top, so step back in after fullscreen changes. */
+  private raise = () => {
+    if (!this.timer) return;
+    if (this.host.matches(':popover-open')) this.host.hidePopover();
+    this.settle();
+    this.host.showPopover();
+    this.place();
+  };
+
+  private area() {
+    const r = this.video!.getBoundingClientRect();
+    const left = Math.max(0, r.left), top = Math.max(0, r.top);
+    return { left, top, width: Math.min(innerWidth, r.right) - left, height: Math.min(innerHeight, r.bottom) - top };
+  }
+
+  private place = () => {
+    if (!this.video || !this.timer || this.dragging) return;
+    const a = this.area();
+    this.host.style.visibility = a.width < 200 || a.height < 110 ? 'hidden' : 'visible'; // scrolled away
+    this.host.style.fontSize = cardFontSize(a.width, this.settings.scale);
+    this.host.style.setProperty('--shade', String(SHADES[this.settings.shade]));
+    const { offsetWidth: w, offsetHeight: h } = this.host;
+    const freeX = Math.max(0, a.width - w - MARGIN * 2), freeY = Math.max(0, a.height - h - MARGIN * 2);
+    this.host.style.left = `${a.left + MARGIN + freeX * this.settings.x}px`;
+    this.host.style.top = `${a.top + MARGIN + freeY * this.settings.y}px`;
+  };
+
+  private startDrag(e: PointerEvent) {
+    if (e.button !== 0 || (e.target as Element).closest('button')) return;
+    const box = this.host.getBoundingClientRect();
+    const dx = e.clientX - box.left, dy = e.clientY - box.top;
+    const a = this.area();
+    this.dragging = true;
+    this.stack.classList.add('dragging');
+    this.stack.setPointerCapture(e.pointerId);
+    const freeX = Math.max(1, a.width - box.width - MARGIN * 2), freeY = Math.max(1, a.height - box.height - MARGIN * 2);
+    const at = (ev: PointerEvent) => ({
+      x: Math.min(1, Math.max(0, (ev.clientX - dx - a.left - MARGIN) / freeX)),
+      y: Math.min(1, Math.max(0, (ev.clientY - dy - a.top - MARGIN) / freeY)),
+    });
+    const move = (ev: PointerEvent) => {
+      const p = at(ev);
+      this.settings = { ...this.settings, ...p };
+      this.host.style.left = `${a.left + MARGIN + freeX * p.x}px`;
+      this.host.style.top = `${a.top + MARGIN + freeY * p.y}px`;
+    };
+    const end = () => {
+      this.stack.removeEventListener('pointermove', move);
+      this.stack.removeEventListener('lostpointercapture', end);
+      this.dragging = false;
+      this.stack.classList.remove('dragging');
+      this.events.moved(this.settings.x, this.settings.y);
+    };
+    this.stack.addEventListener('pointermove', move);
+    this.stack.addEventListener('lostpointercapture', end);
+  }
+}

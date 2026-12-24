@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Minute</title>
+<link rel="stylesheet" href="page.css">
+<style>
+  body { width: 348px; }
+  header { position: relative; height: 92px; padding: 0 18px 14px; display: flex; align-items: flex-end; justify-content: space-between; }
+  header::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgb(10 12 20 / .62), rgb(10 12 20 / .25)); }
+  header > :not(canvas) { position: relative; z-index: 2; }
+  header label { display: flex; align-items: center; gap: 9px; font-weight: 600; }
+  main { padding: 16px 18px 18px; display: grid; gap: 16px; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .group { display: grid; gap: 8px; }
+  .group > .name { font-weight: 600; }
+  #sites-row { font-weight: 600; }
+  form { display: flex; gap: 8px; }
+  form input { flex: 1; }
+  .found { background: var(--panel); border-radius: 12px; padding: 14px; display: grid; gap: 6px; }
+  .found .row { align-items: baseline; }
+  .found .word { font: 700 21px/1.2 var(--display); }
+  .found button { padding: 6px 12px; }
+  .found .dim { font-size: 14px; }
+  #library { padding: 12px; font-size: 16px; }
+  #check { padding: 6px; }
+</style>
+<body>
+<header><canvas id="scene" class="scene" aria-hidden="true"></canvas><span class="logo"><img src="icons/128.png" alt="">Minute</span><label><span id="onoff"></span><input id="enabled" class="switch" type="checkbox" aria-label="Explain words"></label></header>
+<main>
+  <div class="group"><p id="status" role="status" class="dim"></p>
+  <label id="sites-row" class="row" hidden><span>Work on all video sites</span><input id="sites" class="switch" type="checkbox"></label></div>
+  <div class="group" role="radiogroup" aria-labelledby="amount-label"><span id="amount-label" class="name">Words to explain</span>
+    <div class="choice"><label><input type="radio" name="amount" value="fewer">Fewer</label><label><input type="radio" name="amount" value="balanced">Balanced</label><label><input type="radio" name="amount" value="more">More</label></div>
+  </div>
+  <div class="group">
+    <form id="search"><input id="query" type="search" placeholder="Look up any word" aria-label="Look up any word" autocomplete="off" spellcheck="false"><button>Look up</button></form>
+    <div id="result" aria-live="polite"></div>
+  </div>
+  <div class="group"><button id="library" class="main"></button><button id="check" class="quiet"></button></div>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

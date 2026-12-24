@@ -1,0 +1,37 @@
+{
+  "name": "minute",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Chrome extension that explains difficult subtitle words in a small see-through card",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/OREWA-PRANESH/Minute.git"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "data": "node scripts/build-data.mjs",
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.mjs",
+    "test:browser": "node tests/browser/run.mjs",
+    "screenshots": "node scripts/build-screenshots.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@types/chrome": "^0.3.10",
+    "esbuild": "^0.28.2",
+    "plyr": "^3.8.5",
+    "puppeteer-core": "^26.3.0",
+    "shaka-player": "^5.4.0",
+    "subtlex-word-frequencies": "^2.0.0",
+    "typescript": "^7.1.2",
+    "video.js": "^8.24.2",
+    "wink-lexicon": "^2.2.0",
+    "wordnet-db": "^3.1.14"
+  }
+}

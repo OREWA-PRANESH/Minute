@@ -1,0 +1,1571 @@
+# word, part of speech (n noun, v verb, a adjective, r adverb, x other), meaning in one plain sentence.
+# These are shown before the dictionary's own meanings. Add or change lines, then run: npm run data && npm run build
+abandon v to leave someone or something and never come back
+abduct v to take someone away by force
+abolish v to officially end a law or system
+abomination n something so terrible that it causes disgust
+abrupt a sudden and unexpected, or rude and short in speech
+absence n the state of not being present
+absolute a complete and total, with no doubt or limit
+absurd a so silly or unreasonable that it is hard to believe
+accidentally r by mistake, without planning to
+accompany v to go somewhere with someone
+accomplice n a person who helps someone commit a crime
+accomplish v to succeed in doing something difficult
+accurate a correct in every detail
+accusation n a statement saying that someone did something wrong
+accustomed a used to something because you have done it often
+acknowledge v to admit that something is true, or to show you have noticed someone
+acquaintance n someone you know a little but who is not a close friend
+acquire v to get or buy something
+adamant a refusing to change your opinion or decision
+addict n a person who cannot stop taking a drug or doing something
+adept a very skilled at something
+adjourn v to stop a meeting or court case for a time
+adjust v to change something slightly so that it works or fits better
+adopt v to legally take someone else's child as your own, or to start using an idea
+adorable a very cute and easy to love
+adore v to love someone or something very much
+adversary n an enemy or opponent
+affection n a gentle feeling of love or liking
+agenda n a list of things to discuss, or a secret aim
+agitated a nervous, upset and unable to stay calm
+agony n extreme pain or suffering
+ailing a ill or in a bad condition
+aisle n a long passage between rows of seats or shelves
+alas x said to show sadness or regret
+albeit x even though; although
+alibi n proof that someone was elsewhere when a crime happened
+alike a very similar to each other
+allege v to say someone did something wrong without yet proving it
+alleged a said to be true, but not yet proved
+alluring a attractive in an exciting and mysterious way
+alongside x next to, or together with
+aloof a unfriendly and keeping away from others
+altar n the holy table in a church or temple
+alter v to change something, or to make it a little different
+alternative n another choice you can take instead
+altogether r completely, or when everything is included
+amateur n a person who does something for fun and not as a job, or who is not very skilled
+ambiguous a having more than one possible meaning
+ambition n a strong wish to be successful or powerful
+ambitious a determined to be successful, rich or powerful
+ambush n a surprise attack by people who were hiding
+ambush v to attack someone by surprise after hiding and waiting
+amidst x in the middle of; surrounded by
+amnesia n a condition in which someone loses their memory
+ample a more than enough
+amuse v to make someone laugh or keep them pleasantly busy
+ancestor n a member of your family who lived long ago
+anguish n extreme suffering of the mind or body
+animosity n a strong feeling of dislike and anger toward someone
+annoy v to make someone a little angry
+anonymous a not giving or showing a name
+anticipate v to expect something and prepare for it
+antidote n something that stops the effects of a poison
+antique n an old object that is valuable
+anxiety n a strong feeling of worry or nervousness
+appalling a shockingly bad
+apparent a easy to see or understand, or seeming to be true
+appease v to give someone what they want so they stop being angry
+appetite n the feeling of wanting to eat
+applaud v to clap your hands to show you liked something
+applause n the sound of people clapping to show they liked something
+appoint v to choose someone for a job or position
+apprehend v to catch and arrest someone
+approval n permission, or the feeling that something is good
+arduous a very difficult and tiring
+arise v to begin to happen or appear
+arouse v to cause a feeling such as interest, anger or desire
+arrogant a thinking you are better or more important than others
+articulate v to express your thoughts clearly in words
+articulate a able to express thoughts clearly and easily
+ascend v to go up
+aspect n one part or side of a situation
+assassin n a person who kills someone important, often for money
+assassinate v to murder an important person
+assist v to help someone do something
+assumption n something you believe is true without proof
+astonish v to surprise someone very much
+astute a quick to understand a situation and use it well
+asylum n protection given to a person who escaped danger in another country, or an old word for a mental hospital
+atmosphere n the feeling a place gives you, or the air around the earth
+atone v to do something good to make up for something bad you did
+atrocious a extremely bad or cruel
+atrocity n an extremely cruel and violent act
+audacious a brave and willing to take shocking risks
+audacity n the courage or rudeness to do something shocking
+aura n a feeling or energy that seems to surround someone
+authentic a real, not a copy
+authorize v to give official permission for something
+autopsy n an examination of a dead body to find out why the person died
+avenge v to punish someone for hurting you or someone you love
+avid a very keen and enthusiastic
+await v to wait for something that is going to happen
+awe n a feeling of great respect mixed with wonder or fear
+awhile r for a short time
+bachelor n a man who has never been married
+badass a tough and impressive (slang)
+baffle v to confuse someone completely
+bail n money paid so someone can leave jail until their trial
+bait n food or a trick used to attract and catch someone
+bald a having no hair on the head
+bandit n a robber, especially one of a group that attacks travellers
+banish v to send someone away as punishment
+barbaric a extremely cruel and uncivilised
+bare a not covered by anything
+barrel n a large round container, or the tube of a gun
+barren a unable to produce plants or children
+basis n the facts or ideas that something is built on
+bearable a possible to accept or deal with
+beckon v to signal with your hand for someone to come closer
+befriend v to become someone's friend
+beguile v to charm someone, often in order to trick them
+belittle v to make someone feel small or unimportant
+beneath x under something, or not good enough for someone
+benevolent a kind and wanting to help others
+berserk a wild and violent with anger
+besiege v to surround a place with an army, or to crowd around someone
+betray v to be disloyal to someone who trusts you
+betrayal n breaking the trust of someone who relied on you
+betwixt x between (old-fashioned)
+bewildered a very confused
+bicker v to argue about small, unimportant things
+bind v to tie something tightly, or to make someone keep a promise
+bitter a having a sharp taste, or angry about something unfair that happened
+bizarre a very strange and unusual
+blackmail v to demand money from someone by threatening to reveal their secret
+blasphemy n words or actions that insult God or religion
+blatant a done openly without any shame
+bleak a without hope or comfort, or cold and empty
+bloke n an ordinary man, in informal British English
+bloom v to produce flowers, or to become healthy and beautiful
+bluff v to pretend to be stronger or more certain than you are
+blunder n a stupid or careless mistake
+blunt a not sharp, or saying what you think without being polite
+boast v to talk with too much pride about yourself
+bold a brave and not afraid to take risks
+bolt v to run away suddenly, or to lock a door with a metal bar
+booze n alcoholic drink
+bougie a liking expensive things to seem upper-class (slang)
+bounty n money offered for catching someone
+brag v to talk too proudly about what you have or did
+brat n a badly behaved, annoying child
+brazen a doing something bad openly and without shame
+breach n a break in a wall, a law or an agreement
+breakdown n a time when someone can no longer cope, or when a machine stops working
+breed v to keep animals so that they have babies, or to cause something bad to grow
+breeze n a light and gentle wind, or something very easy to do
+bribe n money given to someone so that they will do something dishonest
+brink n the point where something important or terrible is about to happen
+brisk a quick and full of energy
+brittle a hard but easily broken
+brood v to think for a long time about something that upsets you
+brooding a quietly unhappy and deep in thought
+bruh x brother, friend; said to show disbelief (slang)
+bruise n a dark mark on the skin where someone has been hit
+brutal a extremely violent, cruel or harsh
+bully n a person who hurts or frightens weaker people
+burden n something heavy to carry, or a difficult duty that worries you
+burst v to break open suddenly because of pressure inside
+butler n the main male servant in a rich person's house
+bystander n a person who sees something happen but takes no part
+callous a cruel and not caring about other people's feelings
+candid a honest and direct, even when the truth is uncomfortable
+candor n the quality of being honest and direct
+capacity n the amount something can hold, or the ability to do something
+captivate v to hold someone's attention completely
+captive n a person kept as a prisoner
+cargo n the goods carried by a ship, plane or truck
+carnage n the violent killing of a large number of people
+carve v to cut wood, stone or meat into a shape or slices
+casual a relaxed and not formal or serious
+casualty n a person hurt or killed in a war or accident
+catastrophe n a sudden and terrible disaster
+caution n great care to avoid danger
+cease v to stop happening or stop doing something
+chakra n a centre of spiritual energy in the body
+chaos n complete confusion with no order at all
+charade n an act that everyone can see is false
+charisma n a special charm that makes people like and follow someone
+chastise v to criticise someone strongly for doing wrong
+cherish v to love something and take good care of it
+choke v to be unable to breathe because something is blocking your throat
+chore n a boring but necessary job, often in the house
+chronic a lasting for a long time, like an illness
+civilization n a large, organised society with its own culture and laws
+clamp v to hold two things tightly together
+clan n a large family group that shares the same name
+claw n the sharp, curved nail on an animal's foot
+cloak n a loose coat without sleeves, or something that hides the truth
+clumsy a moving in an awkward way and often dropping or breaking things
+coax v to gently persuade someone to do something
+cocky a too confident in an annoying way
+coerce v to make someone do something by using threats
+coffin n the box in which a dead person is buried
+coincidence n two things happening at the same time by chance
+colony n a country ruled by another country, or a group living together
+commend v to praise someone officially
+commitment n a promise to do something or stay loyal to someone
+commotion n sudden noise and confusion
+compassion n a feeling of pity that makes you want to help someone who is suffering
+compel v to force someone to do something
+compelling a so interesting or convincing that you must pay attention
+compensate v to pay someone or do something to make up for a loss
+competent a having enough skill to do something well
+complacent a too satisfied with yourself to notice danger or try harder
+comply v to do what a rule or person demands
+composure n the ability to stay calm
+compound n an area of buildings with a wall or fence around it
+comprehend v to understand something fully
+conceal v to hide something or keep it secret
+conceive v to think of an idea, or to become pregnant
+conclude v to decide something after thinking, or to bring something to an end
+concoct v to invent a story or plan, or to make something by mixing
+concussion n a head injury caused by a hard hit
+condemn v to say strongly that something is wrong, or to give someone a severe punishment
+condescending a acting as if you are better or cleverer than others
+condolence n an expression of sympathy when someone has died
+condone v to accept behaviour that most people think is wrong
+confide v to tell someone a secret because you trust them
+confine v to keep someone or something inside a limited space
+conflict n a serious disagreement, fight or war
+confront v to face someone or a problem directly
+congratulate v to tell someone you are happy about their success
+conniving a secretly planning to harm others or gain something
+conquer v to take control of a place by force, or to beat a difficulty
+conscience n the inner feeling that tells you what is right and wrong
+conscious a awake, or aware of something
+consciousness n the state of being awake and aware
+consent n permission or agreement to do something
+consequence n a result of something that happened, often a bad one
+considerable a large or important enough to notice
+consideration n careful thought, or kindness toward others
+console v to make someone who is sad feel better
+conspicuous a very easy to notice
+conspiracy n a secret plan by a group to do something bad or illegal
+constant a happening all the time or never changing
+consult v to ask an expert for advice or information
+consume v to eat, drink or use something up
+contaminate v to make something dirty or poisonous
+contemplate v to think deeply about something for a long time
+contempt n the feeling that someone deserves no respect at all
+contrary a completely different or opposite
+contribute v to give something, such as money or ideas, to help with others
+convenient a easy to use or suited to what you need
+convict n a person who is in prison for a crime
+convict v to decide in court that someone is guilty
+conviction n a strong belief, or a court's decision that someone is guilty
+convoluted a too complicated and hard to follow
+cooperation n working together to reach the same goal
+coordinate v to organise people or things so they work well together
+cordial a polite and friendly
+core n the central or most important part of something
+coroner n an official who finds out how someone died
+corrupt a using power dishonestly to get money or advantages
+corruption n dishonest behaviour by people with power
+counselor n a person who gives advice, or a lawyer in court
+counterfeit a made to look real in order to trick people
+courtesy n polite and respectful behaviour
+covert a secret and hidden
+coward n a person who is not brave
+cower v to bend down or move back because you are afraid
+craft n a skill in making things by hand, or a boat or aircraft
+crave v to want something very much
+creepy a strange in a way that makes you feel nervous or afraid
+cripple v to damage someone or something so badly that they cannot work properly
+crippling a causing very serious damage or pain
+crook n a dishonest person or a thief
+crucial a extremely important because other things depend on it
+crude a rude and unpleasant, or simple and roughly made
+crusade n a long, determined fight for something you believe in
+cue n a signal that tells someone to begin
+cuff v to put handcuffs on someone
+culpable a deserving blame
+culprit n the person who did the crime or caused the problem
+cumbersome a large, heavy and hard to use or carry
+cunning a clever at tricking people to get what you want
+curfew n a rule that people must be indoors by a certain time
+curiosity n a strong wish to know or learn something
+curt a rude because of using very few words
+custody n being held by police; also the right to raise a child
+cynical a believing that people only care about themselves
+daunting a making you feel afraid because it looks difficult
+debacle n a complete and embarrassing failure
+debate n a serious discussion where people give different opinions
+debauchery n too much sex, alcohol or drugs
+debris n broken pieces left after something is destroyed
+decade n a period of ten years
+decadent a having low moral standards and caring only for pleasure
+decease v to die, in formal language
+deceased a dead, used in formal or legal language
+deceive v to make someone believe something that is not true
+decency n honest, polite and moral behaviour
+declare v to say something officially or very clearly
+decline v to politely refuse, or to become smaller or weaker
+decoy n something used to distract or trick
+decree n an official order from a ruler or government
+dedicate v to give all your time and energy to something
+dedicated a giving a lot of time and effort to something you care about
+deed n something that a person does, or a legal paper showing who owns a house
+deem v to consider something in a particular way
+defect v to leave your country or side to join the enemy
+defensive a quick to protect yourself from criticism or attack
+defiance n open refusal to obey
+defiant a openly refusing to obey
+define v to explain exactly what something means
+definite a certain and clear
+defy v to refuse to obey someone
+degrade v to treat someone without respect
+dejected a sad and disappointed
+deliberate a done on purpose, or slow and careful
+deliberately r on purpose, not by accident
+delicate a easily broken or needing careful treatment
+delightful a very pleasant and enjoyable
+delusion n a false belief that someone holds even when it is clearly not true
+demeanor n the way a person looks and behaves
+demise n the end or death of someone or something
+demolish v to completely destroy a building or an idea
+den n the home of a wild animal, or a place for secret or illegal activity
+denial n saying that something is not true, or refusing to accept it
+denounce v to say publicly that someone or something is wrong
+departure n the act of leaving a place
+deploy v to move soldiers or equipment into place, ready to be used
+depraved a morally evil
+deprive v to stop someone from having something they need
+deprived a not having the basic things needed for a good life
+deranged a behaving in a crazy and dangerous way
+derelict a empty, old and in bad condition
+descend v to go down
+descendant n a person related to someone who lived long ago
+desolate a empty, lonely and sad
+despair n the feeling of having no hope at all
+desperately r in a way that shows you need or want something very much
+despicable a so bad that it deserves to be hated
+despise v to hate someone and have no respect for them
+destine v to decide what will happen in advance, as if by fate
+destined a certain to happen or become something, as if by fate
+destitute a having no money, food or home
+detain v to keep someone somewhere and not let them leave
+detect v to notice or discover something that is hard to see
+detention n being kept in prison, or kept at school as punishment
+deter v to stop someone from doing something by making them afraid of the result
+deteriorate v to become worse
+detest v to hate someone or something very much
+detonate v to make a bomb explode
+devastate v to destroy something, or to make someone extremely upset
+devastated a extremely shocked and sad
+deviant a different from what is considered normal, especially in sexual behaviour
+devious a dishonest and clever at tricking people
+devote v to give most of your time, energy or love to something
+devoted a loving someone or something very much and staying loyal
+devotion n great love or loyalty
+devour v to eat something quickly and hungrily
+diagnosis n a doctor's decision about what illness someone has
+dibs n the right to have or use something first
+dignity n calm and serious behaviour that makes people respect you
+dilemma n a difficult choice between two things
+diligent a hard-working and careful
+dim a not bright, or not very clever
+dine v to eat dinner, usually in a formal or pleasant way
+diplomatic a careful not to upset people, or connected with relations between countries
+dire a extremely serious or terrible
+discard v to throw something away
+discern v to see or understand something that is not obvious
+discipline n the control you use to follow rules and work hard
+discreet a careful not to attract attention or reveal secrets
+discrepancy n a difference between things that should be the same
+discretion n care in keeping things private, or the freedom to decide
+disdain n the feeling that someone or something is not worth your respect
+disgrace n the loss of people's respect because of bad behaviour
+disgruntled a annoyed and not satisfied
+disguise n clothes or make-up worn so that people do not recognise you
+disheartening a making you lose hope or confidence
+dismal a very bad or sad
+dismay n worry and disappointment caused by something unpleasant
+dismiss v to send someone away, or to decide something is not important
+disobey v to refuse to do what you are told
+dispatch v to send someone or something somewhere for a purpose
+disperse v to spread out or go in different directions
+disposal n the act of getting rid of something
+dispose v to get rid of something (dispose of)
+dispute n a serious disagreement
+disregard v to pay no attention to something
+disrupt v to stop something from continuing in the normal way
+distant a far away, or not friendly
+distinguish v to see or understand the difference between two things
+distract v to take someone's attention away from what they are doing
+distraught a extremely upset and worried
+distress n great worry, sadness or suffering
+diversion n something done to take attention away from what is really happening
+divide v to separate something into parts
+divine a coming from God or a god, or wonderful
+domestic a connected with the home or family, or with your own country
+dominate v to have control or power over someone
+donate v to give money, blood or things to help others
+donation n money or goods given to help people
+doom n a terrible fate that cannot be avoided
+doomed a certain to fail, die or end badly
+dormant a not active now but able to become active later
+dose n an amount of medicine taken at one time
+draft n an early version of a piece of writing, or an order to join the army
+drain v to make liquid flow away, or to use up all of someone's energy
+dread n strong fear of something about to happen
+dreadful a very bad or unpleasant
+dreary a dull and depressing
+drift v to move slowly without control, carried by water or air
+drool v to let saliva run out of your mouth
+dubious a not to be trusted, or not sure about something
+dumbfounded a so surprised that you cannot speak
+duress n threats or force used to make someone do something
+dwell v to live somewhere, or to think about something for too long (dwell on)
+dwindle v to slowly become smaller or fewer
+eager a very keen and excited to do something
+eccentric a behaving in a strange and unusual way
+ecstatic a extremely happy and excited
+eerie a strange in a frightening way
+effective a working well and giving the result you wanted
+ego n your opinion of your own importance
+elaborate a having many carefully arranged details
+elaborate v to explain something in more detail
+elated a very happy and excited
+elegant a graceful, stylish and attractive
+elicit v to get information or a reaction from someone
+eliminate v to completely remove or get rid of something or someone
+elude v to escape from someone, or to be hard to remember
+elusive a hard to find, catch or understand
+embark v to start something new and important, or to go onto a ship
+embezzle v to steal money from the place where you work
+embrace v to hold someone in your arms, or to happily accept an idea
+emissary n a person sent to deliver a message or do a special job
+empathy n the ability to understand how someone else feels
+enchant v to put a magic spell on something, or to delight someone
+enchanted a under a magic spell
+encounter v to meet someone or something, especially unexpectedly
+endanger v to put someone or something in danger
+endeavor n a serious attempt to do something new or difficult
+endure v to suffer something difficult for a long time without giving up
+engulf v to surround and cover something completely
+enhance v to improve something
+enigma n a person or thing that is mysterious and hard to understand
+enlighten v to give someone information so they understand better
+enlist v to join the army, or to ask for someone's help
+enormous a extremely large
+enraged a extremely angry
+entice v to attract someone by offering something nice
+entitle v to give someone the right to have or do something
+entitled a having a right to something, or acting as if you deserve special treatment
+entrust v to give someone the responsibility for something
+envy n the unhappy feeling of wanting what someone else has
+epiphany n a moment when you suddenly understand something important
+eradicate v to destroy something completely
+erase v to remove something completely so that nothing is left
+errand n a short trip to do a small job for someone
+erratic a changing often and hard to predict
+establish v to start something that is meant to last, or to prove that something is true
+esteemed a greatly respected and admired
+estimate v to guess the size, cost or value of something
+eternal a lasting forever, without an end
+eternity n time that never ends
+ethics n ideas about what is right and wrong
+evacuate v to move people out of a dangerous place
+evade v to escape from or avoid someone or something
+evict v to legally force someone to leave their home
+evolve v to develop slowly over time into something better or different
+exaggerate v to make something sound bigger, better or worse than it is
+exasperated a very annoyed because you cannot solve a problem
+exceed v to be more than a number or limit
+exclusive a limited to only one person or a special group
+excruciating a extremely painful
+execute v to kill someone as a legal punishment, or to carry out a plan
+execution n killing someone as a legal punishment, or carrying out a plan
+exempt a not having to follow a rule or pay something
+exhilarating a making you feel very excited and alive
+exile v to force someone to leave their country
+exonerate v to officially say that someone is not guilty
+exotic a unusual and exciting because it comes from far away
+expedition n an organised journey to explore or do something special
+expel v to force someone to leave a school, group or country
+expendable a not important enough to be saved or kept
+expire v to come to an end and no longer be valid
+exploit v to use someone or something unfairly for your own advantage
+exploitation n unfair use of someone for your own advantage
+exposure n the state of being affected by something harmful, or of being seen by the public
+exquisite a extremely beautiful and delicate
+extend v to make something longer in time or size
+extort v to get money from someone by threats
+extract v to remove something, often with effort
+extravagant a spending or costing much more than necessary
+extreme a very great in degree, or far beyond what is normal
+factor n one of the things that affects a result
+faculty n all the teachers of a school or college, or a natural ability
+fade v to slowly become weaker, lighter or less clear
+faithful a loyal and always keeping your promises
+famine n a time when there is not enough food and many people die
+fanatic n a person with extreme beliefs or too much interest in something
+farce n a situation that is so badly organised it is ridiculous
+farewell n the act of saying goodbye
+fatal a causing death, or having a very bad result
+fathom v to understand something after a lot of thought
+feasible a possible to do
+feeble a very weak
+feint n a fake move meant to fool an opponent
+felon n a person who has committed a serious crime
+felony n a serious crime
+ferocious a very violent, strong or angry
+fetch v to go and get something and bring it back
+feud n a long and bitter fight between two people or families
+fickle a changing your mind or feelings too often
+fiend n an evil, cruel person or a demon
+fierce a violent, strong and frightening
+filth n disgusting dirt
+flabbergast v to shock and surprise someone very much
+flamboyant a very confident and colourful in a way that attracts attention
+flank v to stand at the side of someone, or attack from the side
+flare v to burn suddenly with a bright light, or to become angry
+flattering a making someone look or feel attractive or important
+flaw n a fault or weakness
+flee v to run away quickly from danger
+fleet n a group of ships, planes or vehicles that belong together
+flimsy a weak and easily broken, or hard to believe
+flinch v to move back suddenly because of pain or fear
+flirt v to behave as if you are attracted to someone, in a playful way
+flourish v to grow or develop successfully
+flu n a common illness like a bad cold with fever
+foe n an enemy
+foolproof a so simple or well planned that it cannot fail
+footage n film or video that shows an event
+foresee v to know that something will happen before it does
+forfeit v to lose something because you broke a rule or did not do something
+forge v to make an illegal copy of something, or to shape metal with heat
+forgiveness n the act of no longer being angry with someone who hurt you
+forlorn a sad, alone and without hope
+formidable a so strong or impressive that it causes fear or respect
+forsake v to leave someone when they need you
+fortify v to make a place or person stronger against attack
+fracture n a crack or break in a bone
+fragile a easily broken or damaged
+fragment n a small piece broken off something
+frail a weak and easily hurt
+frantic a wild and hurried because of fear or worry
+fraud n the crime of getting money by tricking people
+frenzy n wild, uncontrolled excitement or activity
+frequency n how often something happens, or the number of a radio signal
+fret v to worry about something
+frivolous a silly and not serious
+frugal a careful to spend very little money
+frustrate v to make someone annoyed because they cannot do what they want
+fugitive n a person who is running away from the police
+furious a extremely angry
+fury n violent anger
+fuss n unnecessary worry, excitement or attention
+futile a having no chance of success
+gag n a joke, or something put over a mouth to stop a person speaking
+gallant a brave and polite, especially toward women
+garrison n soldiers stationed in a fort or town to defend it
+gasp v to breathe in suddenly because of surprise or pain
+gaze v to look at something for a long time
+genuine a real and honest, not fake
+gesture n a movement of the hand or body that shows what you mean
+getaway n a quick escape after a crime, or a short holiday
+ghastly a horrible or very frightening
+ghosted v to stopped replying to someone without explaining
+gibberish n words that have no meaning
+giggle v to laugh quietly in a silly or nervous way
+glance v to look quickly at something
+gloat v to be happy in an unkind way about someone else's failure
+glorious a wonderful and deserving great praise
+glow v to give out a soft, steady light
+goon n a violent man paid to frighten or hurt people
+gossip n talk about other people's private lives, often not true
+gracious a polite, kind and generous
+grasp v to hold something firmly, or to understand it
+gratitude n the feeling of being thankful
+gravity n the force that pulls things to the ground, or how serious something is
+greed n the wish to have more money, food or power than you need
+greet v to welcome someone or say hello
+grief n great sadness, especially when someone has died
+grieve v to feel great sadness because someone has died
+grim a very serious, gloomy or worrying
+grimace v to twist your face because of pain or disgust
+grotesque a ugly or strange in a frightening way
+grovel v to beg in a weak, shameful way for forgiveness or favours
+growl v to make a low, angry sound like a dog
+grudge n a feeling of anger you keep for a long time against someone who hurt you
+grueling a extremely tiring and difficult
+gruesome a very unpleasant because it involves death or injury
+guardian n a person who protects someone, or is legally responsible for a child
+guidance n help and advice about what to do
+gullible a easily tricked because you believe everything
+hallucination n something you see or hear that is not really there
+hamper v to make it hard for someone to do something
+hangry a bad-tempered because of hunger (slang)
+haphazard a without any order or plan
+harass v to annoy or trouble someone again and again
+harassment n behaviour that annoys or upsets someone again and again
+harrowing a extremely upsetting and frightening
+harsh a unkind, severe or unpleasant
+hatch v to come out of an egg, or to make a secret plan
+hatred n an extremely strong feeling of dislike
+haughty a proud and unfriendly toward people you think are below you
+haul v to pull or carry something heavy with effort
+haunt v to keep coming back to a place as a ghost, or to keep troubling someone's mind
+haunted a visited by ghosts, or troubled by bad memories
+havoc n great damage and confusion
+hazard n something that could be dangerous
+heathen n an old and insulting word for someone who does not follow your religion
+heed v to pay attention to advice or a warning
+heinous a extremely evil and shocking
+heir n the person who will receive the money or title when someone dies
+heist n a robbery, usually planned in detail
+helpless a unable to protect or take care of yourself
+henchman n a loyal helper of a criminal or a villain
+herd n a large group of animals that live together
+hereby r by saying or signing this, in formal language
+heresy n a belief that goes against the official religion
+heroic a very brave
+hesitate v to pause before doing something because you are unsure
+hideous a extremely ugly or unpleasant
+hijack v to take control of a plane or vehicle by force
+hilarious a extremely funny
+hinder v to make it harder for something to happen
+hoard v to collect and hide large amounts of something
+hoax n a trick that makes people believe something false
+homunculus n a small artificial human made by alchemy
+honesty n the quality of telling the truth
+hopeless a having no chance of success or improvement
+hospitality n friendly and generous behaviour toward guests
+hostage n a person kept as a prisoner until demands are met
+hostile a very unfriendly and ready to fight
+howl v to make a long, loud cry like a wolf
+hull n the main body of a ship
+hum v to sing a tune with your lips closed
+humane a kind and not cruel
+humble a not thinking you are better or more important than others
+humiliate v to make someone feel deeply ashamed in front of others
+hunch n a feeling that something is true, without proof
+hustle v to hurry someone along, or to work hard to make money, sometimes dishonestly
+hypocrite n a person who says one thing but does the opposite
+hypothetical a imagined as possible but not real
+hysterical a unable to control your emotions, or extremely funny
+idle a not working or not doing anything
+ignorant a not knowing something you should know
+illusion n something that seems real but is not
+imbecile n a very stupid person
+imitate v to copy the way someone behaves or speaks
+immaculate a perfectly clean or without any mistake
+immediate a happening right now without any delay
+imminent a about to happen very soon
+immortal a living forever and never dying
+immune a unable to catch a disease or be affected by something
+impact n the strong effect something has, or the force of one thing hitting another
+impatient a annoyed because you have to wait
+impeccable a perfect and without any faults
+impending a about to happen, usually something bad
+imperative a extremely important and urgent
+impersonate v to pretend to be another person
+impertinent a rude and not showing respect to someone older or more important
+implicate v to show that someone was involved in a crime
+implore v to beg someone in a very emotional way
+imply v to suggest something without saying it directly
+impose v to force people to accept something
+impostor n a person who pretends to be someone else
+improvise v to make or do something without planning, using what you have
+imprudent a not wise or careful
+impudent a rude and not showing respect
+impulse n a sudden strong wish to do something without thinking
+inadmissible a not allowed to be used in a court of law
+inadvertently r without meaning to
+inasmuch x to the extent that; because (inasmuch as)
+incessant a never stopping, in an annoying way
+incite v to encourage people to do something violent or illegal
+incoherent a impossible to understand because it is not clear
+incompetent a not having the skill to do a job properly
+incredulous a not able to believe something
+incriminate v to make someone look guilty of a crime
+independent a able to live or decide without help or control from others
+indifferent a not interested and not caring
+indignant a angry because something is unfair
+indulge v to let yourself or someone else enjoy something, often too much
+inept a having no skill
+inevitable a certain to happen and impossible to avoid
+infamous a well known for something bad
+infatuated a having a strong but foolish and short love for someone
+infect v to give someone a disease
+infer v to decide something is true from the facts you have
+inferior a not as good as someone or something else
+infiltrate v to secretly join a group to get information or cause harm
+inflict v to make someone suffer something unpleasant
+ingenious a very clever and original
+inherit v to receive money or property from someone who has died
+inhumane a very cruel to people or animals
+initiate v to make something begin
+inmate n a person kept in a prison
+innit x isn't it (British slang)
+innocence n the state of not being guilty, or of not knowing about bad things
+inquisitive a always wanting to know more
+insanity n serious mental illness, or very foolish behaviour
+insecure a not confident about yourself
+insidious a slowly causing harm without being noticed
+insight n a clear and deep understanding of something
+insinuate v to suggest something bad without saying it directly
+insolence n rude behaviour that shows no respect
+insolent a rude and showing no respect
+inspiration n someone or something that gives you ideas or makes you want to act
+inspire v to make someone feel they want to do or create something
+instigate v to make something start, especially trouble
+institution n a large and important organisation such as a university or bank
+insubordination n refusing to obey someone with higher rank
+insufferable a so annoying or proud that you cannot stand it
+insurgent n a person fighting against their own government
+intact a complete and not damaged
+integrity n the quality of being honest and doing what is right
+intellectual a connected with thinking and understanding
+intense a very strong or serious
+intent n what someone plans or wants to do
+intercept v to stop something or someone before they arrive
+interference n getting involved in something where you are not wanted
+internal a on the inside of something
+interpret v to explain or understand the meaning of something
+interrogate v to ask someone many questions in a threatening way
+interrogation n a long period of questioning by police or soldiers
+intervene v to get involved in order to change or stop something
+intimidate v to frighten someone so that they do what you want
+intolerable a too bad or painful to accept
+intoxicated a drunk
+intricate a having many small and complicated parts
+intrigue v to make someone very interested and curious
+intriguing a very interesting because it is unusual or mysterious
+intrude v to enter a place or conversation where you are not wanted
+intruder n a person who enters a place without permission
+invade v to enter a place by force to take control of it
+invasion n the act of entering a country by force
+investigator n a person whose job is to find out the truth about something
+invincible a too strong to be defeated
+irate a very angry
+ironic a funny or strange because the opposite of what you expect happens
+irrational a not based on clear thinking
+irrelevant a not important or not connected with the subject
+irreparable a too badly damaged to be repaired
+irritate v to make someone annoyed
+isekai n a story where someone is taken to another world (Japanese)
+isolate v to keep someone or something apart from others
+isolated a far away from others, or feeling alone
+itch n an uncomfortable feeling that makes you want to scratch
+jaded a bored and no longer excited because you have seen too much
+janky a of poor quality or unreliable (slang)
+jeopardize v to put something at risk of being lost or harmed
+jeopardy n danger of being lost, harmed or destroyed
+jinx n something or someone that brings bad luck
+judgement n an opinion or decision about something after thinking carefully
+judicious a showing good sense and careful judgment
+jurisdiction n the official power to make legal decisions in an area
+justify v to give a good reason for something
+jutsu n a technique or skill (Japanese)
+katana n a long, curved sword used by samurai
+keen a very interested and wanting to do something
+kin n your family and relatives
+kneel v to go down on one or both knees
+kohai n a younger student or junior colleague (Japanese)
+kudos n praise for an achievement
+lame a boring and not impressive, or unable to walk well
+lament v to express great sadness about something
+lavish a rich, expensive and more than enough
+lawsuit n a case brought to court by one person or company against another
+leap v to jump high or far
+lease n a legal agreement to rent a house, car or land
+leery a careful because you do not trust something
+legacy n something left behind by a person who has died
+legendary a very famous and talked about for a long time
+legit a real or allowed (slang)
+legitimate a allowed by law, or fair and reasonable
+lenient a not as strict or severe as expected
+lest x to avoid the risk that something happens
+lethal a able to kill
+leverage n something that gives you power over someone
+liability n legal responsibility, or a person who causes problems
+liable a legally responsible for something, or likely to do something
+liberate v to set someone or a place free
+limb n an arm, a leg or a branch of a tree
+livid a extremely angry
+loathe v to hate someone or something very strongly
+loathing n a feeling of extreme hatred and disgust
+lodge v to get stuck somewhere, or to officially make a complaint
+loiter v to stand around somewhere without any clear reason
+lonesome a sad because you are alone
+loot v to steal things during a war or riot
+loyal a always supporting someone and never betraying them
+lucid a thinking clearly, or easy to understand
+lucrative a earning a lot of money
+ludicrous a so foolish that it makes people laugh
+lunacy n very foolish or crazy behaviour
+lunatic n a person who behaves in a crazy or dangerous way
+lure v to attract someone into a trap or danger
+lurk v to wait somewhere secretly, often to do something bad
+lust n a very strong sexual desire, or a strong desire for something like power
+maiden n a young unmarried woman, in old stories
+malevolent a wanting to cause harm to others
+malfunction v to stop working properly
+malice n the wish to harm someone on purpose
+malicious a meant to hurt or upset someone
+mandatory a required by a rule or law
+maneuver n a skilful or planned movement
+maniac n a person who behaves in a wild and dangerous way
+manifest v to appear or become clear
+manipulate v to control someone in a clever and unfair way
+manipulative a controlling people in a clever and unfair way
+martial a connected with war or fighting
+martyr n a person who dies for what they believe in
+marvellous a wonderful
+massacre n the killing of a large number of people in a cruel way
+massive a extremely big or heavy
+mature a behaving like a sensible adult
+mayhem n violent disorder and confusion
+mediocre a only average and not very good
+meek a quiet and always ready to do what others say
+meh x not impressive; said to show no interest
+melancholy n a deep sadness that lasts a long time
+melodramatic a showing much stronger emotion than the situation needs
+menace n a person or thing that is dangerous
+menacing a looking or sounding dangerous
+menial a boring, badly paid and needing no skill
+mentor n an experienced person who teaches and advises someone younger
+mercenary n a soldier who fights for anyone who pays
+merciless a showing no kindness or forgiveness
+mere a only, and nothing more than
+merit n a good quality that deserves praise
+metaphor n a way of describing something by calling it something else
+meticulous a very careful about every small detail
+minion n an unimportant follower who does what a boss says
+mischief n playful bad behaviour that causes small trouble
+mischievous a enjoying causing small trouble in a playful way
+misconception n a wrong idea based on not understanding
+misery n great unhappiness or suffering
+moan v to make a low sound of pain or pleasure, or to complain
+mock v to laugh at someone in an unkind way
+modest a not talking proudly about yourself, or not very large
+mole n a spy working secretly inside an organisation, or a small dark spot on the skin
+morale n how confident and hopeful a group of people feels
+morbid a too interested in death and unpleasant things
+morgue n a place where dead bodies are kept before burial
+mortal n a human being, who must die one day
+mortgage n a long-term loan from a bank to buy a house
+mortified a extremely embarrassed
+mourn v to feel or show deep sadness after a death
+multiple a many, or more than one
+mumble v to speak quietly and not clearly
+mundane a ordinary and not exciting
+mutiny n a refusal by soldiers or sailors to obey their officers
+mutter v to speak in a low voice, often when annoyed
+mutual a felt or done equally by two people toward each other
+mystify v to confuse someone because something cannot be explained
+myth n an old story about gods and heroes, or a false belief
+nag v to keep complaining or asking someone to do something
+naive a too ready to believe people because of little experience
+nakama n close companions; comrades (Japanese)
+narrow a small in width from one side to the other
+naughty a behaving badly, usually said about a child
+nauseous a feeling that you are going to vomit
+neglect v to fail to take care of someone or something
+negotiate v to discuss something in order to reach an agreement
+nemesis n an enemy who is very hard to defeat
+nimble a able to move quickly and easily
+noob n a beginner, especially in games (slang)
+nostalgia n a warm, sad feeling when you think of happy times in the past
+notify v to officially tell someone about something
+notion n an idea or belief about something
+notorious a famous for something bad
+notwithstanding x in spite of
+nudge v to push someone gently, often with your elbow
+nuisance n a person or thing that annoys you
+oath n a serious promise
+obey v to do what a person, rule or law tells you to do
+objective n the goal you are trying to reach
+obligation n something you must do because of a rule, promise or duty
+oblige v to force someone to do something by law or duty, or to do someone a favour
+obliged a grateful, or forced to do something by duty
+oblivion n the state of being completely forgotten or destroyed
+oblivious a not noticing what is happening around you
+obnoxious a very unpleasant and rude
+obscene a offensive and shocking, usually about sex
+obscure a not well known, or hard to understand
+observation n the act of watching carefully, or a comment about something noticed
+obsess v to think about one thing all the time and be unable to stop
+obsessed a thinking about one person or thing all the time
+obsession n something or someone you cannot stop thinking about
+obstacle n something that blocks your way or makes progress hard
+obtain v to get something, usually by making an effort
+occupied a being used by someone, or busy
+occupy v to live in, use or fill a place
+offend v to upset someone by saying or doing something rude
+offensive a rude and likely to upset people
+omen n a sign of something about to happen
+ominous a making you feel that something bad is going to happen
+omnipotent a having unlimited power
+onslaught n a very strong and violent attack
+ooze v to flow out slowly
+opponent n the person you are playing or fighting against
+oppose v to disagree with something and try to stop it
+oppress v to treat people cruelly and take away their freedom
+opulent a very rich and expensive-looking
+orator n a person who is good at speaking in public
+ordeal n a very difficult and painful experience
+orphan n a child whose parents are both dead
+ostracize v to refuse to let someone be part of a group
+outlaw n a criminal who is hiding from the law, especially in the past
+outrage n a strong feeling of shock and anger
+outrageous a shocking and completely unacceptable
+overcome v to succeed in controlling or beating a problem
+overhear v to hear what others are saying without them knowing
+overlook v to fail to notice something, or to choose to ignore it
+override v to use your power to cancel a decision or an automatic system
+overwhelm v to be too strong or too much for someone to deal with
+overwhelmed a feeling that there is too much to deal with
+pacify v to make someone calm
+pact n a serious agreement or promise between people or countries
+pageant n a show or competition, often to choose a beauty queen
+pale a having less colour than usual, often from illness or fear
+paltry a too small to be useful
+paramount a more important than anything else
+paranoid a believing without good reason that people want to harm you
+parole n early release from prison on conditions
+passionate a having very strong feelings about something
+pathetic a so weak or useless that people feel pity or no respect
+patriotic a showing love for your country
+patronize v to speak to someone as if they are less intelligent
+pawn n a person used by others for their own plans, or the smallest chess piece
+peasant n a poor farm worker, especially in the past
+peculiar a strange or unusual
+peep v to look quickly and secretly
+penalty n a punishment for breaking a law or rule
+penance n something you do to show you are sorry for a sin
+penchant n a strong liking for something
+penetrate v to go into or through something
+perception n the way you see or understand something
+peril n serious danger
+perilous a very dangerous
+perimeter n the outside edge of an area, often guarded
+perish v to die, especially in a sudden or terrible way
+perjury n the crime of lying in court
+perpetrator n the person who committed a crime
+perpetual a never ending or changing
+perplexed a confused because something is hard to understand
+persecute v to treat people cruelly because of their religion, race or beliefs
+persevere v to keep trying even though it is difficult
+persistent a continuing to do something and refusing to stop
+perspective n a particular way of thinking about something
+persuade v to make someone agree to do something by giving good reasons
+pertinent a directly connected with the subject
+petition n a written request signed by many people
+petty a caring too much about small, unimportant things
+phenomenon n something that happens or exists, especially if it is unusual
+phony a fake and not genuine
+pillage v to steal things from a place using violence, especially in war
+pinch v to squeeze skin tightly between your finger and thumb
+pinnacle n the highest or most successful point
+pitiful a so sad or weak that you feel sorry for it
+placate v to stop someone from being angry
+plague n a disease that spreads quickly and kills many people
+plausible a seeming likely to be true
+plea n what an accused person says in court; also a serious request
+plead v to beg for something, or to say in court whether you are guilty
+pledge v to make a serious promise
+plight n a very difficult or sad situation
+plunder v to steal things by force, especially during a war
+poignant a making you feel sad in a deep way
+poke v to push someone or something with your finger or a pointed object
+pompous a acting as if you are more important than you are
+ponder v to think about something carefully
+pose v to stand still for a picture, or to pretend to be someone else
+possess v to own or have something, or to take control of someone's body like a spirit
+posterity n all the people who will live in the future
+posthumous a happening after a person's death
+postpone v to move an event to a later time
+potion n a magic or medical drink
+practical a useful and sensible in real life
+prank n a trick played on someone as a joke
+preach v to give a religious talk, or to give advice in an annoying way
+precarious a not safe and likely to become dangerous
+precaution n something you do to prevent danger or problems
+precedent n a past action or decision used as an example later
+precinct n a district of a city with its own police station
+precisely r exactly, in every detail
+predator n an animal or person that hunts others
+predicament n a difficult situation that is hard to escape
+predict v to say what will happen in the future
+prejudice n an unfair opinion about someone because of the group they belong to
+premeditated a planned in advance, especially a crime
+premonition n a feeling that something bad is about to happen
+preposterous a so unreasonable that it is ridiculous
+prerogative n a special right that belongs to someone
+prescription n a doctor's written order for medicine
+preserve v to keep something safe or in good condition
+prestigious a respected and admired as very important
+presume v to think something is true without being certain
+pretentious a trying to seem more important or clever than you are
+prevail v to win in the end after a struggle
+prey n an animal or person that is hunted or attacked
+primary a first or most important
+primitive a very simple and belonging to an early stage of development
+prior a happening or existing before something else
+probation n a period when a criminal must behave well instead of going to prison
+probe v to ask questions or search in order to find hidden information
+prodigal a spending money in a wasteful way
+prodigy n a young person with amazing talent
+proficient a very good at something because of practice
+profound a very great, deep or serious
+prognosis n a doctor's opinion about how an illness will develop
+prolong v to make something last longer
+prominent a important and well known, or easy to see
+promotion n a move to a better and more important job
+pronounce v to make the sound of a word, or to announce something officially
+prophecy n a statement telling what will happen in the future, often with magic
+proposal n a plan you suggest to others, or the act of asking someone to marry you
+proposition n an offer or suggestion, especially in business
+prosecute v to accuse someone of a crime in court
+prosecution n the process of accusing someone of a crime in court
+prosecutor n the lawyer who tries to prove in court that someone is guilty
+prosper v to be successful, especially with money
+protocol n the official rules for how something must be done
+provocative a meant to make people angry, excited or interested
+provoke v to make someone angry on purpose
+prudent a careful and sensible
+pry v to ask about someone's private life, or to open something by force
+publicity n attention from newspapers, television and the public
+pummel v to hit someone again and again with your fists
+purely r only and completely
+purge v to get rid of unwanted people or things
+pursue v to chase someone, or to keep working toward a goal
+pursuit n the act of chasing someone or trying to achieve something
+puzzle v to confuse someone because something is hard to understand
+quaint a attractive because it is old-fashioned or unusual
+qualify v to reach the standard needed to do or get something
+quarantine n a time when a sick person is kept away from others
+quarrel n an angry argument
+quench v to stop your thirst by drinking, or to put out a fire
+quest n a long search or journey to achieve something
+quirky a unusual in an interesting way
+radical a completely new and different, or wanting great political change
+raid n a sudden surprise attack or police search
+rally n a large public meeting to support something
+rampage n a period of wild and violent behaviour
+random a happening by chance, without any plan or pattern
+ransom n the money demanded to free someone who was kidnapped
+rascal n a naughty but likeable person
+rash a done too quickly, without careful thought
+rash n an area of red, itchy spots on the skin
+rational a based on clear thinking and reason
+rattle v to make quick knocking sounds, or to make someone nervous
+ravage v to damage something very badly
+ravenous a extremely hungry
+raw a not cooked, or in a natural state
+realm n a kingdom or world
+reap v to gather a crop; get something as a result of what you did
+reaper n one who harvests; Death shown as a figure with a scythe
+rebel n a person who fights against the people in power
+rebuke v to speak severely to someone because they did wrong
+recess n a short break during school or a court case
+recite v to say something aloud from memory
+reckless a not caring about danger or consequences
+reckon v to think or suppose
+recluse n a person who lives alone and avoids others
+recognise v to know who someone is because you have met them before
+reconcile v to become friends again after an argument
+reconsider v to think again about a decision
+recruit v to find new people to join an army, company or group
+redeem v to make up for something bad and win back respect
+redemption n making up for past wrongs; being saved from them
+redundant a not needed because there is already enough
+reel v to feel very shocked, or to walk as if you might fall
+reflect v to think carefully, or to show an image like a mirror
+reflex n a quick movement your body makes without thinking
+reform v to improve a system, or to stop behaving badly
+refute v to prove that something is not true
+regulation n an official rule
+rehearse v to practise a play, speech or performance
+reign n the period when a king or queen rules
+reimburse v to pay someone back the money they spent
+reject v to refuse to accept someone or something
+rejoice v to feel or show great happiness
+relentless a never stopping or getting weaker
+relevant a connected with what is being talked about
+relic n an old object that has survived from the past
+relieve v to make pain, stress or worry go away or feel less strong
+reluctant a not wanting to do something and therefore slow to do it
+rely v to trust or depend on someone or something
+remark n something you say that gives an opinion
+reminisce v to talk or think happily about the past
+remnant n a small part that is left when the rest is gone
+remorse n a strong feeling of being sorry for something bad you did
+render v to cause someone or something to be in a certain state
+rendezvous n an arranged and often secret meeting
+renegade n a person who leaves a group and turns against it
+renounce v to say publicly that you give something up
+repent v to feel sorry for the bad things you have done
+representative n a person who speaks or acts for a group
+reprimand v to officially tell someone that they did wrong
+reprisal n a violent act done to punish an enemy
+repugnant a so unpleasant that it causes disgust
+repulsive a extremely disgusting
+resemble v to look like someone or something
+resent v to feel angry about something you think is unfair
+resentment n anger you feel about something unfair
+reserve v to keep something for a certain person or time
+residence n the place where someone lives
+resign v to officially give up your job
+resilient a able to recover quickly from difficulties
+resistance n fighting back or refusing to accept something
+resolve v to find an answer to a problem, or to decide firmly
+resort n a place where people go on holiday, or the only choice left
+resourceful a good at finding ways to solve problems
+respectable a considered good, proper and honest by society
+restless a unable to relax or stay still
+restore v to bring something back to how it was before
+restrain v to stop someone from moving or doing something
+restrict v to limit what someone can do or how much they can have
+restricted a limited, or only open to certain people
+resume v to start again after stopping
+retain v to keep something
+retaliate v to hurt someone because they hurt you first
+retirement n the time after someone stops working because of age
+retreat v to move back from danger or from an enemy
+retribution n severe punishment for something bad
+retrieve v to find something and bring it back
+revelation n a surprising fact that becomes known
+revere v to respect and admire someone deeply
+revoke v to officially cancel something
+revolt n a violent attempt to remove people from power
+riddle n a tricky question or something very hard to understand
+ridicule v to laugh at someone in an unkind way
+rig v to set something up dishonestly so you get the result you want
+righteous a morally good, or believing strongly that you are right
+rigorous a very careful, strict and complete
+riot n a violent public disturbance by a large crowd
+ritual n a set of actions always done in the same way, often for religion
+rival n a person who competes with you for the same thing
+roam v to wander around without a clear direction
+rogue n a dishonest person, or one who does not follow the rules
+rogue a no longer under control or following orders
+ronin n a samurai without a master
+rookie n a person who is new to a job or sport
+rot v to slowly go bad and fall apart
+rout v to defeat an enemy completely
+rubble n broken stones and bricks from a destroyed building
+rugged a rough and uneven, or strong and tough
+ruse n a clever trick
+ruthless a cruel and not caring who gets hurt
+sabotage v to damage something on purpose to stop it from working
+sacrilege n treating something holy without respect
+sadistic a enjoying making other people suffer
+salient a most noticeable or important
+salty a containing salt; also annoyed or bitter (slang)
+salvage v to save something from a disaster or a bad situation
+salvation n being saved from danger, evil or sin
+sanctuary n a safe place where people or animals are protected
+sane a having a healthy mind and thinking normally
+sardonic a mocking and showing no respect, in a bitter way
+satisfaction n the pleasure you feel when you get what you wanted
+saunter v to walk in a slow, relaxed way
+savage a very cruel and violent
+savvy a having practical knowledge and good judgment
+scam n a dishonest trick to get people's money
+scandal n something shocking that makes the public angry or upset
+scathing a criticising someone in a very harsh way
+scatter v to throw or move in many different directions
+scenario n a description of what could possibly happen
+scent n a smell, especially a pleasant one or one left by a person or animal
+scheme n a clever, often dishonest plan
+scoff v to laugh at something because you think it is stupid
+scope n the range of things that something includes, or a tube for seeing far away
+scorn n a strong feeling that someone deserves no respect
+scoundrel n a dishonest man who treats others badly
+scour v to search a place very carefully
+scowl v to look at someone in an angry way
+scramble v to move quickly in a hurried way, or to mix things up
+scrap n a small piece of something, or a small fight
+scroll n a roll of paper with writing on it
+scrutinize v to examine something very carefully
+scrutiny n careful and detailed examination
+scum n a very bad or worthless person
+sedate v to give someone a drug to make them calm or sleepy
+seduce v to tempt someone into sex or into doing something wrong
+seething a extremely angry but trying to hide it
+seize v to take hold of something suddenly and with force
+senile a confused and forgetful because of old age
+senpai n an older student or senior colleague (Japanese)
+sensei n teacher or master (Japanese)
+sentiment n a feeling or an opinion based on emotion
+sentimental a showing too much soft emotion, or connected with happy memories
+serene a calm and peaceful
+serenity n the state of being calm and peaceful
+serial a happening one after another in a series, as with a serial killer
+setup n the way something is arranged, or a trick to make someone look guilty
+sever v to cut off completely
+severe a very bad or serious
+shack n a small, badly built house
+shallow a not deep, or not interested in serious things
+shatter v to break suddenly into many small pieces
+shed v to let something fall off or get rid of it
+sheer a complete and pure, with nothing else mixed in
+shenanigans n silly or dishonest behaviour
+shinobi n a ninja (Japanese)
+shiver v to shake slightly because of cold or fear
+shoddy a badly made or done
+shrewd a quick to understand a situation and use it to your advantage
+shrug v to raise your shoulders to show you do not know or care
+shun v to avoid someone on purpose
+siege n surrounding a place with an army to force it to give up
+significant a important or large enough to be noticed
+simp n someone too eager to please a person they like (slang)
+sincere a honest and really meaning what you say
+sinister a seeming evil or dangerous
+siren n a loud warning sound made by police cars and ambulances
+skeptical a having doubts that something is true
+slander n the crime of saying false things to damage someone's name
+slash v to cut something with a quick, violent movement
+slaughter n the cruel killing of many people or animals
+slaughter v to kill many people or animals cruelly
+sloppy a careless and untidy
+smirk v to smile in an unpleasant, too satisfied way
+smother v to kill someone by covering their face so they cannot breathe
+smug a annoyingly pleased with yourself
+snarl v to speak or growl in an angry way, showing your teeth
+snatch v to grab something quickly and suddenly
+sneaky a doing things secretly and dishonestly
+sneer v to show with your face or words that you have no respect for someone
+snitch n a person who secretly tells the police or a teacher what others did
+snoop v to look around secretly to find private information
+sober a not drunk, or serious and thoughtful
+soil n the top layer of earth where plants grow
+solace n comfort when you are sad
+solemn a very serious
+solitary a done alone, or living alone
+solitude n the state of being alone, often in a pleasant way
+somewhat r a little, but not very much
+sordid a immoral, dishonest and unpleasant
+sorrow n great sadness
+sour a having a sharp taste like lemon, or bad-tempered
+sovereign n a king or queen
+spar v to practise fighting
+spectacular a very impressive to look at
+spineless a having no courage
+spiritual a connected with the soul or religion and not with physical things
+spite n the wish to hurt or annoy someone
+splendid a very impressive, beautiful or excellent
+spontaneous a done suddenly, without planning
+spook v to frighten someone suddenly
+sporadic a happening only sometimes and not regularly
+squalor n very dirty and unpleasant living conditions
+squander v to waste money, time or a chance
+squeal v to make a long, high cry, or to tell the police about someone's crime
+squirm v to twist your body because you are nervous or uncomfortable
+stagger v to walk as if you are about to fall
+stagnant a not moving or developing
+stain n a dirty mark that is hard to remove
+stakes n what you could win or lose
+stalemate n a situation where neither side can win
+stalk v to follow someone secretly and often, in a way that frightens them
+stall v to delay on purpose, or to suddenly stop working like an engine
+startle v to surprise or frighten someone suddenly
+stash n a secret supply of something
+steadfast a firm and loyal, never changing
+steer v to control the direction of a car, ship or conversation
+stern a very serious and strict
+stiff a hard to bend or move
+stifle v to stop something from happening or being expressed
+stifling a too hot or too strict to be comfortable
+stimulate v to make something more active or make someone interested
+stir v to mix a liquid with a spoon, or to cause strong feelings
+stoic a not showing pain or emotion
+stoop v to bend your body forward, or to do something beneath your moral standards
+strain n pressure or worry that is hard to deal with
+strand v to leave someone in a place they cannot get away from
+strangle v to kill someone by squeezing their throat
+strategy n a careful plan for reaching a goal
+stray a lost, without a home or owner
+streak n a long thin mark, or a series of wins or losses
+strenuous a needing a lot of effort or energy
+strict a demanding that rules are always obeyed
+strictly r in a way that must be obeyed with no exceptions
+stroll v to walk slowly in a relaxed way
+stubborn a refusing to change your mind even when others disagree
+stumble v to nearly fall while walking, or to find something by chance
+stun v to shock someone so much that they cannot react
+stunning a extremely beautiful or very surprising
+stunt n a dangerous or surprising action done to entertain or get attention
+subdue v to bring someone under control by force
+submit v to give in to someone's power, or to hand something in
+subpoena n an official order to appear in court
+subside v to become weaker or less strong
+substance n a particular kind of solid, liquid or gas
+subtle a not obvious and therefore hard to notice
+subtlety n a small, clever detail that is not obvious
+succumb v to stop fighting and give in to something
+sufficient a enough for what is needed
+suffocate v to die or feel ill because you cannot breathe
+sullen a silent and bad-tempered
+summon v to order someone to come; call up
+sumptuous a very expensive and impressive
+superficial a only on the surface and not deep or serious
+superfluous a more than is needed
+supernatural a caused by magic, ghosts or gods and not explained by science
+superstitious a believing in magic, luck and signs
+supple a able to bend easily
+suppress v to stop something by force, or to hide a feeling
+surmise v to guess something from what you already know
+surrogate n a person or thing that takes the place of another
+survival n the fact of staying alive through danger
+sus a seeming dishonest or not to be trusted (slang)
+suspend v to stop something for a time, or to send someone away from work or school as punishment
+suspension n being sent away from school or work as a punishment
+suspicion n a feeling that someone has done something wrong
+swamp n an area of very wet, soft land
+sway v to move slowly from side to side, or to change someone's opinion
+swift a very fast
+swine n a pig, or a very unpleasant person
+swoon v to feel very excited by love, or to faint
+sycophant n a person who praises powerful people to get something from them
+sympathy n the feeling of being sorry for someone who is suffering
+symptom n a sign in your body that you are ill
+tacit a understood without being said
+tackle v to deal with a difficult problem, or to force someone to the ground
+tactful a careful not to upset anyone
+tame a not dangerous or wild anymore
+tantrum n a sudden outburst of anger, like that of a small child
+tarnish v to damage someone's good name, or to lose shine
+taunt v to say cruel things to make someone angry or upset
+tease v to make fun of someone in a playful or unkind way
+tedious a long, slow and boring
+temperamental a changing mood quickly and often
+tempt v to make someone want something, especially something they should not have
+temptation n the feeling of wanting something you know you should not have
+tenacious a refusing to give up or let go
+tenant n a person who pays rent to live somewhere
+tender a gentle and loving, or painful when touched
+tense a nervous and unable to relax
+tension n a nervous feeling, or bad feeling between people
+tentative a not certain, or done without confidence
+terminal a causing death and impossible to cure
+terrify v to frighten someone very badly
+terror n a feeling of extreme fear
+theatrics n behaviour that is too emotional and done to get attention
+thee x you, as the object (old-fashioned)
+theft n the crime of stealing
+therapist n a person trained to help people with emotional or physical problems
+thine x yours (old-fashioned)
+thorough a done carefully, with attention to every detail
+thou x you, one person (old-fashioned)
+throng n a large crowd of people
+throughout x in every part of something, or during the whole time
+thrust v to push something suddenly and hard
+thug n a violent person, often a criminal
+thwart v to stop a plan from succeeding
+thy x your (old-fashioned)
+tide n the regular rise and fall of the sea, or a change in events
+tobacco n a plant whose dried leaves are smoked in cigarettes and cigars
+tolerate v to accept something you do not like without complaining
+torment v to make someone suffer very much
+torrent n a large amount of water or words that comes very fast
+touche x said to admit someone made a good point
+traitor n a person who betrays their friends or country
+trample v to walk heavily on something and damage it
+tranquil a calm and quiet
+transform v to change something completely
+transgression n an act that breaks a rule or law
+transmission n the sending of a signal or disease, or the part of a car that changes gears
+traumatic a extremely shocking and upsetting for a long time
+treacherous a not to be trusted, or full of hidden danger
+treachery n betraying someone who trusts you
+treason n the crime of betraying your own country
+treaty n a written agreement between countries
+tremble v to shake slightly because of fear, cold or emotion
+tremendous a very great in size, amount or quality
+trench n a long deep hole dug in the ground, often by soldiers
+trepidation n fear about something that is going to happen
+trespass v to go onto someone's land without permission
+tribe n a group of families who share the same culture and leaders
+tribute n something you do or say to show respect for someone
+trifle n something that has little value or importance
+triumph n a great victory or success
+trivial a not important or serious
+truce n an agreement between enemies to stop fighting for a time
+tuck v to push something into a small or safe place so it stays neat
+tumult n great noise and confusion
+turmoil n a state of great confusion and worry
+tyranny n cruel and unfair rule by someone with total power
+tyrant n a ruler who uses power in a cruel and unfair way
+ulterior a hidden, especially a reason that someone keeps secret
+ultimate a the greatest, final or most important
+ultimately r in the end, after everything else
+unanimous a agreed by everyone
+uncanny a strange and hard to explain
+unconscious a not awake and unable to feel or notice anything
+undercover a working secretly to get information, often for the police
+underestimate v to think someone or something is weaker or less important than they really are
+undermine v to slowly make someone or something weaker
+unhinged a mentally unstable
+unprecedented a never having happened before
+unruly a hard to control
+unscathed a not hurt at all
+unwarranted a not deserved or without good reason
+uphold v to support or defend a law or decision
+uproar n a lot of noise and anger from many people
+urge n a strong feeling that you want or need to do something
+urge v to strongly advise someone to do something
+usurp v to take someone's power or position without the right to it
+usurper n a person who takes power without having the right to it
+utter a complete and total
+utter v to say something or make a sound
+vague a not clear or not detailed
+vain a too proud of your looks or abilities; also useless
+valiant a very brave
+valid a acceptable, legal or based on good reasons
+valor n great courage, especially in battle
+vanish v to disappear suddenly and completely
+vanity n too much pride in your own looks or abilities
+vanquish v to defeat someone completely
+various a several different kinds of
+vast a extremely large
+vendetta n a long fight in which someone tries to get revenge
+vengeance n punishing someone because they hurt you or your family
+venomous a producing poison, or full of hate
+vent v to express strong anger or other feelings
+venture n a new activity or business that involves risk
+verdict n the decision a jury makes in court about whether someone is guilty
+verify v to check that something is true
+vermin n small animals or people seen as harmful and disgusting
+versatile a able to do many different things
+vessel n a ship; also a container, or a body that holds a spirit
+vex v to annoy or worry someone
+viable a able to work or succeed
+vibe n the feeling you get from a person or place
+vicious a violent, cruel and wanting to hurt
+vigilance n careful attention to possible danger
+vigilant a watching carefully for danger or problems
+vigilante n someone who punishes criminals without legal authority
+vigorous a full of energy and strength
+vile a extremely unpleasant or evil
+villain n the bad person in a story
+vindicate v to prove that someone was right or not guilty
+vindictive a wanting to hurt someone who has hurt you
+violate v to break a law, promise or rule, or to treat something without respect
+violation n an action that breaks a rule, law or agreement
+virtuous a behaving in a morally good way
+visual a connected with seeing
+vital a extremely important or necessary for life
+void n a large empty space, or a feeling of emptiness
+voila x there it is; said when showing a result
+volatile a likely to change suddenly and become dangerous
+vomit v to bring food back up from the stomach through the mouth
+vow n a serious promise
+voyage n a long journey by ship or in space
+vulgar a rude and not polite, often about sex
+vulnerable a easily hurt, attacked or influenced
+wager n an agreement to risk money on a result
+wail v to make a long, loud, sad cry
+warden n the person in charge of a prison
+warehouse n a large building where goods are stored
+warlock n a man with evil magic powers
+warrant n a legal document that lets police search or arrest
+wary a careful because of possible danger
+wealth n a large amount of money or property
+weary a very tired
+weep v to cry quietly because you are very sad
+whack v to hit something hard, or in crime stories, to murder someone
+whence x from what place (old-fashioned)
+whereas x but in contrast; compared with the fact that
+whereby x by which; through which
+wherein x in which
+whereupon x immediately after which
+whilst x during the time that; while
+whim n a sudden wish to do something without a good reason
+whimper v to make small, weak crying sounds
+whine v to complain in an annoying, sad voice
+whither x to what place (old-fashioned)
+whomever x any person that, as the object
+whosoever x any person who
+wicked a morally very bad or evil
+wield v to hold and use a weapon or power
+wily a clever at getting what you want by tricks
+wisdom n the ability to make good decisions because of experience
+wit n the ability to say clever and funny things
+withdraw v to take something back, or to move away from a place or activity
+wither v to become weak and dry and begin to die
+withhold v to refuse to give someone something, such as information
+witty a clever and funny with words
+wizard n a man with magic powers
+woe n great sadness or trouble
+worship v to pray to a god, or to love and admire someone too much
+worthless a having no value or use
+wrath n extreme anger
+wreak v to cause great damage or harm
+wrench v to pull or twist something suddenly and hard
+wrestle v to fight by holding and throwing someone, or to struggle with a problem
+wretch n a very unlucky or a very bad person
+wry a showing that you find a bad situation slightly funny
+ye x you, several people (old-fashioned)
+yearn v to want something very much, with sadness
+yield v to give up or give way
+yikes x said when shocked or alarmed
+yokai n spirits and monsters in Japanese folklore
+zealot n a person with extreme beliefs, often about religion
+zealous a very enthusiastic, sometimes too much
+torpedo n an underwater weapon that explodes when it hits a ship
+acid n a strong chemical that can burn or dissolve things
+depth n how deep something is, from the top to the bottom
+outcome n the final result of something
+exhibition n a public show of art or other interesting things
+demonstration n showing how something works, or a public protest
+platform n a raised flat surface, such as where people wait for a train
+suggestive a making people think of something, often of sex
+implement v to put a plan or decision into action
+snobby a thinking you are better than people of a lower social class
+smite v to hit someone very hard, in old stories
+drab a dull, without colour or interest
+sag v to bend or hang down in the middle
+anchor n a heavy metal object dropped to stop a ship from moving
+tangled a twisted together in an untidy way
+gutter n a channel at the side of a road or roof that carries rainwater away
+sniper n a person who shoots at people from a hidden place far away
+corridor n a long passage inside a building with doors on each side
+dagger n a short pointed knife used as a weapon
+trooper n a police officer or a soldier of low rank
+serum n a liquid used to cure or prevent an illness, or to make someone tell the truth
+sewer n an underground pipe that carries away waste water
+dungeon n a dark underground prison in a castle
+convoy n a group of vehicles or ships travelling together for safety
+battalion n a large group of soldiers made of several companies
+regiment n a large military group made of several battalions
+squadron n a group of military planes, ships or soldiers
+cavalry n soldiers who fight on horses, or in fast vehicles
+artillery n large, powerful guns used by an army
+warhead n the exploding front part of a missile
+grenade n a small bomb thrown by hand
+ammunition n bullets and shells fired from weapons
+affidavit n a written statement that you swear is true, used in court
+testimony n what a witness says in court
+testify v to tell a court what you know about a case
+defendant n the person accused of a crime in court
+plaintiff n the person who brings a case against someone in court
+juror n one of the people in a jury who decide a court case
+forensic a using science to help solve a crime
+morphine n a very strong drug used to stop pain
+sedative n a drug that makes you calm or sleepy
+hemorrhage n heavy bleeding inside the body
+seizure n a sudden attack of illness that makes the body shake
+stroke n a sudden illness in the brain that can stop part of the body from moving
+paralyze v to make someone unable to move
+toxin n a poisonous substance made by a living thing
+contagious a easily passed from one person to another, like a disease
+terminal n the building where a journey by plane, bus or ship begins or ends
+mansion n a very large and expensive house
+heirloom n a valuable object passed down in a family for many years
+dowry n money or property a bride's family gives to her husband
+monarch n a king or queen
+throne n the special chair of a king or queen, or their power
+dynasty n a series of rulers from the same family
+nobility n people of the highest social class, such as dukes and lords
+knave n a dishonest man, in old stories
+sorcerer n a man who uses magic, often for evil
+sorcery n magic, especially when used for evil
+incantation n special words said to make magic happen

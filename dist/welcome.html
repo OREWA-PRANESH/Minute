@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Minute: level check</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="page.css">
+<style>
+  /* The page is a video being watched: scene, subtitle, card, and a progress bar along the bottom. */
+  body { min-height: 100vh; position: relative; display: grid; grid-template-rows: auto 1fr; overflow-x: hidden; }
+  .scene { position: fixed; }
+  .veil { position: fixed; inset: 0; background: linear-gradient(90deg, rgb(8 9 18 / .97), rgb(8 9 18 / .9) 30%, rgb(8 9 18 / .5) 52%, rgb(8 9 18 / .06) 78%); transition: background .3s; }
+  body[data-step=quiz] .veil { background: radial-gradient(60% 55% at 50% 78%, rgb(8 9 18 / .93), rgb(8 9 18 / .8) 45%, rgb(8 9 18 / 0)), linear-gradient(rgb(8 9 18 / .4), rgb(8 9 18 / .05) 40%, rgb(8 9 18 / .6)); }
+  header, main { position: relative; }
+  header { padding: 26px clamp(20px, 5vw, 64px); }
+  main { padding: 0 clamp(20px, 5vw, 64px) 40px; display: grid; }
+  section { grid-area: 1 / 1; min-width: 0; }
+  h1 { font-size: clamp(38px, 5.6vw, 72px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+  .lead { font-size: 18px; line-height: 1.5; max-width: 44ch; margin-top: 20px; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+  .actions .main { padding: 14px 24px; font-size: 17px; }
+  .actions .quiet { padding: 14px 16px; color: #d5d8e4; }
+  .actions + .dim { margin-top: 18px; max-width: 52ch; color: #c3c7d6; }
+
+  #intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 1fr auto; gap: 30px 40px; }
+  #intro .pitch { align-self: center; max-width: 620px; }
+  #demo-card { align-self: start; min-height: 130px; }
+  #demo-line { grid-column: 1 / -1; justify-self: center; text-align: center; font-size: clamp(18px, 2vw, 25px); line-height: 1.5; min-height: 1.6em; }
+
+  #quiz { align-self: end; justify-self: center; width: min(620px, 100%); text-align: center; padding-bottom: 34px; }
+  #quiz output { display: inline-block; font: 700 clamp(34px, 5.4vw, 60px)/1.2 "Hanken", sans-serif; margin: 22px 0 34px; padding: .06em .5em .12em; }
+  #ask { font-size: 18px; font-weight: 600; }
+  .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .answers button { padding: 17px; font-size: 17px; background: rgb(20 23 36 / .86); }
+  .answers button:hover { background: rgb(48 54 78 / .92); }
+  .answers button.main { background: var(--sub); }
+  .answers button.main:hover { background: #ffe47e; }
+  kbd { font: 700 12px/1 "Hanken", sans-serif; opacity: .65; margin-left: 9px; }
+  .bar { position: fixed; inset: auto 0 0; height: 6px; background: rgb(255 255 255 / .22); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--sub); transition: width .25s; }
+
+  #manual, #done { align-self: center; max-width: 620px; padding: 12px 0 24px; }
+  #manual h1, #done h1 { font-size: clamp(34px, 4.4vw, 56px); }
+  .levels { display: grid; gap: 8px; margin-top: 26px; }
+  .levels button { display: grid; gap: 1px; text-align: left; padding: 13px 18px; font-size: 17px; background: rgb(24 28 43 / .96); }
+  .levels button:hover { background: var(--sub); color: var(--on-sub); }
+  .levels button:hover .dim { color: inherit; }
+  .levels .dim { font-weight: 400; font-size: 15px; }
+  .next { margin: 28px 0 0; padding: 0; list-style: none; background: rgb(18 21 33 / .96); border-radius: 14px; }
+  .next li { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 17px 20px; }
+  .next li + li { border-top: 1px solid rgb(255 255 255 / .1); }
+  @media (max-width: 860px) { #intro { grid-template-columns: 1fr; } #demo-card { grid-row: 2; justify-self: end; } }
+</style>
+<body data-step="intro">
+<canvas id="scene" class="scene" aria-hidden="true"></canvas><div class="veil"></div>
+<header><span class="logo"><img src="icons/128.png" alt="">Minute</span></header>
+<main>
+  <section id="intro">
+    <div class="pitch">
+      <h1>Never pause to look up a word</h1>
+      <p class="lead">Minute explains the hard words in your subtitles while you watch. First, a one-minute check to learn which words are hard for you.</p>
+      <div class="actions"><button id="start" class="main">Check my level</button><button id="skip" class="quiet">Choose it myself</button></div>
+      <p class="dim">25 words, one at a time. Some are very rare and a few are invented, so “Not sure” is a normal answer.</p>
+    </div>
+    <div id="demo-card" aria-hidden="true"></div>
+    <p id="demo-line" aria-hidden="true"></p>
+  </section>
+  <section id="quiz" hidden>
+    <p id="ask">Do you know what this means? <span id="count" class="dim"></span></p>
+    <output id="word" class="subtitle" aria-live="polite"></output>
+    <div class="answers"><button id="no">Not sure<kbd>←</kbd></button><button id="yes" class="main">I know it<kbd>→</kbd></button></div>
+    <div class="bar"><i id="progress"></i></div>
+  </section>
+  <section id="manual" hidden>
+    <h1>How much do you follow without subtitles?</h1>
+    <div id="levels" class="levels"></div>
+  </section>
+  <section id="done" hidden>
+    <h1 id="result"></h1>
+    <p id="explain" class="lead"></p>
+    <ul class="next">
+      <li>Play something on YouTube, Netflix, Crunchyroll or Hotstar with English subtitles on. A small card explains each hard word.</li>
+      <li>Press Save to keep a word, or Know it to stop seeing it. You can drag the card anywhere.</li>
+      <li><label for="sites">Use Minute on all other video sites too. Chrome will ask you to allow it.</label><input id="sites" class="switch" type="checkbox"></li>
+    </ul>
+    <div class="actions"><button id="watch" class="main">Open YouTube</button><button id="mine" class="quiet">My vocabulary</button><button id="again" class="quiet">Check again</button></div>
+  </section>
+</main>
+<script src="welcome.js"></script>
+</body>
+</html>
