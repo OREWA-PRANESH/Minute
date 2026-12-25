@@ -6,7 +6,8 @@
 **Understand the hard words in your subtitles without pausing.**
 
 A free Chrome extension for people who learn English from series, films and anime.<br>
-It learns your level, then explains only the words that are hard for you.
+It learns your level, then explains only the words that are hard for you.<br>
+Works on YouTube, Netflix, Crunchyroll, Hotstar, etc.
 
 **[See it in action](https://orewa-pranesh.github.io/MeanIt/)**
 
@@ -37,7 +38,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 | Crunchyroll | Supported, with English subtitles or English [CC]. Reload an episode that was open before you added MeanIt |
 | Hotstar | Supported |
 | Prime Video | Set up, but not yet tried on the real site |
-| Other sites | Turn on **Work on all video sites** from the toolbar icon. Works with most web players |
+| Other sites with subtitles | Turn on **Work on all video sites** from the toolbar icon. Works with most web players |
 
 ## Use
 
