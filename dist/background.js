@@ -35,6 +35,7 @@
   var BEFORE_NOUN = set("the a an this that these those my your his her its our their some any no every each another of with without for");
   var BEFORE_VERB = set("to will would can could should shall must may might don't didn't doesn't won't can't cannot couldn't wouldn't shouldn't let's i you we they he she who i'll you'll we'll they'll he'll she'll i'd you'd we'd they'd gonna please never");
   var BEFORE_ADJ = set("is are was were be been am being so very too pretty really more most quite feel feels felt look looks seem seems i'm you're he's she's it's we're they're that's");
+  var BEFORE_VERB_S = set("he she it who that this which never");
   var FUNCTION = set("the a an and or but if of in on at to from by with for as is are was were be been am it he she they we you i me him her them us that this who what when where why how not no so than then there here all just now up down out off over");
   var DETERMINER = set("the a an my your his her its our their this that these those some any no every each another");
   var newTabState = () => ({ names: /* @__PURE__ */ new Set(), words: 0, english: 0 });
@@ -84,7 +85,7 @@
       return Object.hasOwn(s, word) ? s[word] : void 0;
     }
     /** Finds the dictionary word behind a form seen in a subtitle. */
-    async resolve(word, hint, passive = false) {
+    async resolve(word, hint, passive = false, before = "") {
       const own = await this.entry(word);
       const bases = [];
       for (const c of baseForms(word, this.meta.irregular)) {
@@ -94,7 +95,8 @@
       bases.sort((a, b) => a.entry[0] - b.entry[0]);
       if (!own && !bases.length) return null;
       const rank = Math.min(own?.[0] ?? Infinity, bases[0]?.entry[0] ?? Infinity, this.common.get(word) ?? Infinity);
-      const base = bases.find((b) => b.pos === hint) ?? bases[0];
+      const want = !word.endsWith("s") ? hint : BEFORE_VERB_S.has(before) ? "v" : BEFORE_VERB.has(before) || hint === "a" ? "n" : hint;
+      const base = bases.find((b) => b.pos === want) ?? bases.find((b) => b.word === bases[0].word && b.pos === b.entry[1][0][0]) ?? bases[0];
       const verb = bases.find((b) => b.pos === "v");
       const inflected = /(ed|ing)$/.test(word) && verb && (!own || verb.entry[0] <= own[0] * 1.5);
       const ownFits = own && (!inflected || hint !== "v" && !passive && own[1].some((s) => s[0] === hint));
@@ -103,8 +105,7 @@
       if (!pick) return { word, entry: own, rank, pos: hint };
       return { word: pick.word, entry: pick.entry, rank, pos: pick.pos };
     }
-    hint(tokens, i) {
-      const before = tokens[i].start ? "" : tokens[i - 1]?.lower ?? "";
+    hint(tokens, i, before) {
       const next = tokens[i + 1];
       const after = next && !next.start ? next.lower : "";
       if (tokens[i].lower.endsWith("ly")) return null;
@@ -150,12 +151,13 @@
           tab.names.add(t.lower.replace(/'s$/, ""));
           continue;
         }
-        const hint = this.hint(tokens, i);
+        const before = t.start ? "" : tokens[i - 1]?.lower ?? "";
+        const hint = this.hint(tokens, i, before);
         for (const words2 of readings(t.lower)) {
           let matched = false;
           for (const w of words2) {
             if (w.length < 3 || FUNCTION.has(w)) continue;
-            const found = await this.resolve(w, words2.length > 1 ? null : hint, tokens[i + 1]?.lower === "by");
+            const found = await this.resolve(w, words2.length > 1 ? null : hint, tokens[i + 1]?.lower === "by", words2.length > 1 ? "" : before);
             if (!found) continue;
             matched = true;
             if (tab.names.has(w) && capital) continue;
@@ -240,6 +242,12 @@
   var viewer = () => ({ level: settings.level, amount: settings.amount, status: (w) => words.get(w)?.status });
   var tabs = /* @__PURE__ */ new Map();
   var writes = Promise.resolve();
+  var inTurn = (job) => {
+    const done = writes.then(job);
+    writes = done.catch(() => {
+    });
+    return done;
+  };
   async function handle(message, sender) {
     await ready;
     switch (message.type) {
@@ -250,12 +258,15 @@
         void chrome.storage.session.set({ [`tab:${tabId}`]: Date.now() });
         return (await getEngine()).analyse(message.text.slice(0, 600), viewer(), state);
       }
-      case "mark": {
-        const job = writes.then(() => mark(message));
-        writes = job.catch(() => {
+      case "mark":
+        return inTurn(() => mark(message));
+      case "restore":
+        return inTurn(() => put(message.word, message.record));
+      case "longer":
+        return inTurn(async () => {
+          const record = words.get(message.word);
+          if (record?.line && message.line.startsWith(record.line)) await put(message.word, { ...record, line: message.line });
         });
-        return job;
-      }
       case "lookup":
         return (await getEngine()).lookup(message.word, viewer());
       case "tab":
@@ -263,28 +274,28 @@
     }
   }
   async function mark({ card, status, line, source, url }) {
-    const key = `w:${card.word}`;
-    const before = words.get(card.word);
-    let level = settings.level - (before?.shift ?? 0);
+    const before = words.get(card.word) ?? null;
+    await put(card.word, status && {
+      status,
+      pos: card.pos,
+      def: card.def,
+      rank: card.rank,
+      line: line || before?.line || "",
+      source: (line ? source : before?.source) || "",
+      url: (line ? url : before?.url) || "",
+      at: Date.now(),
+      shift: shiftFor(settings.level - (before?.shift ?? 0), card.rank, status)
+    });
+    return before;
+  }
+  async function put(word, record) {
+    const key = `w:${word}`, level = settings.level - (words.get(word)?.shift ?? 0) + (record?.shift ?? 0);
     const update = {};
-    if (status) {
-      const shift = shiftFor(level, card.rank, status);
-      level += shift;
-      const record = {
-        status,
-        pos: card.pos,
-        def: card.def,
-        rank: card.rank,
-        line: line || before?.line || "",
-        source: (line ? source : before?.source) || "",
-        url: (line ? url : before?.url) || "",
-        at: Date.now(),
-        shift
-      };
+    if (record) {
       update[key] = record;
-      words.set(card.word, record);
+      words.set(word, record);
     } else {
-      words.delete(card.word);
+      words.delete(word);
       await chrome.storage.local.remove(key);
     }
     if (level !== settings.level) {
@@ -331,6 +342,14 @@
     } else if (!allowed && registered) await chrome.scripting.unregisterContentScripts({ ids: ["all-sites"] });
   }
   async function injectOpenTabs() {
+    const scripts = chrome.runtime.getManifest().content_scripts;
+    for (const { js, matches, world } of scripts) {
+      if (!world) continue;
+      for (const tab of await chrome.tabs.query({ url: matches })) {
+        if (tab.id && !tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id }, files: js, world }).catch(() => {
+        });
+      }
+    }
     for (const tab of await chrome.tabs.query({ url: ["http://*/*", "https://*/*"] })) {
       if (tab.id && !tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, files: ["content.js"] }).catch(() => {
       });

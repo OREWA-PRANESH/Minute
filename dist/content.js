@@ -196,6 +196,14 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.showKeys();
       this.open();
     }
+    /** Some players write a line word by word: keep the whole of it. */
+    extend(line) {
+      for (const i of this.items) {
+        if (line === i.line || !line.startsWith(i.line)) continue;
+        i.line = line;
+        if (i.changed) this.events.longer?.(i.card.word, line);
+      }
+    }
     /** Presses a button by its key. False when there is nothing on screen to press. */
     press(name) {
       const button = this.host.style.visibility === "hidden" ? void 0 : this.target(name);
@@ -248,7 +256,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       item.done = done;
       item.changed = ++this.presses;
       item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1e3 : TIME_TO_UNDO);
-      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line);
+      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line, !done && saved === item.was);
       this.render(item);
       this.showKeys();
       this.place();
@@ -578,7 +586,9 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     if (stopped) return;
     const shown = /* @__PURE__ */ new Map();
     let video = null;
-    let latest = 0;
+    let latest = 0, current = "";
+    const before = /* @__PURE__ */ new Map();
+    let marks = Promise.resolve();
     const send = async (message) => {
       try {
         return await chrome.runtime.sendMessage(message);
@@ -588,9 +598,17 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       }
     };
     const overlay = new Overlay(settings, {
-      mark(card, status, line) {
+      mark(card, status, line, back) {
         shown.set(card.word, Date.now());
-        void send({ type: "mark", card, status, line, source: sourceTitle(), url: location.href.split("#")[0] });
+        const source = sourceTitle(), url = location.href.split("#")[0];
+        marks = marks.then(async () => {
+          const record = back ? before.get(card.word) : void 0;
+          if (record !== void 0) await send({ type: "restore", word: card.word, record });
+          else before.set(card.word, await send({ type: "mark", card, status, line, source, url }));
+        });
+      },
+      longer(word, line) {
+        marks = marks.then(() => send({ type: "longer", word, line }));
       },
       async moved(x, y) {
         const { settings: s } = await chrome.storage.local.get("settings");
@@ -598,14 +616,16 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       }
     });
     const reader = new SubtitleReader(async (text) => {
-      const id = ++latest;
+      const id = ++latest, line = text.replace(/\s*\n\s*/g, " ");
+      current = line;
+      overlay.extend(line);
       const cards = await send({ type: "line", text });
       if (!cards?.length || !settings.enabled || latest - id > 2) return;
       const now = Date.now();
       const fresh = cards.filter((c) => now - (shown.get(c.word) ?? -COOLDOWN) >= COOLDOWN).slice(0, settings.maxCards);
       if (!fresh.length) return;
       for (const c of fresh) shown.set(c.word, now);
-      overlay.show(fresh, text.replace(/\s*\n\s*/g, " "));
+      overlay.show(fresh, current.startsWith(line) ? current : line);
     });
     const refresh = () => {
       if (!chrome.runtime?.id) return stop();

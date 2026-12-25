@@ -117,8 +117,9 @@ for (const [w, keys] of lemmas) {
   for (const k of keys) n[k[0]] = (n[k[0]] ?? 0) + (tagCount.get(`${w}|${k}`) ?? 0) + 0.01;
   mainPos.set(w, Object.entries(n).sort((a, b) => b[1] - a[1])[0][0]);
 }
-const finish = (text) => `${text[0].toUpperCase()}${text.slice(1).replace(/[.;:,\s]+$/, '')}${/[.!?…]$/.test(text) ? text.at(-1) : '.'}`;
-const clean = (gloss) => gloss.replace(/[;:,]?\s*"[\s\S]*$/, '').replace(/`([^']*)'/g, '$1').replace(/\s+/g, ' ').replace(/[;:,\s-]+$/, '') || gloss.replace(/"/g, '');
+const finish = (raw) => { const text = raw.replace(/, \(/g, ' ('); return `${text[0].toUpperCase()}${text.slice(1).replace(/[.;:,\s]+$/, '')}${/[.!?…]$/.test(text) ? text.at(-1) : '.'}`; };
+const clean = (gloss) => gloss.replace(/[;:,]?\s*"[\s\S]*$/, '').replace(/`([^']*)'/g, '$1').replace(/\s+/g, ' ').replace(/[;:,\s(-]+$/, '') || gloss.replace(/"/g, '');
+const unbracket = (text) => { while (/\([^()]*\)/.test(text)) text = text.replace(/\s*\([^()]*\)/g, ''); return text; };
 
 /** A very common word with the same meaning, to help out definitions of two or three words. */
 function commonTwin(lemma, key) {
@@ -127,14 +128,23 @@ function commonTwin(lemma, key) {
       && mainPos.get(w) === key[0] && !w.startsWith(lemma.slice(0, 4)) && !RUDE.test(w))
     .sort((a, b) => rank.get(a) - rank.get(b))[0];
 }
+/** Adds the second half of a definition: as another way to say it, or in brackets when it is only a note ("of rulers", "in logic"). */
+function join(first, next, pos) {
+  next = next.replace(/^or\b[\s-]*/, '');
+  if (/^(e\.g\.|i\.e\.)$/.test(next) || /^[\w' ]+ (is|are) (formal|often|sometimes) /.test(next)) return first; // about another word, or cut off before its example
+  const [word, after] = next.split(/[^a-z-]+/);
+  if (pos === 'v' ? (hasPos(word, 'v') && word !== 'like') || (word.endsWith('ly') && hasPos(after, 'v')) : !/^(e\.g\.|i\.e\.|also|and|hence)[\s,]/.test(next)) return `${first}, or ${pos === 'v' ? 'to ' : ''}${next}`;
+  if (first.endsWith(' of') && next.startsWith('of ')) return first + next.slice(2);
+  return /[()]/.test(next) ? `${first}, ${next}` : `${first} (${next})`;
+}
 const LONG = 125;
 function sentence(lemma, key) {
   const pos = key[0];
-  let text = clean(synsets.get(key).gloss).replace(/^\([^)]*\)\s*/, '') || clean(synsets.get(key).gloss);
-  if (text.length > LONG) text = text.replace(/\s*\([^)]*\)/g, '');
+  let text = clean(synsets.get(key).gloss).replace(/^\((?:[^()]|\([^()]*\))*\)\s*/, '') || clean(synsets.get(key).gloss);
+  if (text.length > LONG) text = unbracket(text);
   const parts = text.split(/;\s+/).map((p) => (pos === 'v' ? p.replace(/^to /, '') : p)).filter(Boolean);
   let out = (pos === 'v' ? 'to ' : '') + parts[0];
-  if (parts[1] && !/^(especially|usually|often|sometimes|used|not |the |it |they )/.test(parts[1]) && pos !== 'n' && out.length + parts[1].length < LONG) out += (pos === 'v' ? ', or to ' : ', or ') + parts[1];
+  if (parts[1] && !/^(especially|usually|often|sometimes|used|not |the |it |they )/.test(parts[1]) && pos !== 'n' && out.length + parts[1].length < LONG) out = join(out, parts[1], pos);
   else if (parts[1] && out.length + parts[1].length < LONG) out += `; ${parts[1]}`;
   if (out.length > LONG + 20) out = `${out.slice(0, out.lastIndexOf(' ', LONG)).replace(/[,;\s]+$/, '')}…`;
   const twin = out.length < 48 && commonTwin(lemma, key);

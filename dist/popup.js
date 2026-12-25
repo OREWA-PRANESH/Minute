@@ -166,7 +166,7 @@
     const builtIn = /^https?:\/\/([\w-]+\.)*(youtube|netflix|crunchyroll|hotstar|primevideo)\.com\//.test(url);
     const last = tab?.id ? await send({ type: "tab", tabId: tab.id }) : null;
     $("sites-row").hidden = builtIn;
-    $("status").textContent = !enabled ? "MeanIt is off. No words will be explained." : last && Date.now() - last < 6e4 ? "Reading the subtitles on this page." : builtIn || $("sites").checked ? "No subtitles seen in this tab yet. Turn on English subtitles in the player." : "MeanIt is not on for this site yet. Turn this on to use it on every video site.";
+    $("status").textContent = !enabled ? "MeanIt is off. No words will be explained." : last && Date.now() - last < 6e4 ? "Reading the subtitles on this page." : builtIn || $("sites").checked ? `No subtitles seen in this tab yet. Turn on English subtitles in the player${/crunchyroll\.com\/(.+\/)?watch\//.test(url) ? ", or reload the page if it was open before you added MeanIt" : ""}.` : "MeanIt is not on for this site yet. Turn this on to use it on every video site.";
   }
   async function main() {
     drawScene($("scene"), 0.94);
@@ -200,11 +200,11 @@
       }
       const { card, senses } = found;
       const save = el("button", { textContent: card.saved ? "Saved" : "Save", disabled: card.saved });
-      let saved2 = false;
-      save.onclick = async () => {
-        saved2 = !saved2;
-        save.textContent = saved2 ? "Undo save" : "Save";
-        await send({ type: "mark", card, status: saved2 ? "saved" : null, line: "", source: "", url: "" });
+      let saved2 = false, before = Promise.resolve(null);
+      save.onclick = () => {
+        const on = saved2 = !saved2;
+        save.textContent = on ? "Undo save" : "Save";
+        before = before.then((record) => send(on ? { type: "mark", card, status: "saved", line: "", source: "", url: "" } : { type: "restore", word: card.word, record }));
       };
       $("result").replaceChildren(el(
         "div",

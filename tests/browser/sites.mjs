@@ -1,8 +1,8 @@
 // Crunchyroll and Hotstar page structure, as seen on the real sites in December 2026.
 import assert from 'node:assert/strict';
-import { cards, checks, launch, serve, shots, sleep, until, waitWord } from './lib.mjs';
+import { cards, checks, launch, launchThenInstall, serve, shots, sleep, until, waitWord } from './lib.mjs';
 
-const { browser, worker, close } = await launch();
+const { browser, worker, id, close } = await launch();
 const t = checks('sites');
 const cdn = 'vod-fy-mod.crunchyrollcdn.com';
 const ass = (lines) => `[Events]\nFormat: Layer,Start,End,Style,Name,MarginL,MarginR,MarginV,Effect,Text\n${lines.map(([from, to, text, style = 'main']) => `Dialogue: 0,0:00:${from},0:00:${to},${style},,0,0,0,,${text}`).join('\n')}\n`;
@@ -77,6 +77,23 @@ await t.step('Hotstar: explains words without any extra permission', async () =>
   await sleep(900);
   await page.evaluate(() => say('She gave me an ominous\nlook.'));
   await waitWord(page, 'ominous');
+});
+await t.step('Crunchyroll: the popup says to reload an episode that was open before MeanIt was added', async () => {
+  const popup = await browser.newPage();
+  await popup.evaluateOnNewDocument(() => { chrome.tabs.query = async () => [{ id: 999999, url: 'https://www.crunchyroll.com/watch/E1/exam' }]; });
+  await popup.goto(`chrome-extension://${id}/popup.html`);
+  assert.match(await until(() => popup.$eval('#status', (e) => e.textContent), 'status'), /reload/i);
+  await popup.close();
+});
+await t.step('Crunchyroll: in a tab that was open before MeanIt was added, the next episode works', async () => {
+  let tab;
+  const late = await launchThenInstall(async (b) => { tab = await b.newPage(); await serve(tab, routes); await tab.goto('https://www.crunchyroll.com/watch/E1/exam'); await sleep(500); });
+  try {
+    await tab.bringToFront();
+    await until(() => tab.evaluate(() => window.__meanitPage), 'MeanIt in the open tab', 10000); await sleep(900);
+    await tab.evaluate(() => start('E2', 'en-US'));
+    await waitWord(tab, 'preposterous');
+  } finally { await late.close(); }
 });
 await t.step('no page errors', async () => { assert.deepEqual(errors, []); });
 await close();

@@ -41,6 +41,12 @@ test('uses the words around it to pick the part of speech', async () => {
   assert.equal(await pos('They plan to ambush us tonight.', 'ambush'), 'verb');
   assert.equal(await pos('We walked into an ambush.', 'ambush'), 'noun');
 });
+test('reads a plural as a noun, and -s after its subject as a verb', async () => {
+  for (const [line, word, pos] of [
+    ['They are digging trenches near the border.', 'trench', 'noun'], ['I love riddles.', 'riddle', 'noun'], ['He lied to tenants.', 'tenant', 'noun'], ['The breaches widened.', 'breach', 'noun'],
+    ['She shackles him.', 'shackle', 'verb'], ['It was a dream that haunts me.', 'haunt', 'verb'], ['It spurs change.', 'spur', 'verb'],
+  ]) assert.equal((await engine.analyse(line, viewer(2000))).find((c) => c.word === word)?.pos, pos, line);
+});
 test('handles apostrophes, hyphens, tags, curly quotes and accents', async () => {
   assert.deepEqual(await words("The wretch's <i>ominous</i> laugh"), ['ominous', 'wretch']);
   assert.deepEqual(await words('Stop grovelin’ now, would you?'), ['grovel']);
@@ -66,6 +72,23 @@ test('looks up any word, and says so when there is none', async () => {
   assert.equal((await engine.lookup('went', viewer())).card.word, 'go');
   assert.equal(await engine.lookup('zzqx', viewer()), null);
   assert.equal(await engine.lookup('  ', viewer()), null);
+});
+test('meanings made of two parts still read as English', async () => {
+  const def = async (w) => (await engine.lookup(w, viewer())).card.def;
+  assert.equal(await def('overthrow'), 'To cause the downfall of rulers.');
+  assert.equal(await def('whisper'), 'To speak softly (in a low voice).');
+  assert.equal(await def('deduce'), 'To conclude by reasoning (in logic).');
+  assert.ok((await engine.lookup('hover', viewer())).senses.some((s) => s[1] === 'To hang in the air, or to fly or be suspended above.'));
+  const shards = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map((l) => [l, read(l)]));
+  const isVerb = (w) => shards[w[0]]?.[w]?.[1].some((s) => s[0] === 'v');
+  const wrong = [];
+  for (const shard of Object.values(shards)) for (const [w, [, senses]] of Object.entries(shard)) for (const [pos, text] of senses) {
+    // "or to apply a primer", "or to happily accept an idea", but not "or to of rulers"
+    const [, first, second] = (pos === 'v' && /, or to ([a-z-]+)[^a-z-]*([a-z-]*)/i.exec(text)) || [];
+    if (first && (!isVerb(first) || first === 'like') && !(first.endsWith('ly') && isVerb(second))) wrong.push(`${w}: ${text}`);
+    if (/, or (or|also|e\.g|i\.e)\b|, \(/.test(text) || text.split('(').length !== text.split(')').length) wrong.push(`${w}: ${text}`);
+  }
+  assert.deepEqual(wrong, []);
 });
 test('every meaning is one tidy sentence that fits the card', () => {
   for (const l of 'abcdefghijklmnopqrstuvwxyz') for (const [w, [, senses]] of Object.entries(read(l))) for (const [, def] of senses) {

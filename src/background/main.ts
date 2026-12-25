@@ -27,7 +27,9 @@ const viewer = () => ({ level: settings.level, amount: settings.amount, status: 
 
 // ---------- Messages ----------
 const tabs = new Map<number, TabState>();
-let writes: Promise<unknown> = Promise.resolve(); // one at a time, so quick taps cannot overwrite each other
+let writes: Promise<unknown> = Promise.resolve();
+/** One at a time, so quick taps cannot overwrite each other. */
+const inTurn = <T>(job: () => Promise<T>): Promise<T> => { const done = writes.then(job); writes = done.catch(() => {}); return done; };
 
 async function handle(message: Request, sender: chrome.runtime.MessageSender): Promise<unknown> {
   await ready;
@@ -39,33 +41,37 @@ async function handle(message: Request, sender: chrome.runtime.MessageSender): P
       void chrome.storage.session.set({ [`tab:${tabId}`]: Date.now() });
       return (await getEngine()).analyse(message.text.slice(0, 600), viewer(), state);
     }
-    case 'mark': {
-      const job = writes.then(() => mark(message));
-      writes = job.catch(() => {});
-      return job;
-    }
+    case 'mark': return inTurn(() => mark(message));
+    case 'restore': return inTurn(() => put(message.word, message.record));
+    case 'longer': return inTurn(async () => {
+      const record = words.get(message.word);
+      if (record?.line && message.line.startsWith(record.line)) await put(message.word, { ...record, line: message.line });
+    });
     case 'lookup': return (await getEngine()).lookup(message.word, viewer());
     case 'tab': return (await chrome.storage.session.get(`tab:${message.tabId}`))[`tab:${message.tabId}`] ?? null;
   }
 }
 
-async function mark({ card, status, line, source, url }: Extract<Request, { type: 'mark' }>) {
-  const key = `w:${card.word}`;
-  const before = words.get(card.word);
-  let level = settings.level - (before?.shift ?? 0); // take back what the previous mark did
+/** Marks a word, and answers with what was known about it before, for Undo. */
+async function mark({ card, status, line, source, url }: Extract<Request, { type: 'mark' }>): Promise<WordRecord | null> {
+  const before = words.get(card.word) ?? null;
+  await put(card.word, status && {
+    status, pos: card.pos, def: card.def, rank: card.rank,
+    line: line || before?.line || '', source: (line ? source : before?.source) || '', url: (line ? url : before?.url) || '',
+    at: Date.now(), shift: shiftFor(settings.level - (before?.shift ?? 0), card.rank, status),
+  });
+  return before;
+}
+
+/** Stores or forgets a word. The level takes back what the word's last mark did, and follows the new one. */
+async function put(word: string, record: WordRecord | null) {
+  const key = `w:${word}`, level = settings.level - (words.get(word)?.shift ?? 0) + (record?.shift ?? 0);
   const update: Record<string, unknown> = {};
-  if (status) {
-    const shift = shiftFor(level, card.rank, status);
-    level += shift;
-    const record: WordRecord = {
-      status, pos: card.pos, def: card.def, rank: card.rank,
-      line: line || before?.line || '', source: (line ? source : before?.source) || '', url: (line ? url : before?.url) || '',
-      at: Date.now(), shift,
-    };
+  if (record) {
     update[key] = record;
-    words.set(card.word, record);
+    words.set(word, record);
   } else {
-    words.delete(card.word);
+    words.delete(word);
     await chrome.storage.local.remove(key);
   }
   if (level !== settings.level) { settings = { ...settings, level }; update.settings = settings; }
@@ -101,8 +107,18 @@ async function syncSites() {
     }]);
   } else if (!allowed && registered) await chrome.scripting.unregisterContentScripts({ ids: ['all-sites'] });
 }
-/** Starts MeanIt in tabs that were already open, so nobody has to reload. */
+/**
+ * Starts MeanIt in tabs that were already open, so nobody has to reload. The exception is a Crunchyroll episode that is
+ * already playing: its subtitle file was named before MeanIt could listen. From the next episode on, it works there too.
+ */
 async function injectOpenTabs() {
+  const scripts = chrome.runtime.getManifest().content_scripts as { js: string[]; matches: string[]; world?: 'MAIN' }[];
+  for (const { js, matches, world } of scripts) {
+    if (!world) continue;
+    for (const tab of await chrome.tabs.query({ url: matches })) {
+      if (tab.id && !tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id }, files: js, world }).catch(() => {});
+    }
+  }
   for (const tab of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {
     if (tab.id && !tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, files: ['content.js'] }).catch(() => {});
   }

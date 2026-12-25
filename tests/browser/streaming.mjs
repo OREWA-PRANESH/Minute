@@ -136,6 +136,34 @@ await t.step('Alt+K from earlier versions still works', async () => {
   await page.keyboard.down('Alt'); await page.keyboard.press('KeyK'); await page.keyboard.up('Alt');
   await until(async () => (await stored('w:tenacious'))?.status === 'known', 'marked known');
 });
+const old = { status: 'saved', pos: 'adjective', def: 'Acting in a secret way.', rank: 14000, line: 'He gave a furtive nod.', source: 'Another Show', url: 'https://www.youtube.com/watch?v=old', at: 1000, shift: -100 };
+await t.step('Undo gives a word saved in another show back exactly as it was', async () => {
+  await worker.evaluate((r) => chrome.storage.local.set({ 'w:furtive': r }), old);
+  const level = (await stored('settings'))?.level ?? 5000;
+  await say('Such a furtive little man.');
+  await waitWord(page, 'furtive');
+  await click('furtive', '.know'); await until(async () => (await stored('w:furtive')).status === 'known', 'marked known');
+  await click('furtive', '.undo'); await until(async () => (await stored('w:furtive')).status === 'saved', 'tick undone');
+  assert.deepEqual(await stored('w:furtive'), old);
+  await click('furtive', '.save'); await until(async () => !(await stored('w:furtive')), 'no longer saved');
+  await click('furtive', '.undo'); await until(() => stored('w:furtive'), 'saved again');
+  assert.deepEqual(await stored('w:furtive'), old);
+  assert.equal((await stored('settings')).level, level);
+});
+await t.step('captions that arrive word by word are kept as the whole line, also when saved early', async () => {
+  const type = async (line, from, to) => { const w = line.split(' '); for (let i = from; i <= (to ?? w.length); i++) { await say(w.slice(0, i).join(' ')); await sleep(80); } };
+  const late = 'it was such a despicable thing to say to her', early = 'he has a voracious appetite for old books';
+  await type(late, 1);
+  await waitWord(page, 'despicable'); await click('despicable', '.save');
+  assert.equal((await until(() => stored('w:despicable'), 'saved')).line, late);
+  await type(early, 1, 4);
+  await waitWord(page, 'voracious'); await click('voracious', '.save');
+  await until(() => stored('w:voracious'), 'saved early');
+  await type(early, 5);
+  await until(async () => (await stored('w:voracious')).line === early, 'whole line kept', 2000);
+  await say('And now for something else entirely.'); await sleep(200);
+  assert.equal((await stored('w:voracious')).line, early);
+});
 await t.step('shows in player fullscreen', async () => {
   await page.evaluate(() => document.getElementById('movie_player').requestFullscreen());
   await until(() => page.evaluate(() => !!document.fullscreenElement), 'fullscreen');

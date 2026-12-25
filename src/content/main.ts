@@ -1,7 +1,7 @@
 import { Overlay } from './overlay.ts';
 import { SubtitleReader } from './subtitles.ts';
 import { buttonFor } from '../shared/card.ts';
-import { DEFAULTS, type Card, type Request, type Settings } from '../shared/types.ts';
+import { DEFAULTS, type Card, type Request, type Settings, type WordRecord } from '../shared/types.ts';
 
 declare global { interface Window { __meanit?: () => void } }
 
@@ -18,17 +18,25 @@ async function start() {
   if (stopped) return;
   const shown = new Map<string, number>();
   let video: HTMLVideoElement | null = null;
-  let latest = 0;
+  let latest = 0, current = '';
+  const before = new Map<string, WordRecord | null | undefined>(); // each marked word as it was, for Undo
+  let marks: Promise<unknown> = Promise.resolve(); // one at a time, so Undo knows what to bring back
 
   const send = async <T>(message: Request): Promise<T | undefined> => {
     try { return await chrome.runtime.sendMessage(message); } catch { if (!chrome.runtime?.id) stop(); return undefined; }
   };
 
   const overlay = new Overlay(settings, {
-    mark(card, status, line) {
+    mark(card, status, line, back) {
       shown.set(card.word, Date.now());
-      void send({ type: 'mark', card, status, line, source: sourceTitle(), url: location.href.split('#')[0] });
+      const source = sourceTitle(), url = location.href.split('#')[0];
+      marks = marks.then(async () => {
+        const record = back ? before.get(card.word) : undefined;
+        if (record !== undefined) await send({ type: 'restore', word: card.word, record });
+        else before.set(card.word, await send<WordRecord | null>({ type: 'mark', card, status, line, source, url }));
+      });
     },
+    longer(word, line) { marks = marks.then(() => send({ type: 'longer', word, line })); },
     async moved(x, y) {
       const { settings: s } = await chrome.storage.local.get('settings');
       await chrome.storage.local.set({ settings: { ...DEFAULTS, ...s as object, x, y } });
@@ -36,14 +44,16 @@ async function start() {
   });
 
   const reader = new SubtitleReader(async (text) => {
-    const id = ++latest;
+    const id = ++latest, line = text.replace(/\s*\n\s*/g, ' ');
+    current = line;
+    overlay.extend(line);
     const cards = await send<Card[]>({ type: 'line', text });
     if (!cards?.length || !settings.enabled || latest - id > 2) return; // too late to be useful
     const now = Date.now();
     const fresh = cards.filter((c) => now - (shown.get(c.word) ?? -COOLDOWN) >= COOLDOWN).slice(0, settings.maxCards);
     if (!fresh.length) return;
     for (const c of fresh) shown.set(c.word, now);
-    overlay.show(fresh, text.replace(/\s*\n\s*/g, ' '));
+    overlay.show(fresh, current.startsWith(line) ? current : line);
   });
 
   const refresh = () => {

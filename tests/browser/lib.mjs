@@ -17,6 +17,9 @@ const find = (prefix, ...rest) => {
 /** Extensions can only be loaded from the command line in Chromium, not in branded Chrome. */
 export const chromium = process.env.CHROMIUM ?? find('chromium-', 'chrome-win64', 'chrome.exe');
 
+/** The welcome page opens in front after installing. Wait for it, or it can cover the page being tested, which then stops playing. */
+const welcomed = (browser) => browser.waitForTarget((t) => t.url().endsWith('welcome.html'), { timeout: 15000 });
+
 /** allSites: the same extension, with the optional permission already granted (its prompt cannot be automated). */
 export async function launch({ allSites = false, args = [] } = {}) {
   let dir = path.join(root, 'dist');
@@ -36,9 +39,24 @@ export async function launch({ allSites = false, args = [] } = {}) {
   });
   const worker = await (await browser.waitForTarget((t) => t.type() === 'service_worker' && t.url().endsWith('background.js'), { timeout: 15000 })).worker();
   const id = new URL(worker.url()).host;
+  await welcomed(browser);
   await sleep(500);
   const close = async () => { await browser.close(); try { fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp folder */ } };
   return { browser, worker, id, close };
+}
+
+/** Opens pages first and adds the extension afterwards, as somebody does who installs it while watching. */
+export async function launchThenInstall(open) {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'meanit-'));
+  const browser = await puppeteer.launch({
+    executablePath: chromium, headless: true, pipe: true, enableExtensions: true, userDataDir: path.join(temp, 'profile'), defaultViewport: { width: 1280, height: 720 },
+    args: ['--autoplay-policy=no-user-gesture-required', '--mute-audio'],
+  });
+  await open(browser);
+  await browser.installExtension(path.join(root, 'dist'));
+  await welcomed(browser);
+  const close = async () => { await browser.close(); try { fs.rmSync(temp, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch { /* temp folder */ } };
+  return { browser, close };
 }
 
 export function testVideo() {

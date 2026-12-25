@@ -1,6 +1,6 @@
 {
   "name": "meanit",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Chrome extension that explains difficult subtitle words in a small see-through card",
   "type": "module",

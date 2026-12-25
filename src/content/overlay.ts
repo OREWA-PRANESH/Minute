@@ -6,7 +6,10 @@ import type { Card, Settings, Status } from '../shared/types.ts';
 interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean; was: boolean; changed: number }
 
 export interface OverlayEvents {
-  mark(card: Card, status: Status | null, line: string): void;
+  /** back: the word is again as it was before this card. */
+  mark(card: Card, status: Status | null, line: string, back: boolean): void;
+  /** More of the line has arrived since the word was marked. */
+  longer?(word: string, line: string): void;
   moved(x: number, y: number): void;
 }
 
@@ -83,6 +86,15 @@ export class Overlay {
     this.open();
   }
 
+  /** Some players write a line word by word: keep the whole of it. */
+  extend(line: string) {
+    for (const i of this.items) {
+      if (line === i.line || !line.startsWith(i.line)) continue;
+      i.line = line;
+      if (i.changed) this.events.longer?.(i.card.word, line);
+    }
+  }
+
   /** Presses a button by its key. False when there is nothing on screen to press. */
   press(name: CardButton): boolean {
     const button = this.host.style.visibility === 'hidden' ? undefined : this.target(name);
@@ -136,7 +148,7 @@ export class Overlay {
     item.done = done;
     item.changed = ++this.presses;
     item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1000 : TIME_TO_UNDO);
-    this.events.mark(item.card, done ? 'known' : saved ? 'saved' : null, item.line);
+    this.events.mark(item.card, done ? 'known' : saved ? 'saved' : null, item.line, !done && saved === item.was);
     this.render(item);
     this.showKeys();
     this.place();

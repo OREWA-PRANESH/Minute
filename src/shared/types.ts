@@ -66,5 +66,9 @@ export const DEFAULTS: Settings = {
 export type Request =
   | { type: 'line'; text: string }
   | { type: 'mark'; card: Card; status: Status | null; line: string; source: string; url: string }
+  /** Puts a word back as it was before a mark. */
+  | { type: 'restore'; word: string; record: WordRecord | null }
+  /** The rest of a line that was still being written when its word was marked. */
+  | { type: 'longer'; word: string; line: string }
   | { type: 'lookup'; word: string }
   | { type: 'tab'; tabId: number };

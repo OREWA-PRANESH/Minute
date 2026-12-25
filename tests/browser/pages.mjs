@@ -72,6 +72,16 @@ await t.step('popup looks up a word and saves it', async () => {
   await popup.$eval('#query', (e) => { e.value = 'qqzzx'; }); await popup.click('#search button');
   await until(async () => /isn't in the dictionary/.test(await text(popup, '#result')), 'not found message');
 });
+await t.step('popup: undoing a save leaves a known word known', async () => {
+  const known = { status: 'known', pos: 'adjective', def: 'Stubborn.', rank: 20000, line: 'An obdurate man.', source: 'Dark Harbor', url: '', at: 1000, shift: 150 };
+  await worker.evaluate((r) => chrome.storage.local.set({ 'w:obdurate': r }), known);
+  await popup.$eval('#query', (e) => { e.value = 'obdurate'; }); await popup.click('#search button');
+  await until(async () => (await popup.$('.found .word')) && (await text(popup, '.found .word')) === 'obdurate', 'result');
+  await popup.click('.found button'); await until(async () => (await stored('w:obdurate')).status === 'saved', 'saved');
+  await popup.click('.found button'); await until(async () => (await stored('w:obdurate'))?.status !== 'saved', 'save undone');
+  assert.deepEqual(await stored('w:obdurate'), known);
+  await worker.evaluate(() => chrome.storage.local.remove('w:obdurate'));
+});
 await t.step('popup switches save', async () => {
   await popup.click('#enabled'); await until(async () => (await stored('settings')).enabled === false, 'off');
   await popup.click('#enabled'); await until(async () => (await stored('settings')).enabled === true, 'on');

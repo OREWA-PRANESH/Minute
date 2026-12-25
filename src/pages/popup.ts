@@ -1,4 +1,4 @@
-import type { Card } from '../shared/types.ts';
+import type { Card, WordRecord } from '../shared/types.ts';
 import { $, bindChoice, bindSites, el, getSettings, getWords, roundLevel, saveSettings, send } from './common.ts';
 import { drawScene } from './scene.ts';
 
@@ -12,7 +12,7 @@ async function showStatus(enabled: boolean) {
   $('sites-row').hidden = builtIn;
   $('status').textContent = !enabled ? 'MeanIt is off. No words will be explained.'
     : last && Date.now() - last < 60_000 ? 'Reading the subtitles on this page.'
-    : builtIn || $<HTMLInputElement>('sites').checked ? 'No subtitles seen in this tab yet. Turn on English subtitles in the player.'
+    : builtIn || $<HTMLInputElement>('sites').checked ? `No subtitles seen in this tab yet. Turn on English subtitles in the player${/crunchyroll\.com\/(.+\/)?watch\//.test(url) ? ', or reload the page if it was open before you added MeanIt' : ''}.`
     : 'MeanIt is not on for this site yet. Turn this on to use it on every video site.';
 }
 
@@ -46,11 +46,11 @@ async function main() {
     if (!found) { $('result').replaceChildren(el('p', { className: 'dim', textContent: `“${word}” isn't in the dictionary. Check the spelling, or try one word at a time.` })); return; }
     const { card, senses } = found;
     const save = el('button', { textContent: card.saved ? 'Saved' : 'Save', disabled: card.saved });
-    let saved = false;
-    save.onclick = async () => {
-      saved = !saved;
-      save.textContent = saved ? 'Undo save' : 'Save';
-      await send({ type: 'mark', card, status: saved ? 'saved' : null, line: '', source: '', url: '' });
+    let saved = false, before: Promise<WordRecord | null> = Promise.resolve(null);
+    save.onclick = () => {
+      const on = (saved = !saved);
+      save.textContent = on ? 'Undo save' : 'Save';
+      before = before.then((record) => send(on ? { type: 'mark', card, status: 'saved', line: '', source: '', url: '' } : { type: 'restore', word: card.word, record }));
     };
     $('result').replaceChildren(el('div', { className: 'found' },
       el('div', { className: 'row' }, el('span', {}, el('span', { className: 'word', textContent: card.word }), ' ', el('span', { className: 'dim', textContent: card.pos })), save),

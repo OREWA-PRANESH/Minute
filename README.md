@@ -34,7 +34,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 | Site | Status |
 |---|---|
 | YouTube, Netflix | Supported |
-| Crunchyroll | Supported, with English subtitles or English [CC] |
+| Crunchyroll | Supported, with English subtitles or English [CC]. Reload an episode that was open before you added MeanIt |
 | Hotstar | Supported |
 | Prime Video | Set up, but not yet tried on the real site |
 | Other sites | Turn on **Work on all video sites** from the toolbar icon. Works with most web players |

@@ -196,6 +196,14 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.showKeys();
       this.open();
     }
+    /** Some players write a line word by word: keep the whole of it. */
+    extend(line) {
+      for (const i of this.items) {
+        if (line === i.line || !line.startsWith(i.line)) continue;
+        i.line = line;
+        if (i.changed) this.events.longer?.(i.card.word, line);
+      }
+    }
     /** Presses a button by its key. False when there is nothing on screen to press. */
     press(name) {
       const button = this.host.style.visibility === "hidden" ? void 0 : this.target(name);
@@ -248,7 +256,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       item.done = done;
       item.changed = ++this.presses;
       item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1e3 : TIME_TO_UNDO);
-      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line);
+      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line, !done && saved === item.was);
       this.render(item);
       this.showKeys();
       this.place();

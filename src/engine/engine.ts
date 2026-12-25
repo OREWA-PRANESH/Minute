@@ -8,6 +8,8 @@ const set = (words: string) => new Set(words.split(' '));
 const BEFORE_NOUN = set('the a an this that these those my your his her its our their some any no every each another of with without for');
 const BEFORE_VERB = set("to will would can could should shall must may might don't didn't doesn't won't can't cannot couldn't wouldn't shouldn't let's i you we they he she who i'll you'll we'll they'll he'll she'll i'd you'd we'd they'd gonna please never");
 const BEFORE_ADJ = set("is are was were be been am being so very too pretty really more most quite feel feels felt look looks seem seems i'm you're he's she's it's we're they're that's");
+/** What stands right before a verb in -s: "she loathes". After the others, as in "back to trenches", it is a noun. */
+const BEFORE_VERB_S = set('he she it who that this which never');
 const FUNCTION = set('the a an and or but if of in on at to from by with for as is are was were be been am it he she they we you i me him her them us that this who what when where why how not no so than then there here all just now up down out off over');
 const DETERMINER = set('the a an my your his her its our their this that these those some any no every each another');
 
@@ -80,7 +82,7 @@ export class Engine {
   }
 
   /** Finds the dictionary word behind a form seen in a subtitle. */
-  private async resolve(word: string, hint: Pos | null, passive = false) {
+  private async resolve(word: string, hint: Pos | null, passive = false, before = '') {
     const own = await this.entry(word);
     const bases: { word: string; pos: Pos; entry: Entry }[] = [];
     for (const c of baseForms(word, this.meta.irregular)) {
@@ -90,7 +92,9 @@ export class Engine {
     bases.sort((a, b) => a.entry[0] - b.entry[0]);
     if (!own && !bases.length) return null;
     const rank = Math.min(own?.[0] ?? Infinity, bases[0]?.entry[0] ?? Infinity, this.common.get(word) ?? Infinity);
-    const base = bases.find((b) => b.pos === hint) ?? bases[0];
+    const want = !word.endsWith('s') ? hint : BEFORE_VERB_S.has(before) ? 'v' : BEFORE_VERB.has(before) || hint === 'a' ? 'n' : hint;
+    // Without a hint, take what the word mostly is.
+    const base = bases.find((b) => b.pos === want) ?? bases.find((b) => b.word === bases[0].word && b.pos === b.entry[1][0][0]) ?? bases[0];
     const verb = bases.find((b) => b.pos === 'v');
     const inflected = /(ed|ing)$/.test(word) && verb && (!own || verb.entry[0] <= own[0] * 1.5);
     const ownFits = own && (!inflected || (hint !== 'v' && !passive && own[1].some((s) => s[0] === hint)));
@@ -100,8 +104,7 @@ export class Engine {
     return { word: pick.word, entry: pick.entry, rank, pos: pick.pos };
   }
 
-  private hint(tokens: Token[], i: number): Pos | null {
-    const before = tokens[i].start ? '' : tokens[i - 1]?.lower ?? '';
+  private hint(tokens: Token[], i: number, before: string): Pos | null {
     const next = tokens[i + 1];
     const after = next && !next.start ? next.lower : '';
     if (tokens[i].lower.endsWith('ly')) return null;
@@ -145,12 +148,13 @@ export class Engine {
       const t = tokens[i];
       const capital = !shouting && t.text[0] !== t.lower[0];
       if (capital && !t.start && !t.shout) { tab.names.add(t.lower.replace(/'s$/, '')); continue; }
-      const hint = this.hint(tokens, i);
+      const before = t.start ? '' : tokens[i - 1]?.lower ?? '';
+      const hint = this.hint(tokens, i, before);
       for (const words of readings(t.lower)) {
         let matched = false;
         for (const w of words) {
           if (w.length < 3 || FUNCTION.has(w)) continue;
-          const found = await this.resolve(w, words.length > 1 ? null : hint, tokens[i + 1]?.lower === 'by');
+          const found = await this.resolve(w, words.length > 1 ? null : hint, tokens[i + 1]?.lower === 'by', words.length > 1 ? '' : before);
           if (!found) continue;
           matched = true;
           if (tab.names.has(w) && capital) continue;
