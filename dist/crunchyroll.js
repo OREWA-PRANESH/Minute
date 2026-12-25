@@ -12,7 +12,7 @@
     }
   };
   var tell = () => {
-    if (files.has(manifest)) window.postMessage({ minute: "subtitles", url: files.get(manifest) }, location.origin);
+    if (files.has(manifest)) window.postMessage({ meanit: "subtitles", url: files.get(manifest) }, location.origin);
   };
   function requested(url) {
     const path = pathOf(url);
@@ -28,8 +28,8 @@
     }
     tell();
   }
-  if (!window.__minutePage) {
-    window.__minutePage = true;
+  if (!window.__meanitPage) {
+    window.__meanitPage = true;
     const { fetch } = window;
     window.fetch = function(...args) {
       const input = args[0];
@@ -52,7 +52,7 @@
       return open.apply(this, args);
     };
     window.addEventListener("message", (e) => {
-      if (e.source === window && e.data?.minute === "ask") tell();
+      if (e.source === window && e.data?.meanit === "ask") tell();
     });
   }
 })();

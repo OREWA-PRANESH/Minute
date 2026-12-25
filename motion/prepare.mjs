@@ -1,4 +1,4 @@
-// Cuts the film frames the ad needs, and asks Minute's own engine what it says about each word.
+// Cuts the film frames the ad needs, and asks MeanIt's own engine what it says about each word.
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
@@ -11,7 +11,7 @@ const engine = new Engine(data('meta'), async (l) => data(l));
 const cards = {};
 for (const c of E.clips) if (c.word) {
   for (const amount of ['balanced', 'more']) cards[c.word] ??= (await engine.analyse(c.line.replace('\n', ' '), { level: 5000, amount, status: () => undefined }, newTabState())).find((x) => x.word === c.word);
-  if (!cards[c.word]) throw new Error(`Minute does not explain "${c.word}" in: ${c.line}`);
+  if (!cards[c.word]) throw new Error(`MeanIt does not explain "${c.word}" in: ${c.line}`);
 }
 const frames = {};
 await Promise.all(E.clips.map((c) => new Promise((done, fail) => {

@@ -58,7 +58,7 @@ function change(r: Row, next: WordRecord | null, message: string) {
 function move(r: Row) {
   const { word, ...record } = r;
   const status = r.status === 'saved' ? 'known' : 'saved';
-  change(r, { ...record, status, at: Date.now() }, status === 'known' ? `Minute won't explain “${word}” any more` : `“${word}” is saved again`);
+  change(r, { ...record, status, at: Date.now() }, status === 'known' ? `MeanIt won't explain “${word}” any more` : `“${word}” is saved again`);
 }
 function notify(message: string, ...action: Node[]) {
   $('toast').replaceChildren(message, ...action);
@@ -109,7 +109,7 @@ function render() {
   count('n-known', n('known'));
   const total = n(tab), week = rows.filter((r) => r.status === 'saved' && r.at >= midnight() - 6 * 86_400_000).length;
   $('title').textContent = tab === 'saved' ? 'My vocabulary' : 'Words you know';
-  $('intro').textContent = tab === 'known' ? "Minute doesn't explain these any more" : total ? `${total} saved, ${week} new this week` : 'Words you save while watching land here';
+  $('intro').textContent = tab === 'known' ? "MeanIt doesn't explain these any more" : total ? `${total} saved, ${week} new this week` : 'Words you save while watching land here';
   $('tools').hidden = !total;
 
   shown = visible();
@@ -180,7 +180,7 @@ function blank() {
   const searching = rows.some((r) => r.status === tab);
   const [title, text] = searching ? ['No match', 'No word, meaning or show matches your search.']
     : tab === 'saved' ? ['No saved words yet', 'Play something with English subtitles. When a card explains a word you want to keep, press the bookmark, and it appears here with the line it came from.']
-    : ['Nothing here yet', 'Press the tick on a card and Minute stops explaining that word.'];
+    : ['Nothing here yet', 'Press the tick on a card and MeanIt stops explaining that word.'];
   if (drawn === title) return;
   drawn = title;
   setLook('');
@@ -215,7 +215,7 @@ function exportCsv() {
   const cell = (v: string) => `"${v.replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`;
   const lines = visible().map((r) => [r.word, r.pos, r.def, r.line, r.source, new Date(r.at).toISOString().slice(0, 10)].map(cell).join(','));
   const url = URL.createObjectURL(new Blob([`\ufeffWord,Type,Meaning,Subtitle,From,Date\n${lines.join('\n')}\n`], { type: 'text/csv' }));
-  el('a', { href: url, download: `minute-${tab}-words.csv` }).click();
+  el('a', { href: url, download: `meanit-${tab}-words.csv` }).click();
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 

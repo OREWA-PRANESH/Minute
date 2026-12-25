@@ -43,7 +43,7 @@ export class FileFollower {
     if (!this.timer) {
       window.addEventListener('message', this.hear);
       this.timer = window.setInterval(this.tick, 100);
-      window.postMessage({ minute: 'ask' }, location.origin);
+      window.postMessage({ meanit: 'ask' }, location.origin);
     }
   }
 
@@ -57,7 +57,7 @@ export class FileFollower {
   }
 
   private hear = (e: MessageEvent) => {
-    if (e.source !== window || e.data?.minute !== 'subtitles' || e.data.url === this.url) return;
+    if (e.source !== window || e.data?.meanit !== 'subtitles' || e.data.url === this.url) return;
     this.cues = [];
     this.url = typeof e.data.url === 'string' ? e.data.url : null;
     if (this.url) void this.load(this.url);

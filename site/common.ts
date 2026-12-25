@@ -54,7 +54,7 @@ export function wireButtons() {
       e.stopPropagation();
       const url = location.href.split('#')[0];
       try {
-        if (navigator.share) await navigator.share({ title: 'Minute for Chrome', url });
+        if (navigator.share) await navigator.share({ title: 'MeanIt for Chrome', url });
         else { await navigator.clipboard.writeText(url); link.textContent = 'Link copied'; }
       } catch { /* the visitor closed the share sheet */ }
     };

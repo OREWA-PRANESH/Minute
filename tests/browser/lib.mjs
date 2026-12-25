@@ -20,7 +20,7 @@ export const chromium = process.env.CHROMIUM ?? find('chromium-', 'chrome-win64'
 /** allSites: the same extension, with the optional permission already granted (its prompt cannot be automated). */
 export async function launch({ allSites = false, args = [] } = {}) {
   let dir = path.join(root, 'dist');
-  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'minute-'));
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'meanit-'));
   if (allSites) {
     dir = path.join(temp, 'ext');
     fs.cpSync(path.join(root, 'dist'), dir, { recursive: true });
@@ -78,7 +78,7 @@ export async function serve(page, routes) {
 
 /** What the overlay is showing, read through the frame it lives in. */
 export const cards = (frame) => frame.evaluate(() => {
-  const host = document.querySelector('[data-minute-overlay]');
+  const host = document.querySelector('[data-meanit-overlay]');
   if (!host?.matches(':popover-open')) return [];
   return [...host.shadowRoot.querySelectorAll('.card:not(.leaving)')].map((c) => {
     const r = c.getBoundingClientRect();

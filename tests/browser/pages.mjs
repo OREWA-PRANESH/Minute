@@ -42,13 +42,13 @@ await t.step('level check places strong and weaker viewers correctly', async () 
 });
 await t.step('the guide lets you try the real card', async () => {
   await w.click('#learn');
-  const spot = (sel) => until(() => w.evaluate((s) => { const r = document.querySelector('[data-minute-overlay]')?.shadowRoot.querySelector(s)?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, sel), sel);
+  const spot = (sel) => until(() => w.evaluate((s) => { const r = document.querySelector('[data-meanit-overlay]')?.shadowRoot.querySelector(s)?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, sel), sel);
   const finished = (n) => until(() => w.evaluate((c) => document.querySelectorAll('#symbols .ok').length === c, n), `${n} tried`);
-  const button = async (sel) => { await until(() => w.evaluate((s) => document.querySelector('[data-minute-overlay]').shadowRoot.querySelector('.stack').dataset.hint === s, sel), `${sel} is next`); };
+  const button = async (sel) => { await until(() => w.evaluate((s) => document.querySelector('[data-meanit-overlay]').shadowRoot.querySelector('.stack').dataset.hint === s, sel), `${sel} is next`); };
   await button('save'); await w.keyboard.press('KeyB'); await finished(1);
   await button('undo'); await w.screenshot({ path: `${shots}/guide-undo.png` }); await w.keyboard.press('KeyZ'); await finished(2);
   await button('know'); await w.mouse.click(...await spot('.know')); await finished(3); // clicking works as well
-  await until(() => w.evaluate(() => document.querySelector('[data-minute-overlay]').shadowRoot.querySelector('.word')?.textContent === 'relentless'), 'last word');
+  await until(() => w.evaluate(() => document.querySelector('[data-meanit-overlay]').shadowRoot.querySelector('.word')?.textContent === 'relentless'), 'last word');
   const [x, y] = await spot('.def');
   await w.mouse.move(x, y); await w.mouse.down(); await w.mouse.move(x - 150, y + 150, { steps: 5 }); await w.mouse.up();
   await finished(4);

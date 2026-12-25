@@ -22,7 +22,7 @@ await page.bringToFront();
 await until(() => page.evaluate(() => document.querySelector('video').currentTime > 0), 'video plays');
 const say = (...rows) => page.evaluate((r) => window.say(...r), rows);
 const stored = (key) => worker.evaluate((k) => chrome.storage.local.get(k).then((v) => v[k]), key);
-const click = (word, cls) => page.evaluate((w, c) => { const card = [...document.querySelector('[data-minute-overlay]').shadowRoot.querySelectorAll('.card')].find((x) => x.innerText.includes(w)); const r = card.querySelector(c).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, word, cls).then(([x, y]) => page.mouse.click(x, y));
+const click = (word, cls) => page.evaluate((w, c) => { const card = [...document.querySelector('[data-meanit-overlay]').shadowRoot.querySelectorAll('.card')].find((x) => x.innerText.includes(w)); const r = card.querySelector(c).getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }, word, cls).then(([x, y]) => page.mouse.click(x, y));
 
 await sleep(900);
 await t.step('YouTube: explains a hard word across two rows', async () => {
@@ -39,7 +39,7 @@ await t.step('speed from subtitle change to card', async () => {
     times.push(await page.evaluate((l, w) => new Promise((done) => {
       const start = performance.now();
       window.say(l);
-      const poll = () => { const h = document.querySelector('[data-minute-overlay]'); [...h.shadowRoot.querySelectorAll('.word')].some((x) => x.textContent === w) ? done(performance.now() - start) : setTimeout(poll, 1); };
+      const poll = () => { const h = document.querySelector('[data-meanit-overlay]'); [...h.shadowRoot.querySelectorAll('.word')].some((x) => x.textContent === w) ? done(performance.now() - start) : setTimeout(poll, 1); };
       poll();
     }), line, word));
     await sleep(60);
@@ -79,7 +79,7 @@ await t.step('does not repeat a word it just explained', async () => {
   await sleep(700);
   assert.deepEqual(await cards(page), []);
 });
-const letters = () => page.evaluate(() => [...document.querySelector('[data-minute-overlay]').shadowRoot.querySelectorAll('.card:not(.leaving)')].map((c) => [...c.querySelectorAll('kbd:not([hidden])')].map((k) => k.textContent).join('')));
+const letters = () => page.evaluate(() => [...document.querySelector('[data-meanit-overlay]').shadowRoot.querySelectorAll('.card:not(.leaving)')].map((c) => [...c.querySelectorAll('kbd:not([hidden])')].map((k) => k.textContent).join('')));
 await t.step('B saves, Z undoes, V marks as known, without reaching the player', async () => {
   const level = async () => (await stored('settings'))?.level ?? 5000, before = await level();
   await say('You insolent child.');
@@ -141,7 +141,7 @@ await t.step('shows in player fullscreen', async () => {
   await until(() => page.evaluate(() => !!document.fullscreenElement), 'fullscreen');
   await say('A frivolous complaint, my lord.');
   const c = await waitWord(page, 'frivolous');
-  const hit = await page.evaluate((x, y) => document.elementFromPoint(x, y)?.hasAttribute('data-minute-overlay'), c.x + 10, c.y + 10);
+  const hit = await page.evaluate((x, y) => document.elementFromPoint(x, y)?.hasAttribute('data-meanit-overlay'), c.x + 10, c.y + 10);
   assert.equal(hit, true);
   await page.screenshot({ path: `${shots}/fullscreen.png` });
   await click('frivolous', '.save');
@@ -159,9 +159,9 @@ await t.step('shows when the video element itself is fullscreen, even if it ente
   const withCard = await page.screenshot(image);
   await page.keyboard.press('KeyB');
   await until(() => stored('w:penchant'), 'saved by keyboard');
-  await page.evaluate(() => { document.querySelector('[data-minute-overlay]').style.opacity = 0; }); await sleep(150);
+  await page.evaluate(() => { document.querySelector('[data-meanit-overlay]').style.opacity = 0; }); await sleep(150);
   assert.ok(!Buffer.from(withCard).equals(Buffer.from(await page.screenshot({ clip: image.clip })))); // it really was drawn on top
-  await page.evaluate(() => { document.querySelector('[data-minute-overlay]').style.opacity = ''; return document.exitFullscreen(); });
+  await page.evaluate(() => { document.querySelector('[data-meanit-overlay]').style.opacity = ''; return document.exitFullscreen(); });
   await sleep(400);
 });
 await t.step('dragging moves the card and is remembered', async () => {
@@ -175,7 +175,7 @@ await t.step('dragging moves the card and is remembered', async () => {
   const after = (await cards(page))[0];
   assert.ok(after.x < 60 && after.y > 500 && after.y + after.h <= 720, JSON.stringify(after));
 });
-await t.step('turning Minute off hides it, on brings it back', async () => {
+await t.step('turning MeanIt off hides it, on brings it back', async () => {
   const set = (enabled) => worker.evaluate(async (e) => { const { settings } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, enabled: e } }); }, enabled);
   await set(false); await sleep(200);
   await say('Her resilient spirit never fades.'); await sleep(600);
@@ -201,7 +201,7 @@ await t.step('a newer copy takes over on a page that is already open, as after a
   await sleep(900);
   await say('Such an egregious mistake.');
   await waitWord(page, 'egregious');
-  assert.equal(await page.evaluate(() => document.querySelectorAll('[data-minute-overlay]').length), 1);
+  assert.equal(await page.evaluate(() => document.querySelectorAll('[data-meanit-overlay]').length), 1);
 });
 await t.step('wakes up after Chrome puts the extension to sleep', async () => {
   await worker.close(); await sleep(500);

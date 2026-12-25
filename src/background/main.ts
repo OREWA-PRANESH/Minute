@@ -101,7 +101,7 @@ async function syncSites() {
     }]);
   } else if (!allowed && registered) await chrome.scripting.unregisterContentScripts({ ids: ['all-sites'] });
 }
-/** Starts Minute in tabs that were already open, so nobody has to reload. */
+/** Starts MeanIt in tabs that were already open, so nobody has to reload. */
 async function injectOpenTabs() {
   for (const tab of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {
     if (tab.id && !tab.discarded) chrome.scripting.executeScript({ target: { tabId: tab.id, allFrames: true }, files: ['content.js'] }).catch(() => {});

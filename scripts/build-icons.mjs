@@ -4,7 +4,7 @@ import path from 'node:path';
 import puppeteer from 'puppeteer-core';
 const out = path.resolve(import.meta.dirname, '../src/static/icons');
 fs.mkdirSync(out, { recursive: true });
-// m′: the letter, and the symbol for a minute. The small sizes are drawn bolder so they stay sharp.
+// m′: the letter, and a small mark, like the ones in a dictionary. The small sizes are drawn bolder so they stay sharp.
 const svg = (size) => {
   const bold = size <= 32;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="100%" height="100%" style="display:block">

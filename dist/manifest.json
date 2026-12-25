@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Minute: subtitle word meanings",
-  "short_name": "Minute",
-  "version": "1.3.0",
+  "name": "MeanIt: subtitle word meanings",
+  "short_name": "MeanIt",
+  "version": "1.4.0",
   "description": "Explains the difficult words in your subtitles in a small see-through card, so you never have to pause and search.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "scripting"],

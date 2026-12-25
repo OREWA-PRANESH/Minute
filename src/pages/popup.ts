@@ -6,14 +6,14 @@ const open = (page: string) => { void chrome.tabs.create({ url: chrome.runtime.g
 
 async function showStatus(enabled: boolean) {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
-  const url = tab?.url ?? ''; // empty when Minute has no access to this site
+  const url = tab?.url ?? ''; // empty when MeanIt has no access to this site
   const builtIn = /^https?:\/\/([\w-]+\.)*(youtube|netflix|crunchyroll|hotstar|primevideo)\.com\//.test(url);
   const last = tab?.id ? await send<number | null>({ type: 'tab', tabId: tab.id }) : null;
   $('sites-row').hidden = builtIn;
-  $('status').textContent = !enabled ? 'Minute is off. No words will be explained.'
+  $('status').textContent = !enabled ? 'MeanIt is off. No words will be explained.'
     : last && Date.now() - last < 60_000 ? 'Reading the subtitles on this page.'
     : builtIn || $<HTMLInputElement>('sites').checked ? 'No subtitles seen in this tab yet. Turn on English subtitles in the player.'
-    : 'Minute is not on for this site yet. Turn this on to use it on every video site.';
+    : 'MeanIt is not on for this site yet. Turn this on to use it on every video site.';
 }
 
 async function main() {

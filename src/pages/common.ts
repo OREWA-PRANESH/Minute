@@ -53,7 +53,7 @@ export async function bindSites(input: HTMLInputElement) {
 }
 
 type ExampleWord = Pick<Card, 'word' | 'pos' | 'def' | 'saved'>;
-/** The real card, drawn with the same styles as over a video, for examples on Minute's own pages. */
+/** The real card, drawn with the same styles as over a video, for examples on MeanIt's own pages. */
 export class ExampleCard {
   readonly host = document.createElement('div');
   private stack = document.createElement('div');
@@ -61,7 +61,7 @@ export class ExampleCard {
   constructor(live = false) {
     const root = this.host.attachShadow({ mode: 'open' });
     const sheet = new CSSStyleSheet();
-    sheet.replaceSync(overlayCss.replace('(prefers-reduced-motion: reduce)', 'not all')); // Minute's own pages always move
+    sheet.replaceSync(overlayCss.replace('(prefers-reduced-motion: reduce)', 'not all')); // MeanIt's own pages always move
     root.adoptedStyleSheets = [sheet];
     this.stack.className = 'stack';
     root.append(this.stack);

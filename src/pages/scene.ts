@@ -1,4 +1,4 @@
-// The night city behind Minute's pages, drawn in code so there is no picture to load.
+// The night city behind MeanIt's pages, drawn in code so there is no picture to load.
 
 const seeded = (seed: number) => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 interface Window { x: number; y: number; w: number; h: number; on: boolean; color: string }

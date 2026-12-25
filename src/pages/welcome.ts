@@ -47,7 +47,7 @@ function answer(known: boolean) {
 async function finish(level: number) {
   await saveSettings({ level, levelChecked: true });
   $('result').textContent = `You know about ${roundLevel(level)} words`;
-  $('explain').textContent = `That's ${levelName(level).toLowerCase()} level. Minute explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
+  $('explain').textContent = `That's ${levelName(level).toLowerCase()} level. MeanIt explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
   show('done');
 }
 
@@ -56,7 +56,7 @@ type Task = CardButton | 'move';
 const TASKS: { task: Task; name: string; text: string; say: [string, string, string] }[] = [
   { task: 'save', name: 'Save it', text: 'Keeps the word, its meaning and its line. B for bookmark.', say: ['Press ', 'B', ' on your keyboard to save this word.'] },
   { task: 'undo', name: 'Undo', text: 'Takes back your last save or tick.', say: ['Changed your mind? Press ', 'Z', ' to undo.'] },
-  { task: 'know', name: 'I know it', text: 'Minute stops explaining that word. The V key looks like the tick.', say: ['Know this one? Press ', 'V', '.'] },
+  { task: 'know', name: 'I know it', text: 'MeanIt stops explaining that word. The V key looks like the tick.', say: ['Know this one? Press ', 'V', '.'] },
   { task: 'move', name: 'Drag the card', text: 'Put it anywhere over the video. It remembers the place.', say: ['Now ', 'drag', ' the card somewhere else.'] },
 ];
 const PRACTICE: Record<Exclude<Task, 'undo'>, Card> = {
@@ -119,7 +119,7 @@ document.addEventListener('keydown', (e) => {
 });
 for (const [name, text, level] of LEVELS) $('levels').append(el('button', { onclick: () => finish(level) }, name, el('span', { className: 'dim', textContent: text })));
 
-// The first screen shows what Minute does: subtitles go by, and the card explains them.
+// The first screen shows what MeanIt does: subtitles go by, and the card explains them.
 drawScene($('scene') as HTMLCanvasElement);
 const DEMO: [string, string, string, string, string][] = [
   ['He is a ', 'ruthless', ' man, and he knows your name.', 'adjective', 'Cruel and not caring who gets hurt.'],

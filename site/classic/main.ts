@@ -54,9 +54,9 @@ for (const w of GAME) {
     button.setAttribute('aria-pressed', String(on));
     if (on) gameCard.show(w);
     const n = all('#words [aria-pressed=true]').length, rest = GAME.length - n;
-    $('score').textContent = !n ? 'None? Then Minute would stay quiet, and wait for a rarer word.'
-      : !rest ? 'All of them? Minute would explain every one, until you tell it which you know.'
-      : `You picked ${n}. Minute would explain ${n === 1 ? 'that one' : `those ${n}`} and stay quiet about the other ${rest}.`;
+    $('score').textContent = !n ? 'None? Then MeanIt would stay quiet, and wait for a rarer word.'
+      : !rest ? 'All of them? MeanIt would explain every one, until you tell it which you know.'
+      : `You picked ${n}. MeanIt would explain ${n === 1 ? 'that one' : `those ${n}`} and stay quiet about the other ${rest}.`;
   };
   $('words').append(button);
 }

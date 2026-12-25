@@ -1,14 +1,14 @@
 <div align="center">
 <img src="src/static/icons/128.png" width="88" alt="">
 
-# Minute
+# MeanIt
 
 **Understand the hard words in your subtitles without pausing.**
 
 A free Chrome extension for people who learn English from series, films and anime.<br>
 It learns your level, then explains only the words that are hard for you.
 
-**[See it in action](https://orewa-pranesh.github.io/Minute/)**
+**[See it in action](https://orewa-pranesh.github.io/MeanIt/)**
 
 </div>
 
@@ -21,7 +21,7 @@ It learns your level, then explains only the words that are hard for you.
 
 ## Install
 
-1. [Download Minute](https://github.com/OREWA-PRANESH/Minute/archive/refs/heads/main.zip) and unzip it.
+1. [Download MeanIt](https://github.com/OREWA-PRANESH/MeanIt/archive/refs/heads/main.zip) and unzip it.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the `dist` folder.
 4. A welcome page opens. Take the one-minute level check, then try the card's buttons in the short guide.
@@ -68,7 +68,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 
 - Always pick the right meaning. It looks at the words around it, but a word with several meanings can show the wrong one.
 - Explain idioms and phrases. It works one word at a time.
-- Read subtitles that are part of the picture. Crunchyroll is the exception: Minute reads the matching subtitle file instead.
+- Read subtitles that are part of the picture. Crunchyroll is the exception: MeanIt reads the matching subtitle file instead.
 
 ## Change the code
 
@@ -94,19 +94,19 @@ The browser tests run on Windows. On other systems, set `CHROMIUM` and `FFMPEG` 
 - `src/pages`: level check, popup, vocabulary and settings
 - `site`: the landing page. The build puts it in `docs/`. It is a flight through a city drawn with WebGL; `site/classic` is the earlier version
 - `motion`: the 22-second ad, drawn frame by frame from code. `finish.sh` says how to make it. It is left out of the download above
-- `data-src/meanings.txt`: about 1,560 meanings written for Minute, shown before the dictionary's own
+- `data-src/meanings.txt`: about 1,560 meanings written for MeanIt, shown before the dictionary's own
 
 **The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
 
 ## Licence and credits
 
-Minute's own code is under the [MIT licence](LICENSE). It also includes:
+MeanIt's own code is under the [MIT licence](LICENSE). It also includes:
 
 - Meanings from [WordNet 3.1](https://wordnet.princeton.edu), © Princeton University ([licence](src/static/data/WORDNET-LICENSE.txt))
 - Word frequency from [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus) (Brysbaert & New, 2009), through [subtlex-word-frequencies](https://github.com/words/subtlex-word-frequencies) (ISC)
 - Irregular word forms from [wink-lexicon](https://github.com/winkjs/wink-lexicon) (MIT)
 - The fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL Open Font License, copies in `dist/fonts`)
 - On the landing page only: [GSAP](https://github.com/greensock/GSAP) for the animations ([GSAP standard licence](https://gsap.com/standard-license), free but not MIT) and [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (MIT)
-- In the ad only (`motion/minute-ad.mp4`): shortened and cropped clips, with their sound, from [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, and [Sintel](https://durian.blender.org), © Blender Foundation. Both are [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), not MIT
+- In the ad only (`motion/meanit-ad.mp4`): shortened and cropped clips, with their sound, from [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, and [Sintel](https://durian.blender.org), © Blender Foundation. Both are [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), not MIT
 
-Minute is an independent project. It is not connected to or endorsed by YouTube, Netflix, Crunchyroll, JioHotstar or Prime Video.
+MeanIt is an independent project. It is not connected to or endorsed by YouTube, Netflix, Crunchyroll, JioHotstar or Prime Video.

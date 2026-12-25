@@ -144,7 +144,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.settings = settings;
       this.events = events;
       this.host.setAttribute("popover", "manual");
-      this.host.setAttribute("data-minute-overlay", "");
+      this.host.setAttribute("data-meanit-overlay", "");
       const root = this.host.attachShadow({ mode: "open" });
       const sheet = new CSSStyleSheet();
       sheet.replaceSync(overlay_default);
@@ -395,7 +395,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       if (!this.timer) {
         window.addEventListener("message", this.hear);
         this.timer = window.setInterval(this.tick, 100);
-        window.postMessage({ minute: "ask" }, location.origin);
+        window.postMessage({ meanit: "ask" }, location.origin);
       }
     }
     stop() {
@@ -407,7 +407,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.last = "";
     }
     hear = (e) => {
-      if (e.source !== window || e.data?.minute !== "subtitles" || e.data.url === this.url) return;
+      if (e.source !== window || e.data?.meanit !== "subtitles" || e.data.url === this.url) return;
       this.cues = [];
       this.url = typeof e.data.url === "string" ? e.data.url : null;
       if (this.url) void this.load(this.url);
@@ -568,12 +568,12 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
   var COOLDOWN = 4 * 6e4;
   var MIN_WIDTH = 340;
   async function start() {
-    window.__minute?.();
+    window.__meanit?.();
     let stopped = false;
     const cancel = () => {
       stopped = true;
     };
-    window.__minute = cancel;
+    window.__meanit = cancel;
     let settings = { ...DEFAULTS, ...(await chrome.storage.local.get("settings")).settings };
     if (stopped) return;
     const shown = /* @__PURE__ */ new Map();
@@ -646,9 +646,9 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       }
       reader.stop();
       overlay.destroy();
-      if (window.__minute === stop) delete window.__minute;
+      if (window.__meanit === stop) delete window.__meanit;
     }
-    window.__minute = stop;
+    window.__meanit = stop;
   }
   function findVideo(current) {
     let best = null, bestScore = 0;

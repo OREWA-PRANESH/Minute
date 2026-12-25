@@ -34,7 +34,7 @@ export class Overlay {
     this.settings = settings;
     this.events = events;
     this.host.setAttribute('popover', 'manual');
-    this.host.setAttribute('data-minute-overlay', '');
+    this.host.setAttribute('data-meanit-overlay', '');
     const root = this.host.attachShadow({ mode: 'open' });
     const sheet = new CSSStyleSheet();
     sheet.replaceSync(css);

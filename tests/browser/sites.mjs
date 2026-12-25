@@ -11,7 +11,7 @@ const play = (id, languages = ['en-US', 'de-DE']) => JSON.stringify({
   hardSubs: { ...Object.fromEntries(languages.map((l) => [l, { hlang: l, url: `https://${cdn}/${id}/${l}/manifest.mpd?sig=2` }])), none: { url: '' } },
   subtitles: { ...Object.fromEntries(languages.map((l) => [l, { format: 'ass', language: l, url: `https://${cdn}/${id}/${l}/subtitle.ass?sig=3` }])), none: {} }, captions: {},
 });
-// The player starts before Minute's reader does, and switches episodes without loading a new page.
+// The player starts before MeanIt's reader does, and switches episodes without loading a new page.
 const crunchyroll = `<title>Season 1 The Exam - Watch on Crunchyroll</title><style>body{margin:0;background:#000}video{width:1280px;height:720px}ul{position:absolute;top:600px;color:#fff}</style>
 <div class="bitmovinplayer-container"><video src="/v.webm" autoplay loop muted></video><div class="bitmovinplayer-poster"></div><div><div><ul></ul></div></div></div>
 <script>let now;const v=document.querySelector('video');
@@ -68,7 +68,7 @@ await t.step('Crunchyroll: closed captions', async () => {
 await t.step('Crunchyroll: ignores subtitle addresses on other sites', async () => {
   let asked = false;
   page.on('request', (r) => { if (r.url().includes('evil.test')) asked = true; });
-  await page.evaluate(() => window.postMessage({ minute: 'subtitles', url: 'https://evil.test/crunchyroll.com/s.ass' }, '*'));
+  await page.evaluate(() => window.postMessage({ meanit: 'subtitles', url: 'https://evil.test/crunchyroll.com/s.ass' }, '*'));
   await sleep(500);
   assert.equal(asked, false);
 });

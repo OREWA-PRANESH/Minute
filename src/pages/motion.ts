@@ -1,4 +1,4 @@
-// The small movements of Minute's own pages. Each one starts from where things are now, so quick actions never jump.
+// The small movements of MeanIt's own pages. Each one starts from where things are now, so quick actions never jump.
 
 const EASE = 'cubic-bezier(.2, .85, .25, 1)';
 const inView = (r: DOMRect) => r.bottom > -80 && r.top < innerHeight + 80;

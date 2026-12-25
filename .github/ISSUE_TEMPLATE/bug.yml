@@ -18,5 +18,5 @@ body:
   - type: input
     id: version
     attributes:
-      label: Minute and Chrome versions
-      description: Minute's version is on its card in chrome://extensions. Chrome's is in chrome://version.
+      label: MeanIt and Chrome versions
+      description: MeanIt's version is on its card in chrome://extensions. Chrome's is in chrome://version.

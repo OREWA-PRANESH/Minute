@@ -3,17 +3,17 @@ import { SubtitleReader } from './subtitles.ts';
 import { buttonFor } from '../shared/card.ts';
 import { DEFAULTS, type Card, type Request, type Settings } from '../shared/types.ts';
 
-declare global { interface Window { __minute?: () => void } }
+declare global { interface Window { __meanit?: () => void } }
 
 const COOLDOWN = 4 * 60_000; // the same word is not explained again for a while
 const MIN_WIDTH = 340;       // ignore thumbnails and previews
 
 async function start() {
   // After an update, the previous copy is still on the page: the newest one takes over.
-  window.__minute?.();
+  window.__meanit?.();
   let stopped = false;
   const cancel = () => { stopped = true; };
-  window.__minute = cancel;
+  window.__meanit = cancel;
   let settings: Settings = { ...DEFAULTS, ...(await chrome.storage.local.get('settings')).settings as Partial<Settings> };
   if (stopped) return;
   const shown = new Map<string, number>();
@@ -79,9 +79,9 @@ async function start() {
     try { chrome.storage.onChanged.removeListener(onStorage); } catch { /* extension already gone */ }
     reader.stop();
     overlay.destroy();
-    if (window.__minute === stop) delete window.__minute;
+    if (window.__meanit === stop) delete window.__meanit;
   }
-  window.__minute = stop;
+  window.__meanit = stop;
 }
 
 /** The video being watched: the biggest one, keeping the current one unless another clearly wins. */

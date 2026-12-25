@@ -3,7 +3,7 @@
 // subtitle file, and the video the player then loads tells which language is painted in.
 // Only the subtitle file's address is passed on; nothing else in that answer is kept.
 
-declare global { interface Window { __minutePage?: boolean } }
+declare global { interface Window { __meanitPage?: boolean } }
 
 interface Playback { subtitles?: Record<string, { url?: string }>; hardSubs?: Record<string, { url?: string }>; url?: string }
 
@@ -13,7 +13,7 @@ let manifest = '';
 
 const pathOf = (url: unknown) => { try { return new URL(String(url), location.href).pathname; } catch { return ''; } };
 const tell = () => {
-  if (files.has(manifest)) window.postMessage({ minute: 'subtitles', url: files.get(manifest) }, location.origin);
+  if (files.has(manifest)) window.postMessage({ meanit: 'subtitles', url: files.get(manifest) }, location.origin);
 };
 function requested(url: unknown) {
   const path = pathOf(url);
@@ -31,8 +31,8 @@ function started(play: Playback) {
   tell();
 }
 
-if (!window.__minutePage) {
-  window.__minutePage = true;
+if (!window.__meanitPage) {
+  window.__meanitPage = true;
   const { fetch } = window;
   window.fetch = function (this: unknown, ...args: Parameters<typeof fetch>) {
     const input = args[0];
@@ -49,7 +49,7 @@ if (!window.__minutePage) {
     return (open as (...a: unknown[]) => void).apply(this, args);
   } as typeof open;
   // The reader may start after the episode did, and asks then.
-  window.addEventListener('message', (e) => { if (e.source === window && e.data?.minute === 'ask') tell(); });
+  window.addEventListener('message', (e) => { if (e.source === window && e.data?.meanit === 'ask') tell(); });
 }
 
 export {};

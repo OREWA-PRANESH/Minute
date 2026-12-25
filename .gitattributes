@@ -2,7 +2,7 @@
 *.png binary
 *.woff2 binary
 *.mp4 binary
-# Not needed to run Minute, so not in the zip people download
+# Not needed to run MeanIt, so not in the zip people download
 motion/** export-ignore
 dist/** linguist-generated
 docs/** linguist-generated

@@ -166,7 +166,7 @@
     const builtIn = /^https?:\/\/([\w-]+\.)*(youtube|netflix|crunchyroll|hotstar|primevideo)\.com\//.test(url);
     const last = tab?.id ? await send({ type: "tab", tabId: tab.id }) : null;
     $("sites-row").hidden = builtIn;
-    $("status").textContent = !enabled ? "Minute is off. No words will be explained." : last && Date.now() - last < 6e4 ? "Reading the subtitles on this page." : builtIn || $("sites").checked ? "No subtitles seen in this tab yet. Turn on English subtitles in the player." : "Minute is not on for this site yet. Turn this on to use it on every video site.";
+    $("status").textContent = !enabled ? "MeanIt is off. No words will be explained." : last && Date.now() - last < 6e4 ? "Reading the subtitles on this page." : builtIn || $("sites").checked ? "No subtitles seen in this tab yet. Turn on English subtitles in the player." : "MeanIt is not on for this site yet. Turn this on to use it on every video site.";
   }
   async function main() {
     drawScene($("scene"), 0.94);

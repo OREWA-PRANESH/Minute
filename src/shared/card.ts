@@ -50,7 +50,7 @@ export function iconButton(name: Icon, label: string, key = ''): HTMLButtonEleme
   return button;
 }
 
-/** Fills a card with one word. Used over the video and for the examples on Minute's own pages. changed: it was just saved, so offer Undo. */
+/** Fills a card with one word. Used over the video and for the examples on MeanIt's own pages. changed: it was just saved, so offer Undo. */
 export function fillCard(el: HTMLElement, card: Pick<Card, 'word' | 'pos' | 'def' | 'saved'>, changed = false) {
   el.className = card.saved ? 'card saved' : 'card';
   const top = make('div', 'top'), marks = make('div', 'marks');

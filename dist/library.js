@@ -436,7 +436,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
   function move(r) {
     const { word, ...record } = r;
     const status = r.status === "saved" ? "known" : "saved";
-    change(r, { ...record, status, at: Date.now() }, status === "known" ? `Minute won't explain \u201C${word}\u201D any more` : `\u201C${word}\u201D is saved again`);
+    change(r, { ...record, status, at: Date.now() }, status === "known" ? `MeanIt won't explain \u201C${word}\u201D any more` : `\u201C${word}\u201D is saved again`);
   }
   function notify(message, ...action) {
     $("toast").replaceChildren(message, ...action);
@@ -488,7 +488,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     count("n-known", n("known"));
     const total = n(tab), week = rows.filter((r) => r.status === "saved" && r.at >= midnight() - 6 * 864e5).length;
     $("title").textContent = tab === "saved" ? "My vocabulary" : "Words you know";
-    $("intro").textContent = tab === "known" ? "Minute doesn't explain these any more" : total ? `${total} saved, ${week} new this week` : "Words you save while watching land here";
+    $("intro").textContent = tab === "known" ? "MeanIt doesn't explain these any more" : total ? `${total} saved, ${week} new this week` : "Words you save while watching land here";
     $("tools").hidden = !total;
     shown = visible();
     const items = [];
@@ -557,7 +557,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
   }
   function blank() {
     const searching = rows.some((r) => r.status === tab);
-    const [title, text] = searching ? ["No match", "No word, meaning or show matches your search."] : tab === "saved" ? ["No saved words yet", "Play something with English subtitles. When a card explains a word you want to keep, press the bookmark, and it appears here with the line it came from."] : ["Nothing here yet", "Press the tick on a card and Minute stops explaining that word."];
+    const [title, text] = searching ? ["No match", "No word, meaning or show matches your search."] : tab === "saved" ? ["No saved words yet", "Play something with English subtitles. When a card explains a word you want to keep, press the bookmark, and it appears here with the line it came from."] : ["Nothing here yet", "Press the tick on a card and MeanIt stops explaining that word."];
     if (drawn === title) return;
     drawn = title;
     setLook("");
@@ -610,7 +610,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     const url = URL.createObjectURL(new Blob([`\uFEFFWord,Type,Meaning,Subtitle,From,Date
 ${lines.join("\n")}
 `], { type: "text/csv" }));
-    el("a", { href: url, download: `minute-${tab}-words.csv` }).click();
+    el("a", { href: url, download: `meanit-${tab}-words.csv` }).click();
     setTimeout(() => URL.revokeObjectURL(url), 5e3);
   }
   var example = new ExampleCard();

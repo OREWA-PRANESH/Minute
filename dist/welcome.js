@@ -144,7 +144,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.settings = settings;
       this.events = events;
       this.host.setAttribute("popover", "manual");
-      this.host.setAttribute("data-minute-overlay", "");
+      this.host.setAttribute("data-meanit-overlay", "");
       const root = this.host.attachShadow({ mode: "open" });
       const sheet = new CSSStyleSheet();
       sheet.replaceSync(overlay_default);
@@ -614,13 +614,13 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
   async function finish(level) {
     await saveSettings({ level, levelChecked: true });
     $("result").textContent = `You know about ${roundLevel(level)} words`;
-    $("explain").textContent = `That's ${levelName(level).toLowerCase()} level. Minute explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
+    $("explain").textContent = `That's ${levelName(level).toLowerCase()} level. MeanIt explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
     show("done");
   }
   var TASKS = [
     { task: "save", name: "Save it", text: "Keeps the word, its meaning and its line. B for bookmark.", say: ["Press ", "B", " on your keyboard to save this word."] },
     { task: "undo", name: "Undo", text: "Takes back your last save or tick.", say: ["Changed your mind? Press ", "Z", " to undo."] },
-    { task: "know", name: "I know it", text: "Minute stops explaining that word. The V key looks like the tick.", say: ["Know this one? Press ", "V", "."] },
+    { task: "know", name: "I know it", text: "MeanIt stops explaining that word. The V key looks like the tick.", say: ["Know this one? Press ", "V", "."] },
     { task: "move", name: "Drag the card", text: "Put it anywhere over the video. It remembers the place.", say: ["Now ", "drag", " the card somewhere else."] }
   ];
   var PRACTICE = {
