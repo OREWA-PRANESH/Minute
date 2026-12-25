@@ -55,6 +55,9 @@ await t.step('the guide lets you try the real card', async () => {
   await w.screenshot({ path: `${shots}/guide.png` });
   assert.equal(await stored('w:ominous'), undefined); // practice words are not kept
 });
+await t.step('the guide says that you can also do nothing', async () => {
+  assert.match(await w.$eval('#guide', (e) => e.innerText), /Not sure\? Do nothing\. The card goes away, and the word can come back later\./);
+});
 await t.step('level can be chosen by hand', async () => {
   await w.reload(); await w.click('#skip'); await w.screenshot({ path: `${shots}/manual.png` });
   await w.click('#levels button:nth-child(2)');
