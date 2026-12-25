@@ -1,6 +1,6 @@
 import { Overlay } from '../content/overlay.ts';
 import { applyDecoys, DECOYS, estimate, levelName, nextWord, type Answer } from '../engine/level.ts';
-import { keyFor, icon, KEYS, type CardButton } from '../shared/card.ts';
+import { icon, keyFor, KEYS, type CardKey } from '../shared/card.ts';
 import { DEFAULTS, type Card, type Meta } from '../shared/types.ts';
 import { $, bindSites, el, ExampleCard, roundLevel, saveSettings } from './common.ts';
 import { drawScene } from './scene.ts';
@@ -52,16 +52,18 @@ async function finish(level: number) {
 }
 
 // ---------- The guide: try each symbol on the real card ----------
-type Task = CardButton | 'move';
+type Task = CardKey | 'move';
 const TASKS: { task: Task; name: string; text: string; say: [string, string, string] }[] = [
   { task: 'save', name: 'Save it', text: 'Keeps the word, its meaning and its line. B for bookmark.', say: ['Press ', 'B', ' on your keyboard to save this word.'] },
   { task: 'undo', name: 'Undo', text: 'Takes back your last save or tick.', say: ['Changed your mind? Press ', 'Z', ' to undo.'] },
   { task: 'know', name: 'I know it', text: 'MeanIt stops explaining that word. The V key looks like the tick.', say: ['Know this one? Press ', 'V', '.'] },
+  { task: 'close', name: 'Not now', text: 'Not sure, or busy? Closes the card. The word can come back later.', say: ['Not now? Press ', 'X', ' and the card is gone.'] },
   { task: 'move', name: 'Drag the card', text: 'Put it anywhere over the video. It remembers the place.', say: ['Now ', 'drag', ' the card somewhere else.'] },
 ];
 const PRACTICE: Record<Exclude<Task, 'undo'>, Card> = {
   save: { word: 'ominous', surface: 'ominous', pos: 'adjective', def: 'Making you feel that something bad is going to happen.', rank: 0, saved: false },
   know: { word: 'truce', surface: 'truce', pos: 'noun', def: 'An agreement between enemies to stop fighting for a time.', rank: 0, saved: false },
+  close: { word: 'frantic', surface: 'frantic', pos: 'adjective', def: 'Hurried and excited, because there is little time.', rank: 0, saved: false },
   move: { word: 'relentless', surface: 'relentless', pos: 'adjective', def: 'Never stopping or getting weaker.', rank: 0, saved: false },
 };
 let tried = new Set<Task>(), practice: Overlay | null = null, nextTimer = 0;
@@ -74,16 +76,24 @@ function task() {
   });
   const [before, word, after] = now?.say ?? ["That's all. ", 'Enjoy', ' the show.'];
   $('say').replaceChildren(el('span', { className: 'subtitle' }, before, el('mark', { textContent: word }), after));
-  practice!.hint(now && now.task !== 'move' ? now.task : null);
+  practice!.hint(now && now.task !== 'move' && now.task !== 'close' ? now.task : null);
   // Undo needs the card that was just saved.
   if (now && now.task !== 'undo') { practice!.clear(); practice!.show([PRACTICE[now.task]], ''); }
 }
 function did(t: Task) {
   if (tried.has(t)) return;
   tried.add(t);
+  goOn();
+}
+function goOn() {
   practice!.hint(null);
   clearTimeout(nextTimer);
   nextTimer = window.setTimeout(task, 1100); // leave time to see what the button did
+}
+function closed() {
+  tried.add('close');
+  if (!tried.has('undo')) tried.delete('save'); // the saved word is gone, so save it again to try Undo
+  goOn();
 }
 async function guide() {
   show('guide');
@@ -112,8 +122,8 @@ $('no').onclick = () => answer(false);
 $('mine').onclick = () => { location.href = 'library.html'; };
 $('watch').onclick = () => { location.href = 'https://www.youtube.com/'; };
 document.addEventListener('keydown', (e) => {
-  const button = $('guide').hidden ? null : keyFor(e);
-  if (button && practice?.press(button)) return e.preventDefault();
+  const key = $('guide').hidden ? null : keyFor(e);
+  if (key && practice?.press(key)) { if (key === 'close') closed(); return e.preventDefault(); }
   if (e.repeat || $('quiz').hidden) return;
   if (e.key === 'ArrowRight') answer(true); else if (e.key === 'ArrowLeft') answer(false);
 });

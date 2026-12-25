@@ -48,15 +48,32 @@ await t.step('the guide lets you try the real card', async () => {
   await button('save'); await w.keyboard.press('KeyB'); await finished(1);
   await button('undo'); await w.screenshot({ path: `${shots}/guide-undo.png` }); await w.keyboard.press('KeyZ'); await finished(2);
   await button('know'); await w.mouse.click(...await spot('.know')); await finished(3); // clicking works as well
+  await until(() => w.evaluate(() => /Press X/.test(document.querySelector('#say').innerText)), 'X is next');
+  await w.keyboard.press('KeyX'); await finished(4);
   await until(() => w.evaluate(() => document.querySelector('[data-meanit-overlay]').shadowRoot.querySelector('.word')?.textContent === 'relentless'), 'last word');
   const [x, y] = await spot('.def');
   await w.mouse.move(x, y); await w.mouse.down(); await w.mouse.move(x - 150, y + 150, { steps: 5 }); await w.mouse.up();
-  await finished(4);
+  await finished(5);
   await w.screenshot({ path: `${shots}/guide.png` });
   assert.equal(await stored('w:ominous'), undefined); // practice words are not kept
 });
 await t.step('the guide says that you can also do nothing', async () => {
-  assert.match(await w.$eval('#guide', (e) => e.innerText), /Not sure\? Do nothing\. The card goes away, and the word can come back later\./);
+  assert.match(await w.$eval('#guide', (e) => e.innerText), /Do nothing, and the card goes away by itself\./);
+});
+await t.step('closing the practice card too early does not end the guide', async () => {
+  const p = await open('welcome');
+  const word = () => p.evaluate(() => document.querySelector('[data-meanit-overlay]')?.shadowRoot.querySelector('.card:not(.leaving) .word')?.textContent);
+  const next = (w2, say) => until(async () => (await word()) === w2 && (await p.$eval('#say', (e) => e.innerText)).includes(say), `${w2}: ${say}`);
+  try {
+  await p.goto(`chrome-extension://${id}/welcome.html?guide`); await p.bringToFront();
+  await next('ominous', 'Press B'); await p.keyboard.press('KeyX'); // before saving
+  await next('ominous', 'Press B'); await p.keyboard.press('KeyB');
+  await next('ominous', 'Press Z'); await p.keyboard.press('KeyX'); // before undoing: there is nothing left to undo, so save once more
+  await next('ominous', 'Press B'); await p.keyboard.press('KeyB');
+  await next('ominous', 'Press Z'); await p.keyboard.press('KeyZ');
+  await next('truce', 'Press V'); await p.keyboard.press('KeyV');
+  await next('relentless', 'drag'); // X was tried already
+  } finally { await p.close(); }
 });
 await t.step('level can be chosen by hand', async () => {
   await w.reload(); await w.click('#skip'); await w.screenshot({ path: `${shots}/manual.png` });
