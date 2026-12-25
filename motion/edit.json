@@ -1,0 +1,39 @@
+{
+ "length": 22,
+ "fps": 60,
+ "bpm": 120,
+ "music": [6, 18],
+ "underMusic": 0.9,
+ "films": { "tos": "film-tos/tos.webm", "sintel": "film-sintel/sintel.mp4" },
+ "clips": [
+  { "id": "a1", "film": "tos", "in": 60.75, "from": 0, "to": 2.5, "run": 1.5, "line": "This is pretty freaky.", "hard": "freaky", "focus": [0.5, 0.5], "zoom": [1.0, 1.05] },
+  { "id": "a2", "film": "sintel", "in": 12.75, "from": 2.5, "to": 3.5, "run": 0.75, "line": "What brings you to the land of the gatekeepers?", "hard": "gatekeepers", "focus": [0.5, 0.5], "zoom": [1.0, 1.04], "light": 1.45 },
+  { "id": "a3", "film": "tos", "in": 28.0, "from": 3.5, "to": 4.76, "run": 0.5, "line": "…you have your robotics…", "hard": "robotics", "focus": [0.45, 0.5], "zoom": [1.1, 1.13] },
+  { "id": "b", "film": "tos", "in": 59.8, "from": 6, "to": 10, "line": "This is pretty freaky.", "lineAt": 7.1, "word": "freaky", "cardAt": 7.25, "em": 18.8, "focus": [0.5, 0.5], "zoom": [1.0, 1.03], "voice": [ [7.1, 9] ], "grow": [7.6, 8.35] },
+  { "id": "c1", "film": "sintel", "in": 12.3, "lift": 1.9, "from": 10, "to": 13, "line": "What brings you to the land of the gatekeepers?", "word": "gatekeeper", "cardAt": 10.25, "press": ["save", 11.5], "focus": [0.5, 0.5], "zoom": [1.0, 1.05], "voice": [ [10.3, 12.6] ], "light": 1.45 },
+  { "id": "c2", "film": "tos", "in": 319.95, "soundIn": 321.1, "from": 13, "to": 15, "line": "You have your robotics…", "word": "robotics", "cardAt": 13.2, "press": ["know", 14], "keyAt": [1040, 600], "focus": [1, 0.5], "zoom": [1.13, 1.17], "voice": [[13.2, 14.3]] },
+  { "id": "c3", "film": "sintel", "in": 36.4, "from": 15.0, "to": 16.0, "line": "A dangerous quest for a lone hunter.", "word": "quest", "cardAt": 15.08, "focus": [0.5, 0.5], "zoom": [1.0, 1.05], "voice": [ [15, 16] ] },
+  { "id": "c4", "film": "tos", "in": 240.0, "from": 16.0, "to": 17.25, "line": "Be tender to her.", "word": "tender", "cardAt": 16.08, "focus": [0.7, 0.5], "zoom": [1.0, 1.05], "voice": [ [16, 17.2] ] },
+  { "id": "c5", "film": "sintel", "in": 26.0, "from": 17.25, "to": 18.05, "line": "", "focus": [0.5, 0.5], "zoom": [1.0, 1.08] }
+ ],
+ "hits": [
+  { "t": 4.5, "what": "whoosh", "d": 0.5 },
+  { "t": 4.5, "what": "riser", "d": 1.5 },
+  { "t": 4.75, "what": "slam", "k": 3 },
+  { "t": 5.25, "what": "slam", "k": 5 },
+  { "t": 6.0, "what": "whoosh", "d": 0.6 },
+  { "t": 7.25, "what": "pop" },
+  { "t": 10.25, "what": "pop" },
+  { "t": 11.5, "what": "key" },
+  { "t": 11.53, "what": "save" },
+  { "t": 13.2, "what": "pop" },
+  { "t": 14.0, "what": "key", "k": 2 },
+  { "t": 14.03, "what": "tick" },
+  { "t": 15.08, "what": "pop" },
+  { "t": 16.08, "what": "pop" },
+  { "t": 17.85, "what": "whoosh", "d": 0.5 },
+  { "t": 18.0, "what": "slam" },
+  { "t": 18.0, "what": "end" },
+  { "t": 19.0, "what": "whoosh", "d": 0.6, "up": false }
+ ]
+}

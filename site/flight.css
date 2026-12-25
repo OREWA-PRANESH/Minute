@@ -42,6 +42,9 @@ html:not(.motion) #card { display: none; }
 .ready .copy { background: rgb(21 14 43 / .12); } .ready .copy:hover { background: rgb(21 14 43 / .22); }
 .flying .where { position: relative; z-index: 2; color: var(--ink); } .flying .where .ask { margin-top: 0; }
 .flying .ready :focus-visible, .flying .where :focus-visible { outline-color: var(--ink); }
+.write .lead { margin: 22px 0 24px; max-width: 30ch; }
+.flying .write .get { background: var(--ink); color: #fff; } .flying .write .get:hover { background: #000; }
+.write .address { margin-top: 14px; user-select: all; }
 .flying footer { position: relative; z-index: 2; }
 @media (max-width: 860px) {
   .top .plain, .top .get { display: none; }

@@ -8,6 +8,8 @@
 A free Chrome extension for people who learn English from series, films and anime.<br>
 It learns your level, then explains only the words that are hard for you.
 
+**[See it in action](https://orewa-pranesh.github.io/Minute/)**
+
 </div>
 
 ![A small card at the top right of a video explains the word "treacherous" from the subtitle](docs/card.png)
@@ -91,6 +93,7 @@ The browser tests run on Windows. On other systems, set `CHROMIUM` and `FFMPEG` 
 - `src/background`: holds the dictionary and your words
 - `src/pages`: level check, popup, vocabulary and settings
 - `site`: the landing page. The build puts it in `docs/`. It is a flight through a city drawn with WebGL; `site/classic` is the earlier version
+- `motion`: the 22-second ad, drawn frame by frame from code. `finish.sh` says how to make it. It is left out of the download above
 - `data-src/meanings.txt`: about 1,560 meanings written for Minute, shown before the dictionary's own
 
 **The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
@@ -104,5 +107,6 @@ Minute's own code is under the [MIT licence](LICENSE). It also includes:
 - Irregular word forms from [wink-lexicon](https://github.com/winkjs/wink-lexicon) (MIT)
 - The fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL Open Font License, copies in `dist/fonts`)
 - On the landing page only: [GSAP](https://github.com/greensock/GSAP) for the animations ([GSAP standard licence](https://gsap.com/standard-license), free but not MIT) and [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (MIT)
+- In the ad only (`motion/minute-ad.mp4`): shortened and cropped clips, with their sound, from [Tears of Steel](https://mango.blender.org), (CC) Blender Foundation, and [Sintel](https://durian.blender.org), © Blender Foundation. Both are [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), not MIT
 
 Minute is an independent project. It is not connected to or endorsed by YouTube, Netflix, Crunchyroll, JioHotstar or Prime Video.
