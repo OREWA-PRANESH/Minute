@@ -1,5 +1,5 @@
 import css from './overlay.css';
-import { cardFontSize, fillCard, fillKnown, SHADES, type CardButton } from '../shared/card.ts';
+import { cardFontSize, fillCard, fillKnown, SHADES, type CardButton, type CardKey } from '../shared/card.ts';
 import type { Card, Settings, Status } from '../shared/types.ts';
 
 /** was: whether the word was saved before this card. changed: when a button was last pressed, to undo the latest first. */
@@ -95,9 +95,11 @@ export class Overlay {
     }
   }
 
-  /** Presses a button by its key. False when there is nothing on screen to press. */
-  press(name: CardButton): boolean {
-    const button = this.host.style.visibility === 'hidden' ? undefined : this.target(name);
+  /** Presses a button by its key, or closes all the cards. False when there is nothing on screen to press. */
+  press(name: CardKey): boolean {
+    if (!this.visible || this.host.style.visibility === 'hidden') return false;
+    if (name === 'close') { for (const i of [...this.items]) this.remove(i); return true; }
+    const button = this.target(name);
     button?.click();
     return !!button;
   }

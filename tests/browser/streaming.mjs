@@ -115,12 +115,41 @@ await t.step('with two cards, the keys go through them one by one, and undo the 
   assert.equal(await status(first), 'saved');
   await page.keyboard.press('KeyZ'); await until(async () => !(await status(first)), 'first undone');
 });
+await t.step('X closes the cards without saving anything, and without reaching the player', async () => {
+  const level = (await stored('settings'))?.level ?? 5000, keys = await page.evaluate(() => window.keys);
+  await say('A pompous and belligerent guest.');
+  const both = ['belligerent', 'pompous'];
+  await until(async () => (await cards(page)).map((c) => c.word).sort().join() === both.join(), 'two new cards');
+  await page.keyboard.press('KeyX');
+  await until(async () => (await cards(page)).length === 0, 'both cards closed', 1000); // well before they leave by themselves
+  for (const w of both) assert.equal(await stored(`w:${w}`), undefined);
+  assert.equal((await stored('settings'))?.level ?? 5000, level);
+  assert.equal(await page.evaluate(() => window.keys), keys);
+  await page.keyboard.press('KeyX'); // nothing to close: the key belongs to the page again
+  assert.equal(await page.evaluate(() => window.keys), keys + 1);
+});
+await t.step('X after a save closes the card and keeps the word', async () => {
+  await say('What a morose fellow.');
+  await waitWord(page, 'morose');
+  await page.keyboard.press('KeyB'); await until(async () => (await stored('w:morose'))?.status === 'saved', 'saved');
+  await page.keyboard.press('KeyX'); await until(async () => (await cards(page)).length === 0, 'closed', 1000);
+  await sleep(200);
+  assert.equal((await stored('w:morose')).status, 'saved');
+});
+await t.step('X closes a card while the video is paused', async () => {
+  await say('An abhorrent idea.');
+  await waitWord(page, 'abhorrent');
+  await page.evaluate(() => document.querySelector('video').pause());
+  await page.keyboard.press('KeyX'); await until(async () => (await cards(page)).length === 0, 'closed', 1000);
+  await page.evaluate(() => document.querySelector('video').play());
+});
 await t.step('the keys leave typing alone, and reach the page when no card is up', async () => {
   await say('What a gullible man.');
   await waitWord(page, 'gullible');
   await page.evaluate(() => { const i = document.createElement('input'); i.id = 'search'; document.body.append(i); i.focus(); });
-  await page.keyboard.type('bvz');
-  assert.equal(await page.$eval('#search', (i) => i.value), 'bvz');
+  await page.keyboard.type('bvzx');
+  assert.equal(await page.$eval('#search', (i) => i.value), 'bvzx');
+  assert.equal((await cards(page)).length, 1);
   await sleep(200);
   assert.equal(await stored('w:gullible'), undefined);
   await page.evaluate(() => document.getElementById('search').remove());

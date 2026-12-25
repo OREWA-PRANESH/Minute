@@ -10,23 +10,28 @@ const ICONS = {
   back: 'M14.5 5.5 8 12l6.5 6.5',
   forward: 'M9.5 5.5 16 12l-6.5 6.5',
   remove: 'M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8',
+  close: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
   move: 'M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6',
 };
 export type Icon = keyof typeof ICONS;
 
-/** One key for each button. B for bookmark, V because it looks like the tick, Z as in every undo. The video sites leave these free. */
-export const KEYS = { save: 'B', know: 'V', undo: 'Z' };
-export type CardButton = keyof typeof KEYS;
+/**
+ * B for bookmark, V because it looks like the tick, Z as in every undo, X as on every close button. The video sites leave these free.
+ * Closing has a key only: a button for it would make the card bigger, and the card goes away by itself.
+ */
+export const KEYS = { save: 'B', know: 'V', undo: 'Z', close: 'X' };
+export type CardKey = keyof typeof KEYS;
+export type CardButton = Exclude<CardKey, 'close'>;
 
-/** Which button a key press stands for. Never while somebody is typing. */
-export function buttonFor(e: KeyboardEvent): CardButton | null {
+/** What a key press stands for. Never while somebody is typing. */
+export function keyFor(e: KeyboardEvent): CardKey | null {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.isComposing) return null;
   if (e.altKey) return e.code === 'KeyS' ? 'save' : e.code === 'KeyK' ? 'know' : null; // the shortcuts of earlier versions
   const at = e.composedPath()[0];
   if (at instanceof HTMLElement && (at.isContentEditable || at.matches('textarea, select, input:not([type=range], [type=checkbox], [type=radio], [type=button], [type=submit])'))) return null;
   // The letter printed on the key; on a keyboard without Latin letters, the key in the same place.
   const letter = /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : e.code.replace('Key', '');
-  return (Object.keys(KEYS) as CardButton[]).find((b) => KEYS[b] === letter) ?? null;
+  return (Object.keys(KEYS) as CardKey[]).find((b) => KEYS[b] === letter) ?? null;
 }
 
 /** Built node by node: some video sites do not allow HTML from text. */

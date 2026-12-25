@@ -47,6 +47,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 | **B** or the bookmark | Saves the word in your vocabulary, with its meaning and the line it came from |
 | **V** or the tick | You know it. Stops explaining that word |
 | **Z** or the arrow | Undo. Takes back your last save or tick |
+| **X** | Not sure, or not now. Closes the card and saves nothing. The word can come back later. Doing nothing works too |
 | Drag the card | Moves it anywhere over the video |
 | Pause, or point at the card | The card stays until you are done reading |
 | Point at a button | Shows its name |

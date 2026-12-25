@@ -72,10 +72,11 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     back: "M14.5 5.5 8 12l6.5 6.5",
     forward: "M9.5 5.5 16 12l-6.5 6.5",
     remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
+    close: "M6.5 6.5l11 11M17.5 6.5l-11 11",
     move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
   };
-  var KEYS = { save: "B", know: "V", undo: "Z" };
-  function buttonFor(e) {
+  var KEYS = { save: "B", know: "V", undo: "Z", close: "X" };
+  function keyFor(e) {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.isComposing) return null;
     if (e.altKey) return e.code === "KeyS" ? "save" : e.code === "KeyK" ? "know" : null;
     const at = e.composedPath()[0];
@@ -204,9 +205,14 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
         if (i.changed) this.events.longer?.(i.card.word, line);
       }
     }
-    /** Presses a button by its key. False when there is nothing on screen to press. */
+    /** Presses a button by its key, or closes all the cards. False when there is nothing on screen to press. */
     press(name) {
-      const button = this.host.style.visibility === "hidden" ? void 0 : this.target(name);
+      if (!this.visible || this.host.style.visibility === "hidden") return false;
+      if (name === "close") {
+        for (const i of [...this.items]) this.remove(i);
+        return true;
+      }
+      const button = this.target(name);
       button?.click();
       return !!button;
     }
@@ -692,7 +698,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     location.href = "https://www.youtube.com/";
   };
   document.addEventListener("keydown", (e) => {
-    const button = $("guide").hidden ? null : buttonFor(e);
+    const button = $("guide").hidden ? null : keyFor(e);
     if (button && practice?.press(button)) return e.preventDefault();
     if (e.repeat || $("quiz").hidden) return;
     if (e.key === "ArrowRight") answer(true);

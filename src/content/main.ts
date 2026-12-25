@@ -1,6 +1,6 @@
 import { Overlay } from './overlay.ts';
 import { SubtitleReader } from './subtitles.ts';
-import { buttonFor } from '../shared/card.ts';
+import { keyFor } from '../shared/card.ts';
 import { DEFAULTS, type Card, type Request, type Settings, type WordRecord } from '../shared/types.ts';
 
 declare global { interface Window { __meanit?: () => void } }
@@ -65,8 +65,8 @@ async function start() {
   };
 
   const onKey = (e: KeyboardEvent) => {
-    const button = overlay.visible ? buttonFor(e) : null;
-    if (button && overlay.press(button)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    const key = overlay.visible ? keyFor(e) : null;
+    if (key && overlay.press(key)) { e.preventDefault(); e.stopImmediatePropagation(); }
   };
 
   const onStorage = (changes: Record<string, chrome.storage.StorageChange>) => {

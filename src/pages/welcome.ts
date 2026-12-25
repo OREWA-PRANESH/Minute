@@ -1,6 +1,6 @@
 import { Overlay } from '../content/overlay.ts';
 import { applyDecoys, DECOYS, estimate, levelName, nextWord, type Answer } from '../engine/level.ts';
-import { buttonFor, icon, KEYS, type CardButton } from '../shared/card.ts';
+import { keyFor, icon, KEYS, type CardButton } from '../shared/card.ts';
 import { DEFAULTS, type Card, type Meta } from '../shared/types.ts';
 import { $, bindSites, el, ExampleCard, roundLevel, saveSettings } from './common.ts';
 import { drawScene } from './scene.ts';
@@ -112,7 +112,7 @@ $('no').onclick = () => answer(false);
 $('mine').onclick = () => { location.href = 'library.html'; };
 $('watch').onclick = () => { location.href = 'https://www.youtube.com/'; };
 document.addEventListener('keydown', (e) => {
-  const button = $('guide').hidden ? null : buttonFor(e);
+  const button = $('guide').hidden ? null : keyFor(e);
   if (button && practice?.press(button)) return e.preventDefault();
   if (e.repeat || $('quiz').hidden) return;
   if (e.key === 'ArrowRight') answer(true); else if (e.key === 'ArrowLeft') answer(false);

@@ -22,9 +22,10 @@
     back: "M14.5 5.5 8 12l6.5 6.5",
     forward: "M9.5 5.5 16 12l-6.5 6.5",
     remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
+    close: "M6.5 6.5l11 11M17.5 6.5l-11 11",
     move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
   };
-  var KEYS = { save: "B", know: "V", undo: "Z" };
+  var KEYS = { save: "B", know: "V", undo: "Z", close: "X" };
   function icon(name) {
     const ns = "http://www.w3.org/2000/svg";
     const svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");

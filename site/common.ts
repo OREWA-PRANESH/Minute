@@ -1,6 +1,6 @@
 // Shared by both versions of the landing page.
 import { $, ExampleCard } from '../src/pages/common.ts';
-import { buttonFor, KEYS, type CardButton } from '../src/shared/card.ts';
+import { keyFor, KEYS } from '../src/shared/card.ts';
 
 export const all = <T extends HTMLElement>(selector: string) => [...document.querySelectorAll<T>(selector)];
 export const word = (name: string, pos: string, def: string) => ({ word: name, pos, def, saved: false });
@@ -35,7 +35,7 @@ export function pressKey(act: gsap.core.Timeline, card: ExampleCard, name: 'save
 /** Visitors can press the card's keys themselves. */
 export function wireKeys(find: () => ExampleCard | undefined, before = () => {}) {
   addEventListener('keydown', (e) => {
-    const name: CardButton | null = buttonFor(e), button = name && find()?.button(name);
+    const name = keyFor(e), button = name && name !== 'close' ? find()?.button(name) : null;
     if (button?.querySelector('kbd')) { before(); button.click(); }
   });
 }
