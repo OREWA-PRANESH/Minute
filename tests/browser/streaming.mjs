@@ -74,6 +74,19 @@ await t.step('cards leave by themselves, but stay while paused', async () => {
   await page.evaluate(() => document.querySelector('video').play());
   await until(async () => (await cards(page)).length === 0, 'cards gone', 9000);
 });
+await t.step('a card stays as long as the settings say', async () => {
+  const { seconds, ...rest } = (await stored('settings')) ?? {};
+  await worker.evaluate((s) => chrome.storage.local.set({ settings: { ...s, seconds: 2 } }), rest);
+  await sleep(200);
+  await say('What a garrulous old man.');
+  await waitWord(page, 'garrulous');
+  const from = Date.now();
+  await until(async () => (await cards(page)).every((c) => c.word !== 'garrulous'), 'gone after 2 seconds', 4000);
+  const stayed = Date.now() - from;
+  await worker.evaluate((s) => chrome.storage.local.set({ settings: s }), seconds ? { ...rest, seconds } : rest);
+  assert.ok(stayed > 1500, `${stayed} ms`);
+  return `2 s chosen, stayed ${(stayed / 1000).toFixed(1)} s`;
+});
 await t.step('does not repeat a word it just explained', async () => {
   await say('What an ominous and preposterous idea.');
   await sleep(700);

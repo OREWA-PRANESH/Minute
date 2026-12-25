@@ -226,6 +226,19 @@ const EXAMPLES = [
   { word: 'audacious', pos: 'adjective', def: 'Brave and willing to take shocking risks.', saved: true },
   { word: 'futile', pos: 'adjective', def: 'Having no chance of success.', saved: false },
 ];
+/** Slide, or type an exact number. Saved when you are done, so a half-typed number never counts. */
+function bindSeconds(now: number) {
+  const slide = $<HTMLInputElement>('seconds-slide'), box = $<HTMLInputElement>('seconds');
+  const set = (n: number) => { slide.value = box.value = String(n); };
+  set(now);
+  slide.oninput = () => { box.value = slide.value; };
+  slide.onchange = () => void saveSettings({ seconds: Number(slide.value) });
+  box.onchange = () => {
+    const seconds = box.value ? Math.min(Number(box.max), Math.max(Number(box.min), Math.round(Number(box.value)))) : now;
+    set(seconds);
+    void saveSettings({ seconds });
+  };
+}
 let previewed = '';
 async function settings() {
   const s = await getSettings();
@@ -235,7 +248,8 @@ async function settings() {
   $('gauge').querySelectorAll('i').forEach((bar, i) => bar.classList.toggle('on', i <= bars));
   bindChoice('amount', s.amount, (v) => void saveSettings({ amount: v as Settings['amount'] }));
   bindChoice('shade', s.shade, (v) => void saveSettings({ shade: v as Settings['shade'] }));
-  for (const key of ['maxCards', 'seconds', 'scale'] as const) bindChoice(key, String(s[key]), (v) => void saveSettings({ [key]: Number(v) }));
+  bindSeconds(s.seconds);
+  for (const key of ['maxCards', 'scale'] as const) bindChoice(key, String(s[key]), (v) => void saveSettings({ [key]: Number(v) }));
   $('preview-card').style.setProperty('--x', String(s.x));
   $('preview-card').style.setProperty('--y', String(s.y));
   $<HTMLButtonElement>('corner').disabled = s.x === 1 && s.y === 0;

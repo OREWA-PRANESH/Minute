@@ -620,6 +620,22 @@ ${lines.join("\n")}
     { word: "audacious", pos: "adjective", def: "Brave and willing to take shocking risks.", saved: true },
     { word: "futile", pos: "adjective", def: "Having no chance of success.", saved: false }
   ];
+  function bindSeconds(now) {
+    const slide = $("seconds-slide"), box = $("seconds");
+    const set = (n) => {
+      slide.value = box.value = String(n);
+    };
+    set(now);
+    slide.oninput = () => {
+      box.value = slide.value;
+    };
+    slide.onchange = () => void saveSettings({ seconds: Number(slide.value) });
+    box.onchange = () => {
+      const seconds = box.value ? Math.min(Number(box.max), Math.max(Number(box.min), Math.round(Number(box.value)))) : now;
+      set(seconds);
+      void saveSettings({ seconds });
+    };
+  }
   var previewed = "";
   async function settings() {
     const s = await getSettings();
@@ -629,7 +645,8 @@ ${lines.join("\n")}
     $("gauge").querySelectorAll("i").forEach((bar, i) => bar.classList.toggle("on", i <= bars));
     bindChoice("amount", s.amount, (v) => void saveSettings({ amount: v }));
     bindChoice("shade", s.shade, (v) => void saveSettings({ shade: v }));
-    for (const key2 of ["maxCards", "seconds", "scale"]) bindChoice(key2, String(s[key2]), (v) => void saveSettings({ [key2]: Number(v) }));
+    bindSeconds(s.seconds);
+    for (const key2 of ["maxCards", "scale"]) bindChoice(key2, String(s[key2]), (v) => void saveSettings({ [key2]: Number(v) }));
     $("preview-card").style.setProperty("--x", String(s.x));
     $("preview-card").style.setProperty("--y", String(s.y));
     $("corner").disabled = s.x === 1 && s.y === 0;

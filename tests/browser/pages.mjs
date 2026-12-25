@@ -137,6 +137,23 @@ await t.step('CSV export is safe for spreadsheets', async () => {
   assert.match(csv, /"loathe","verb","find repugnant","I have/);
   assert.match(csv, /"'- <b>Stop<\/b> grovelling, ""please""\."/);
 });
+await t.step('the time a card stays can be any number of seconds, by sliding or typing', async () => {
+  await lib.click('nav a[href="#settings"]');
+  await until(() => lib.$eval('#settings', (e) => !e.hidden), 'settings view');
+  const seconds = async (n) => until(async () => (await stored('settings')).seconds === n, `${n} seconds saved`);
+  const shown = () => lib.$$eval('#seconds, #seconds-slide', (all) => all.map((i) => i.value).join());
+  const type = async (text) => { await lib.click('#seconds', { count: 3 }); await lib.keyboard.press('Backspace'); await lib.keyboard.type(text); await lib.keyboard.press('Enter'); };
+  assert.equal(await shown(), '7,7');
+  await lib.focus('#seconds-slide'); await lib.keyboard.press('ArrowRight'); await seconds(8);
+  assert.equal(await shown(), '8,8');
+  await type('23'); await seconds(23);
+  assert.equal(await shown(), '23,23');
+  for (const [text, n] of [['500', 60], ['0', 1], ['4.6', 5], ['', 5]]) { // outside the limits, or not a whole number
+    await type(text); await seconds(n);
+    await until(async () => (await shown()) === `${n},${n}`, `${n} shown after typing "${text}"`, 1500);
+  }
+  await lib.reload(); await until(async () => (await shown()) === '5,5', 'kept after a reload');
+});
 await t.step('settings change the card in the preview', async () => {
   await lib.click('nav a[href="#settings"]');
   await until(() => lib.$eval('#settings', (e) => !e.hidden), 'settings view');

@@ -75,6 +75,11 @@
   .set > * > :first-child { font-weight: 600; font-size: 16px; min-width: 0; }
   .set > * > :last-child { flex: none; }
   .set .choice label { padding: 7px 14px; }
+  .time { display: flex; align-items: center; gap: 10px; }
+  .time [type=range] { width: 114px; margin: 0 4px 0 0; cursor: pointer; }
+  .time [type=number] { width: 52px; padding: 7px 0; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; border: 1px solid transparent; border-radius: 9px; background: var(--raised); appearance: textfield; }
+  .time [type=number]:hover { border-color: var(--dim); }
+  .time [type=number]::-webkit-inner-spin-button { display: none; }
   .fine { margin-top: 22px; color: var(--dim); display: grid; gap: 6px; }
   .preview-line { inset: auto 20px 34px; text-align: center; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.6; }
   #settings .screen::after { background: none; }
@@ -125,7 +130,7 @@
       <div class="set">
         <div><span id="l-amount">Words to explain</span><div class="choice" role="radiogroup" aria-labelledby="l-amount"><label><input type="radio" name="amount" value="fewer">Fewer</label><label><input type="radio" name="amount" value="balanced">Balanced</label><label><input type="radio" name="amount" value="more">More</label></div></div>
         <div><span id="l-max">Most words at once</span><div class="choice" role="radiogroup" aria-labelledby="l-max"><label><input type="radio" name="maxCards" value="1">1</label><label><input type="radio" name="maxCards" value="2">2</label><label><input type="radio" name="maxCards" value="3">3</label></div></div>
-        <div><span id="l-sec">Keep each word for</span><div class="choice" role="radiogroup" aria-labelledby="l-sec"><label><input type="radio" name="seconds" value="4">4 s</label><label><input type="radio" name="seconds" value="7">7 s</label><label><input type="radio" name="seconds" value="12">12 s</label></div></div>
+        <div><label for="seconds">Keep each word for</label><div class="time"><input id="seconds-slide" type="range" min="1" max="60" aria-label="Seconds to keep each word"><input id="seconds" type="number" min="1" max="60"><span>seconds</span></div></div>
         <div><span id="l-scale">Card size</span><div class="choice" role="radiogroup" aria-labelledby="l-scale"><label><input type="radio" name="scale" value="0.85">Small</label><label><input type="radio" name="scale" value="1">Medium</label><label><input type="radio" name="scale" value="1.25">Large</label></div></div>
         <div><span id="l-shade">Card background</span><div class="choice" role="radiogroup" aria-labelledby="l-shade"><label><input type="radio" name="shade" value="light">Clearer</label><label><input type="radio" name="shade" value="medium">Medium</label><label><input type="radio" name="shade" value="dark">Darker</label></div></div>
         <div><span>Card position</span><button id="corner">Move to the top right</button></div>

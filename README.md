@@ -52,6 +52,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 | Pause, or point at the card | The card stays until you are done reading |
 | Point at a button | Shows its name |
 | Two cards at once | The letter is shown on the card it acts on |
+| Settings | How long a card stays, from 1 to 60 seconds, its size, background and place, and how many at once |
 | Toolbar icon | On/off, fewer or more words, look up any word, open your vocabulary, settings and the guide |
 
 ![The guide: what each symbol does, with a card to practise on](docs/guide.png)
