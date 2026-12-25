@@ -49,7 +49,7 @@ await t.step('Crunchyroll: explains subtitles that are part of the picture, in t
   return `line starts at 5.50 s, card seen by ${at.toFixed(2)} s`;
 });
 await t.step('Crunchyroll: Save keeps the line and episode', async () => {
-  await page.keyboard.down('Alt'); await page.keyboard.press('KeyS'); await page.keyboard.up('Alt');
+  await page.keyboard.press('KeyB');
   const w = await until(() => worker.evaluate(() => chrome.storage.local.get('w:grovel').then((v) => v['w:grovel'])), 'saved word');
   assert.equal(w.line, 'He tried to grovel for mercy.'); assert.equal(w.source, 'Season 1 The Exam');
 });

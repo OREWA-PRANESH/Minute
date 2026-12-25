@@ -40,6 +40,21 @@ await t.step('level check places strong and weaker viewers correctly', async () 
   assert.ok(levels[0] > 2100 && levels[0] < 4300 && levels[1] > 8500 && levels[1] < 17000, levels.join());
   return `true 3000 → ${levels[0]}, true 12000 → ${levels[1]}`;
 });
+await t.step('the guide lets you try the real card', async () => {
+  await w.click('#learn');
+  const spot = (sel) => until(() => w.evaluate((s) => { const r = document.querySelector('[data-minute-overlay]')?.shadowRoot.querySelector(s)?.getBoundingClientRect(); return r && [r.x + r.width / 2, r.y + r.height / 2]; }, sel), sel);
+  const finished = (n) => until(() => w.evaluate((c) => document.querySelectorAll('#symbols .ok').length === c, n), `${n} tried`);
+  const button = async (sel) => { await until(() => w.evaluate((s) => document.querySelector('[data-minute-overlay]').shadowRoot.querySelector('.stack').dataset.hint === s, sel), `${sel} is next`); };
+  await button('save'); await w.keyboard.press('KeyB'); await finished(1);
+  await button('undo'); await w.screenshot({ path: `${shots}/guide-undo.png` }); await w.keyboard.press('KeyZ'); await finished(2);
+  await button('know'); await w.mouse.click(...await spot('.know')); await finished(3); // clicking works as well
+  await until(() => w.evaluate(() => document.querySelector('[data-minute-overlay]').shadowRoot.querySelector('.word')?.textContent === 'relentless'), 'last word');
+  const [x, y] = await spot('.def');
+  await w.mouse.move(x, y); await w.mouse.down(); await w.mouse.move(x - 150, y + 150, { steps: 5 }); await w.mouse.up();
+  await finished(4);
+  await w.screenshot({ path: `${shots}/guide.png` });
+  assert.equal(await stored('w:ominous'), undefined); // practice words are not kept
+});
 await t.step('level can be chosen by hand', async () => {
   await w.reload(); await w.click('#skip'); await w.screenshot({ path: `${shots}/manual.png` });
   await w.click('#levels button:nth-child(2)');
@@ -52,6 +67,8 @@ await t.step('popup looks up a word and saves it', async () => {
   await popup.screenshot({ path: `${shots}/popup.png` });
   await popup.click('.found button');
   await until(() => stored('w:recalcitrant'), 'saved');
+  await popup.click('.found button'); await until(async () => !(await stored('w:recalcitrant')), 'save undone');
+  await popup.click('.found button'); await until(() => stored('w:recalcitrant'), 'saved again');
   await popup.$eval('#query', (e) => { e.value = 'qqzzx'; }); await popup.click('#search button');
   await until(async () => /isn't in the dictionary/.test(await text(popup, '#result')), 'not found message');
 });
@@ -68,19 +85,39 @@ await worker.evaluate(() => chrome.storage.local.set({
 }));
 const lib = await open('library');
 await t.step('vocabulary lists, searches, moves, removes and undoes', async () => {
-  const items = () => lib.$$eval('#list .name', (n) => n.map((x) => x.textContent));
+  const items = () => lib.$$eval('#list .row:not([data-leaving]) .name', (n) => n.map((x) => x.textContent));
+  const pick = (name) => lib.evaluate((n) => [...document.querySelectorAll('.pick')].find((b) => b.querySelector('.name').textContent === n).click(), name);
   assert.deepEqual(await items(), ['recalcitrant', 'loathe', 'grovel']);
-  assert.equal(await text(lib, '#list li:nth-child(2) mark'), 'loathed');
-  assert.equal(await lib.$eval('#list li:nth-child(3)', (e) => e.querySelector('a') === null && e.querySelector('.line b') === null), true);
-  await lib.screenshot({ path: `${shots}/library.png`, fullPage: true });
-  await lib.type('#filter', 'winter'); assert.deepEqual(await items(), ['loathe']);
-  await lib.$eval('#filter', (e) => { e.value = ''; e.dispatchEvent(new Event('input')); });
-  await lib.click('#list li:nth-child(2) .acts button:nth-child(2)');
+  await pick('loathe');
+  assert.equal(await text(lib, '#said mark'), 'loathed'); assert.equal(await text(lib, '#count'), '2 of 3');
+  await lib.keyboard.press('ArrowDown'); // to grovel, whose address and line try to run code
+  assert.equal(await text(lib, '#word'), 'grovel');
+  assert.equal(await lib.evaluate(() => !document.querySelector('#from a') && !document.querySelector('#said b')), true);
+  await sleep(500);
+  await lib.screenshot({ path: `${shots}/library.png` });
+  await lib.type('#filter', 'winter'); assert.deepEqual(await items(), ['loathe']); assert.equal(await text(lib, '#word'), 'loathe');
+  await lib.keyboard.press('Escape'); assert.equal((await items()).length, 3);
+  await lib.click('#remove');
   await until(async () => (await items()).length === 2, 'removed');
+  assert.equal(await text(lib, '#word'), 'grovel'); // the next word takes its place
   await lib.click('#toast button');
   await until(async () => (await items()).includes('loathe'), 'undo');
-  await lib.click('#list li:nth-child(1) .acts button:nth-child(1)');
+  await pick('recalcitrant'); await lib.click('#move');
   await until(async () => (await stored('w:recalcitrant')).status === 'known', 'moved');
+  await until(async () => (await text(lib, '#n-known')) === '2', 'count');
+  await lib.select('#sort', 'show');
+  assert.deepEqual(await lib.$$eval('#list .group:not([data-leaving])', (n) => n.map((x) => x.textContent)), ['The Siege of Winter - Episode 4', 'x']);
+});
+await t.step('changing the order glides, without jumps', async () => {
+  await sleep(600);
+  const path = await lib.evaluate(async () => {
+    const row = [...document.querySelectorAll('.row')].find((r) => /grovel/.test(r.textContent)), sort = document.getElementById('sort'), seen = [];
+    sort.value = 'az'; sort.dispatchEvent(new Event('change'));
+    for (const end = performance.now() + 600; performance.now() < end; await new Promise(requestAnimationFrame)) seen.push(row.getBoundingClientRect().top);
+    return seen;
+  });
+  const total = Math.abs(path.at(-1) - path[0]), step = Math.max(...path.slice(1).map((y, i) => Math.abs(y - path[i])));
+  assert.ok(total > 30 && step < total * 0.6, `moved ${total}px, largest step ${step}px`);
 });
 await t.step('CSV export is safe for spreadsheets', async () => {
   const csv = await lib.evaluate(() => new Promise((done) => { const real = URL.createObjectURL; URL.createObjectURL = (b) => { b.text().then(done); return real.call(URL, b); }; document.getElementById('export').click(); }));

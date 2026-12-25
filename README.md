@@ -22,7 +22,7 @@ It learns your level, then explains only the words that are hard for you.
 1. [Download Minute](https://github.com/OREWA-PRANESH/Minute/archive/refs/heads/main.zip) and unzip it.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode** (top right).
 3. Click **Load unpacked** and choose the `dist` folder.
-4. A welcome page opens. Take the one-minute level check.
+4. A welcome page opens. Take the one-minute level check, then try the card's buttons in the short guide.
 5. Play something with **English subtitles on**.
 
 Keep the folder where it is, because Chrome loads the extension from there. To update, replace it with a new download and press the reload arrow in `chrome://extensions`.
@@ -41,11 +41,16 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 
 | | |
 |---|---|
-| **Save** or Alt+S | Keeps the word in your vocabulary, with its meaning and the line it came from |
-| **Know it** or Alt+K | Stops explaining that word |
+| **B** or the bookmark | Saves the word in your vocabulary, with its meaning and the line it came from |
+| **V** or the tick | You know it. Stops explaining that word |
+| **Z** or the arrow | Undo. Takes back your last save or tick |
 | Drag the card | Moves it anywhere over the video |
 | Pause, or point at the card | The card stays until you are done reading |
-| Toolbar icon | On/off, fewer or more words, look up any word, open your vocabulary and settings |
+| Point at a button | Shows its name |
+| Two cards at once | The letter is shown on the card it acts on |
+| Toolbar icon | On/off, fewer or more words, look up any word, open your vocabulary, settings and the guide |
+
+![The guide: what each symbol does, with a card to practise on](docs/guide.png)
 
 ![The vocabulary page, with a card for each saved word](docs/vocabulary.png)
 
@@ -74,6 +79,7 @@ npm run typecheck
 npm test              # word engine, level check and subtitle files
 npm run test:browser  # the extension in a real browser (first: npx playwright install chromium)
 npm run data          # rebuild the dictionary, after changing data-src/ or scripts/build-data.mjs
+npm run site          # open the landing page at http://127.0.0.1:4173
 npm run screenshots   # remake the pictures in docs/
 ```
 
@@ -84,9 +90,10 @@ The browser tests run on Windows. On other systems, set `CHROMIUM` and `FFMPEG` 
 - `src/page/crunchyroll.ts`: runs inside Crunchyroll's page to learn which subtitle file the episode uses
 - `src/background`: holds the dictionary and your words
 - `src/pages`: level check, popup, vocabulary and settings
+- `site`: the landing page. The build puts it in `docs/`. It is a flight through a city drawn with WebGL; `site/classic` is the earlier version
 - `data-src/meanings.txt`: about 1,560 meanings written for Minute, shown before the dictionary's own
 
-**The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` folder.
+**The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
 
 ## Licence and credits
 
@@ -96,5 +103,6 @@ Minute's own code is under the [MIT licence](LICENSE). It also includes:
 - Word frequency from [SUBTLEX-US](https://www.ugent.be/pp/experimentele-psychologie/en/research/documents/subtlexus) (Brysbaert & New, 2009), through [subtlex-word-frequencies](https://github.com/words/subtlex-word-frequencies) (ISC)
 - Irregular word forms from [wink-lexicon](https://github.com/winkjs/wink-lexicon) (MIT)
 - The fonts [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) and [Hanken Grotesk](https://github.com/marcologous/hanken-grotesk) (SIL Open Font License, copies in `dist/fonts`)
+- On the landing page only: [GSAP](https://github.com/greensock/GSAP) for the animations ([GSAP standard licence](https://gsap.com/standard-license), free but not MIT) and [Lenis](https://github.com/darkroomengineering/lenis) for smooth scrolling (MIT)
 
 Minute is an independent project. It is not connected to or endorsed by YouTube, Netflix, Crunchyroll, JioHotstar or Prime Video.

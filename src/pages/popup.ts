@@ -35,6 +35,7 @@ async function main() {
   $('library').onclick = () => open('library.html');
   $('check').textContent = settings.levelChecked ? `Level: ${roundLevel(settings.level)} words` : 'Check my level';
   $('check').onclick = () => open('welcome.html');
+  $('guide').onclick = () => open('welcome.html?guide');
   await showStatus(settings.enabled);
 
   $('search').onsubmit = async (e) => {
@@ -45,9 +46,11 @@ async function main() {
     if (!found) { $('result').replaceChildren(el('p', { className: 'dim', textContent: `“${word}” isn't in the dictionary. Check the spelling, or try one word at a time.` })); return; }
     const { card, senses } = found;
     const save = el('button', { textContent: card.saved ? 'Saved' : 'Save', disabled: card.saved });
+    let saved = false;
     save.onclick = async () => {
-      await send({ type: 'mark', card, status: 'saved', line: '', source: '', url: '' });
-      Object.assign(save, { textContent: 'Saved', disabled: true });
+      saved = !saved;
+      save.textContent = saved ? 'Undo save' : 'Save';
+      await send({ type: 'mark', card, status: saved ? 'saved' : null, line: '', source: '', url: '' });
     };
     $('result').replaceChildren(el('div', { className: 'found' },
       el('div', { className: 'row' }, el('span', {}, el('span', { className: 'word', textContent: card.word }), ' ', el('span', { className: 'dim', textContent: card.pos })), save),

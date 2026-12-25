@@ -112,8 +112,10 @@ const sync = (inject: boolean) => { syncing = syncing.then(syncSites).then(() =>
 chrome.permissions.onAdded.addListener(() => sync(true));
 chrome.permissions.onRemoved.addListener(() => sync(false));
 chrome.runtime.onStartup.addListener(() => sync(false));
-chrome.runtime.onInstalled.addListener(({ reason }) => {
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   sync(true);
   if (reason === 'update') void refreshMeanings();
   if (reason === 'install') void chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+  // 1.3 replaced the words on the card's buttons with symbols, so show once what they mean.
+  if (reason === 'update' && /^1\.[0-2]\./.test(previousVersion ?? '')) void chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html?guide') });
 });

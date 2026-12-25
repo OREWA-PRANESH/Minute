@@ -79,13 +79,62 @@ await t.step('does not repeat a word it just explained', async () => {
   await sleep(700);
   assert.deepEqual(await cards(page), []);
 });
-await t.step('Alt+K and Alt+S work without reaching the player', async () => {
+const letters = () => page.evaluate(() => [...document.querySelector('[data-minute-overlay]').shadowRoot.querySelectorAll('.card:not(.leaving)')].map((c) => [...c.querySelectorAll('kbd:not([hidden])')].map((k) => k.textContent).join('')));
+await t.step('B saves, Z undoes, V marks as known, without reaching the player', async () => {
+  const level = async () => (await stored('settings'))?.level ?? 5000, before = await level();
   await say('You insolent child.');
   await waitWord(page, 'insolent');
+  assert.deepEqual(await letters(), ['BV']);
   const keys = await page.evaluate(() => window.keys);
-  await page.keyboard.down('Alt'); await page.keyboard.press('KeyK'); await page.keyboard.up('Alt');
+  await page.keyboard.press('KeyB');
+  await until(async () => (await stored('w:insolent'))?.status === 'saved', 'saved');
+  assert.deepEqual(await letters(), ['Z']);
+  await page.screenshot({ path: `${shots}/undo-save.png`, clip: { x: 880, y: 0, width: 400, height: 240 } });
+  await page.keyboard.press('KeyZ');
+  await until(async () => !(await stored('w:insolent')), 'save undone');
+  assert.equal(await level(), before);
+  await page.keyboard.press('KeyV');
   await until(async () => (await stored('w:insolent'))?.status === 'known', 'marked known');
-  assert.ok((await page.evaluate(() => window.keys)) - keys <= 1); // only Alt itself
+  await page.keyboard.press('KeyZ');
+  await until(async () => !(await stored('w:insolent')), 'tick undone');
+  assert.equal(await level(), before);
+  assert.equal(await page.evaluate(() => window.keys), keys);
+});
+await t.step('with two cards, the keys go through them one by one, and undo the latest first', async () => {
+  await say('This docile and obnoxious mule.');
+  await until(async () => (await cards(page)).length === 2, 'two cards');
+  const [first, second] = (await cards(page)).map((c) => c.word);
+  const status = async (w) => (await stored(`w:${w}`))?.status;
+  assert.deepEqual(await letters(), ['BV', '']);
+  await page.screenshot({ path: `${shots}/two-cards.png`, clip: { x: 880, y: 0, width: 400, height: 240 } });
+  await page.keyboard.press('KeyB'); await until(async () => (await status(first)) === 'saved', 'first saved');
+  assert.deepEqual(await letters(), ['Z', 'BV']);
+  await page.keyboard.press('KeyB'); await until(async () => (await status(second)) === 'saved', 'second saved');
+  assert.deepEqual(await letters(), ['', 'Z']);
+  await page.keyboard.press('KeyZ'); await until(async () => !(await status(second)), 'second undone');
+  assert.equal(await status(first), 'saved');
+  await page.keyboard.press('KeyZ'); await until(async () => !(await status(first)), 'first undone');
+});
+await t.step('the keys leave typing alone, and reach the page when no card is up', async () => {
+  await say('What a gullible man.');
+  await waitWord(page, 'gullible');
+  await page.evaluate(() => { const i = document.createElement('input'); i.id = 'search'; document.body.append(i); i.focus(); });
+  await page.keyboard.type('bvz');
+  assert.equal(await page.$eval('#search', (i) => i.value), 'bvz');
+  await sleep(200);
+  assert.equal(await stored('w:gullible'), undefined);
+  await page.evaluate(() => document.getElementById('search').remove());
+  await until(async () => (await cards(page)).length === 0, 'cards gone', 12000);
+  const keys = await page.evaluate(() => window.keys);
+  await page.keyboard.press('KeyB');
+  assert.equal(await page.evaluate(() => window.keys), keys + 1);
+});
+await t.step('Alt+K from earlier versions still works', async () => {
+  await say('She is so tenacious.');
+  await waitWord(page, 'tenacious');
+  assert.equal((await cards(page)).length, 1, JSON.stringify((await cards(page)).map((c) => c.word)));
+  await page.keyboard.down('Alt'); await page.keyboard.press('KeyK'); await page.keyboard.up('Alt');
+  await until(async () => (await stored('w:tenacious'))?.status === 'known', 'marked known');
 });
 await t.step('shows in player fullscreen', async () => {
   await page.evaluate(() => document.getElementById('movie_player').requestFullscreen());
@@ -108,7 +157,7 @@ await t.step('shows when the video element itself is fullscreen, even if it ente
   await sleep(400);
   const image = { path: `${shots}/video-fullscreen.png`, clip: { x: 900, y: 0, width: 380, height: 200 } };
   const withCard = await page.screenshot(image);
-  await page.keyboard.down('Alt'); await page.keyboard.press('KeyS'); await page.keyboard.up('Alt');
+  await page.keyboard.press('KeyB');
   await until(() => stored('w:penchant'), 'saved by keyboard');
   await page.evaluate(() => { document.querySelector('[data-minute-overlay]').style.opacity = 0; }); await sleep(150);
   assert.ok(!Buffer.from(withCard).equals(Buffer.from(await page.screenshot({ clip: image.clip })))); // it really was drawn on top
@@ -129,10 +178,10 @@ await t.step('dragging moves the card and is remembered', async () => {
 await t.step('turning Minute off hides it, on brings it back', async () => {
   const set = (enabled) => worker.evaluate(async (e) => { const { settings } = await chrome.storage.local.get('settings'); await chrome.storage.local.set({ settings: { ...settings, enabled: e } }); }, enabled);
   await set(false); await sleep(200);
-  await say('Her tenacious spirit never fades.'); await sleep(600);
+  await say('Her resilient spirit never fades.'); await sleep(600);
   assert.deepEqual(await cards(page), []);
   await set(true);
-  await waitWord(page, 'tenacious');
+  await waitWord(page, 'resilient');
 });
 await t.step('Netflix: explains words and records the show title', async () => {
   await page.goto('https://www.netflix.com/watch/1');

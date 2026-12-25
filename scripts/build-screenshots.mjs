@@ -1,12 +1,13 @@
 // Makes the pictures in docs/ from the built extension. Needs the same Chromium as the browser tests.
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { launch, makeVideo, root, serve, sleep, until, waitWord } from '../tests/browser/lib.mjs';
 
 const docs = path.join(root, 'docs');
 fs.mkdirSync(docs, { recursive: true });
 await makeVideo();
-const { browser, worker, id, close } = await launch();
+const { browser, worker, id, close } = await launch({ args: ['--allow-file-access-from-files'] });
 const line = 'That treacherous snake would sell his own brother.';
 const day = 86_400_000, now = Date.now();
 const word = (pos, def, text, source, ago, status = 'saved') => ({ pos, def, line: text, source, url: '', at: now - ago * day, status });
@@ -37,12 +38,19 @@ await sleep(400);
 await video.screenshot({ path: `${docs}/card.png` });
 await worker.evaluate((v) => chrome.storage.local.set(v), { 'w:treacherous': words['w:treacherous'] });
 
-for (const [name, address] of [['welcome', 'welcome.html'], ['vocabulary', 'library.html'], ['settings', 'library.html#settings']]) {
+for (const [name, address] of [['welcome', 'welcome.html'], ['guide', 'welcome.html?guide'], ['vocabulary', 'library.html'], ['settings', 'library.html#settings']]) {
   const p = await open(1200, 760);
   await p.goto(`chrome-extension://${id}/${address}`);
   await p.bringToFront();
   await sleep(500);
   await p.screenshot({ path: `${docs}/${name}.png` });
 }
+// The picture shown when somebody shares a link to the landing page.
+const share = await browser.newPage();
+await share.setViewport({ width: 1200, height: 630 });
+await share.goto(pathToFileURL(path.join(docs, 'index.html')).href);
+await share.addStyleTag({ content: '.top > :not(.logo), .acts { display: none !important; }' });
+await sleep(3500); // the headline has arrived and the camera has settled
+await share.screenshot({ path: `${docs}/share.png` });
 await close();
 console.log('Made docs/*.png');

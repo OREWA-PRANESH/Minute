@@ -22,7 +22,7 @@
   .found button { padding: 6px 12px; }
   .found .dim { font-size: 14px; }
   #library { padding: 12px; font-size: 16px; }
-  #check { padding: 6px; }
+  #check, #guide { padding: 6px 8px; }
 </style>
 <body>
 <header><canvas id="scene" class="scene" aria-hidden="true"></canvas><span class="logo"><img src="icons/128.png" alt="">Minute</span><label><span id="onoff"></span><input id="enabled" class="switch" type="checkbox" aria-label="Explain words"></label></header>
@@ -36,7 +36,7 @@
     <form id="search"><input id="query" type="search" placeholder="Look up any word" aria-label="Look up any word" autocomplete="off" spellcheck="false"><button>Look up</button></form>
     <div id="result" aria-live="polite"></div>
   </div>
-  <div class="group"><button id="library" class="main"></button><button id="check" class="quiet"></button></div>
+  <div class="group"><button id="library" class="main"></button><div class="row"><button id="check" class="quiet"></button><button id="guide" class="quiet">Shortcut keys</button></div></div>
 </main>
 <script src="popup.js"></script>
 </body>

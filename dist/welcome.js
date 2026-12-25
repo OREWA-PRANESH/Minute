@@ -1,5 +1,357 @@
 "use strict";
 (() => {
+  // src/content/overlay.css
+  var overlay_default = `:host {
+  all: initial;
+  position: fixed; inset: auto; margin: 0; padding: 0; border: 0;
+  width: max-content; height: max-content; max-width: none; max-height: none;
+  background: none; overflow: visible; z-index: 2147483647;
+  color-scheme: dark; cursor: default;
+}
+:host(:not(:popover-open)) { display: none; }
+.stack { display: flex; flex-direction: column; gap: .45em; width: 22.5em; font: 400 1em/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.card {
+  position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  padding: .55em .6em .75em .95em; border-radius: .95em; color: #fff;
+  background: linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / 0) 60%), rgb(0 0 0 / var(--shade, .66));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .14), 0 .5em 1.6em rgb(0 0 0 / .28);
+  animation: arrive .32s cubic-bezier(.2, 1.1, .3, 1);
+}
+.card:hover { z-index: 1; } /* so a button's name is not hidden by the next card */
+.dragging .card { cursor: grabbing; }
+.card.leaving { opacity: 0; transform: translateY(-.3em) scale(.98); transition: opacity .25s, transform .25s; }
+.top { display: flex; align-items: center; gap: .5em; }
+.word { font-size: 1.16em; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: break-word; max-width: 11em; }
+.long { font-size: 1em; max-width: 12.8em; }
+.pos { font-size: .78em; color: rgb(255 255 255 / .72); padding-top: .2em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.marks { display: flex; gap: .3em; margin-left: auto; flex: none; }
+button {
+  all: unset; box-sizing: border-box; position: relative; flex: none; cursor: pointer;
+  display: grid; grid-auto-flow: column; place-items: center; width: 1.95em; height: 1.95em; border-radius: 99em;
+  background: rgb(255 255 255 / .13); color: #fff; transition: background .15s, color .15s, transform .15s;
+}
+button:has(kbd:not([hidden])) { width: auto; gap: .36em; padding: 0 .42em 0 .52em; }
+kbd { all: unset; display: grid; place-items: center; min-width: 1.62em; height: 1.62em; border-radius: .42em; background: rgb(255 255 255 / .2); font-size: .74em; font-weight: 700; line-height: 1; }
+kbd[hidden] { display: none; }
+button:hover kbd { background: rgb(0 0 0 / .13); }
+svg { display: block; width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+button:hover { background: #fff; color: #111; }
+button:active { transform: scale(.88); }
+button:focus-visible { outline: 2px solid #ffd84a; outline-offset: 2px; }
+.saved .save { background: #ffd84a; color: #161200; }
+.saved .save svg { fill: currentColor; animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+button::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + .55em); right: 0; pointer-events: none;
+  padding: .4em .75em; border-radius: 99em; background: #fff; color: #111; font-size: .8em; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  opacity: 0; transform: translateY(-.25em); transition: opacity .12s, transform .12s;
+}
+button:hover::after, button:focus-visible::after { opacity: 1; transform: none; }
+.dragging button::after { opacity: 0; }
+/* Where the card cannot be clicked, show only what a key can press. */
+.keys button:has(kbd[hidden]) { display: none; }
+/* The practice card in the guide points at the button to press. */
+[data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: hint 1.4s infinite; }
+.def { margin: .3em .35em 0 0; font-size: .97em; line-height: 1.42; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .97em; margin-bottom: -.2em; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-.6em) scale(.96); } }
+@keyframes pop { from { transform: scale(.4); } }
+@keyframes hint { 0% { box-shadow: 0 0 0 0 rgb(255 216 74 / .9); } 80%, 100% { box-shadow: 0 0 0 .85em rgb(255 216 74 / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .saved .save svg { animation: none; } .card.leaving, button, button::after { transition: none; }
+  [data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: none; box-shadow: 0 0 0 .2em #ffd84a; }
+}
+`;
+
+  // src/shared/card.ts
+  var make = (tag, className, textContent = "") => Object.assign(document.createElement(tag), { className, textContent });
+  var ICONS = {
+    save: "M7 4.5h10v15l-5-3.8-5 3.8z",
+    know: "M5 12.6l4.6 4.6L19 7.4",
+    undo: "M9 5.5 4.5 10 9 14.5M4.5 10h10a4.7 4.7 0 0 1 0 9.4H11",
+    back: "M14.5 5.5 8 12l6.5 6.5",
+    forward: "M9.5 5.5 16 12l-6.5 6.5",
+    remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
+    move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
+  };
+  var KEYS = { save: "B", know: "V", undo: "Z" };
+  function buttonFor(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.isComposing) return null;
+    if (e.altKey) return e.code === "KeyS" ? "save" : e.code === "KeyK" ? "know" : null;
+    const at = e.composedPath()[0];
+    if (at instanceof HTMLElement && (at.isContentEditable || at.matches("textarea, select, input:not([type=range], [type=checkbox], [type=radio], [type=button], [type=submit])"))) return null;
+    const letter = /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : e.code.replace("Key", "");
+    return Object.keys(KEYS).find((b) => KEYS[b] === letter) ?? null;
+  }
+  function icon(name) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", ICONS[name]);
+    svg.append(path);
+    return svg;
+  }
+  function iconButton(name, label, key = "") {
+    const button = make("button", name);
+    button.append(icon(name));
+    button.setAttribute("aria-label", label);
+    button.dataset.tip = label;
+    if (key) {
+      button.append(make("kbd", "", key));
+      button.setAttribute("aria-keyshortcuts", key);
+    }
+    return button;
+  }
+  function fillCard(el2, card, changed = false) {
+    el2.className = card.saved ? "card saved" : "card";
+    const top = make("div", "top"), marks = make("div", "marks");
+    const save = iconButton("save", card.saved ? "Saved" : "Save", card.saved ? "" : KEYS.save);
+    const other = changed ? iconButton("undo", "Undo", KEYS.undo) : iconButton("know", "I know it", KEYS.know);
+    save.setAttribute("aria-pressed", String(card.saved));
+    marks.append(save, other);
+    top.append(make("span", card.word.length > 14 ? "word long" : "word", card.word), make("span", "pos", card.pos), marks);
+    el2.replaceChildren(top, make("p", "def", card.def));
+    return { save, other };
+  }
+  function fillKnown(el2, word) {
+    el2.className = "card";
+    const row = make("div", "done");
+    const undo = iconButton("undo", "Undo", KEYS.undo);
+    row.append(make("span", "", `You know \u201C${word}\u201D`), undo);
+    el2.replaceChildren(row);
+    return undo;
+  }
+  var SHADES = { light: 0.5, medium: 0.66, dark: 0.82 };
+  var cardFontSize = (videoWidth, scale) => `${(Math.min(19, Math.max(13, videoWidth * 98e-4)) * scale).toFixed(2)}px`;
+
+  // src/content/overlay.ts
+  var TICK = 200;
+  var TIME_TO_UNDO = 4e3;
+  var MARGIN = 14;
+  var Overlay = class {
+    host = document.createElement("div");
+    stack = document.createElement("div");
+    items = [];
+    timer = 0;
+    hovering = false;
+    dragging = false;
+    presses = 0;
+    video = null;
+    settings;
+    events;
+    constructor(settings, events) {
+      this.settings = settings;
+      this.events = events;
+      this.host.setAttribute("popover", "manual");
+      this.host.setAttribute("data-minute-overlay", "");
+      const root = this.host.attachShadow({ mode: "open" });
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(overlay_default);
+      root.adoptedStyleSheets = [sheet];
+      this.stack.className = "stack";
+      root.append(this.stack);
+      for (const type of ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchend", "contextmenu", "wheel", "keydown", "keyup"]) {
+        this.host.addEventListener(type, (e) => e.stopPropagation(), { passive: true });
+      }
+      this.host.addEventListener("pointerenter", () => {
+        this.hovering = true;
+      });
+      this.host.addEventListener("pointerleave", () => {
+        this.hovering = false;
+      });
+      this.stack.addEventListener("mousedown", (e) => e.preventDefault());
+      this.stack.addEventListener("pointerdown", (e) => this.startDrag(e));
+      document.addEventListener("fullscreenchange", this.raise);
+      window.addEventListener("resize", this.place);
+    }
+    setVideo(video) {
+      if (video === this.video) return;
+      this.video = video;
+      this.clear();
+    }
+    setSettings(settings) {
+      this.settings = settings;
+      this.place();
+    }
+    /** Shows words from a new line. Words already on screen just stay a little longer. */
+    show(cards, line) {
+      if (!this.video) return;
+      const { maxCards, seconds } = this.settings;
+      for (const card of cards.slice(0, maxCards)) {
+        const same = this.items.find((i) => i.card.word === card.word && !i.done);
+        if (same) {
+          same.left = seconds * 1e3;
+          continue;
+        }
+        const item = { card, line, el: document.createElement("div"), left: seconds * 1e3, done: false, was: card.saved, changed: 0 };
+        this.render(item);
+        this.items.unshift(item);
+        this.stack.prepend(item.el);
+      }
+      while (this.items.length > maxCards) {
+        const oldest = this.items.findLastIndex((i) => !i.el.matches(":hover"));
+        this.remove(this.items[oldest < 0 ? this.items.length - 1 : oldest], true);
+      }
+      this.showKeys();
+      this.open();
+    }
+    /** Presses a button by its key. False when there is nothing on screen to press. */
+    press(name) {
+      const button = this.host.style.visibility === "hidden" ? void 0 : this.target(name);
+      button?.click();
+      return !!button;
+    }
+    /** The button a key acts on: the newest word that still has it, or for Undo the latest change. */
+    target(name) {
+      const items = name === "undo" ? [...this.items].sort((a, b) => b.changed - a.changed) : this.items;
+      return items.map((i) => i.el.querySelector(`.${name}`)).find((b) => b?.querySelector("kbd")) ?? void 0;
+    }
+    /** Each key is shown only on the button it acts on. */
+    showKeys() {
+      for (const { el: el2 } of this.items) for (const key of el2.querySelectorAll("kbd")) key.hidden = key.parentElement !== this.target(key.parentElement.className);
+    }
+    /** Makes one button pulse, for the guide. */
+    hint(button) {
+      if (button) this.stack.dataset.hint = button;
+      else delete this.stack.dataset.hint;
+    }
+    get visible() {
+      return this.items.length > 0;
+    }
+    clear() {
+      for (const i of [...this.items]) this.remove(i, true);
+      this.close();
+    }
+    destroy() {
+      this.clear();
+      document.removeEventListener("fullscreenchange", this.raise);
+      window.removeEventListener("resize", this.place);
+      this.host.remove();
+    }
+    render(item) {
+      const { card, el: el2, was } = item;
+      let undo = null;
+      if (item.done) undo = fillKnown(el2, card.word);
+      else {
+        const changed = card.saved !== was;
+        const { save, other } = fillCard(el2, card, changed);
+        save.addEventListener("click", () => this.change(item, !card.saved));
+        if (changed) undo = other;
+        else other.addEventListener("click", () => this.change(item, card.saved, true));
+      }
+      undo?.addEventListener("click", () => this.change(item, item.done ? card.saved : was));
+    }
+    change(item, saved, done = false) {
+      const back = item.done && !done;
+      item.card = { ...item.card, saved };
+      item.done = done;
+      item.changed = ++this.presses;
+      item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1e3 : TIME_TO_UNDO);
+      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line);
+      this.render(item);
+      this.showKeys();
+      this.place();
+    }
+    remove(item, now = false) {
+      const at = this.items.indexOf(item);
+      if (at < 0) return;
+      this.items.splice(at, 1);
+      this.showKeys();
+      const finish2 = () => {
+        item.el.remove();
+        if (!this.items.length && !this.stack.childElementCount) this.close();
+      };
+      if (now) return finish2();
+      item.el.classList.add("leaving");
+      setTimeout(finish2, 260);
+    }
+    tick = () => {
+      if (!this.hovering && !this.dragging && !this.video?.paused) {
+        for (const i of [...this.items]) if ((i.left -= TICK) <= 0) this.remove(i);
+      }
+      this.place();
+    };
+    open() {
+      this.settle();
+      if (!this.host.matches(":popover-open")) this.host.showPopover();
+      if (!this.timer) this.timer = window.setInterval(this.tick, TICK);
+      this.place();
+    }
+    close() {
+      clearInterval(this.timer);
+      this.timer = 0;
+      this.hovering = false;
+      if (this.host.isConnected && this.host.matches(":popover-open")) this.host.hidePopover();
+    }
+    /**
+     * In fullscreen, the browser ignores clicks on anything outside the fullscreen element,
+     * so the card has to live inside it. A bare <video> cannot hold it: there the card is
+     * still visible on top, and shows only what a key can press.
+     */
+    settle() {
+      let full = document.fullscreenElement;
+      while (full?.shadowRoot?.fullscreenElement) full = full.shadowRoot.fullscreenElement;
+      const bare = full instanceof HTMLVideoElement;
+      const home = !full || bare ? document.documentElement : full.shadowRoot ?? full;
+      if (this.host.parentNode !== home) home.append(this.host);
+      this.stack.classList.toggle("keys", bare);
+    }
+    /** Whatever enters the top layer last is on top, so step back in after fullscreen changes. */
+    raise = () => {
+      if (!this.timer) return;
+      if (this.host.matches(":popover-open")) this.host.hidePopover();
+      this.settle();
+      this.host.showPopover();
+      this.place();
+    };
+    area() {
+      const r = this.video.getBoundingClientRect();
+      const left = Math.max(0, r.left), top = Math.max(0, r.top);
+      return { left, top, width: Math.min(innerWidth, r.right) - left, height: Math.min(innerHeight, r.bottom) - top };
+    }
+    place = () => {
+      if (!this.video || !this.timer || this.dragging) return;
+      const a = this.area();
+      this.host.style.visibility = a.width < 200 || a.height < 110 ? "hidden" : "visible";
+      this.host.style.fontSize = cardFontSize(a.width, this.settings.scale);
+      this.host.style.setProperty("--shade", String(SHADES[this.settings.shade]));
+      const { offsetWidth: w, offsetHeight: h } = this.host;
+      const freeX = Math.max(0, a.width - w - MARGIN * 2), freeY = Math.max(0, a.height - h - MARGIN * 2);
+      this.host.style.left = `${a.left + MARGIN + freeX * this.settings.x}px`;
+      this.host.style.top = `${a.top + MARGIN + freeY * this.settings.y}px`;
+    };
+    startDrag(e) {
+      if (e.button !== 0 || e.target.closest("button")) return;
+      const box = this.host.getBoundingClientRect();
+      const dx = e.clientX - box.left, dy = e.clientY - box.top;
+      const a = this.area();
+      this.dragging = true;
+      this.stack.classList.add("dragging");
+      this.stack.setPointerCapture(e.pointerId);
+      const freeX = Math.max(1, a.width - box.width - MARGIN * 2), freeY = Math.max(1, a.height - box.height - MARGIN * 2);
+      const at = (ev) => ({
+        x: Math.min(1, Math.max(0, (ev.clientX - dx - a.left - MARGIN) / freeX)),
+        y: Math.min(1, Math.max(0, (ev.clientY - dy - a.top - MARGIN) / freeY))
+      });
+      const move = (ev) => {
+        const p = at(ev);
+        this.settings = { ...this.settings, ...p };
+        this.host.style.left = `${a.left + MARGIN + freeX * p.x}px`;
+        this.host.style.top = `${a.top + MARGIN + freeY * p.y}px`;
+      };
+      const end = () => {
+        this.stack.removeEventListener("pointermove", move);
+        this.stack.removeEventListener("lostpointercapture", end);
+        this.dragging = false;
+        this.stack.classList.remove("dragging");
+        this.events.moved(this.settings.x, this.settings.y);
+      };
+      this.stack.addEventListener("pointermove", move);
+      this.stack.addEventListener("lostpointercapture", end);
+    }
+  };
+
   // src/engine/level.ts
   var MIN_LEVEL = 800;
   var MAX_LEVEL = 32e3;
@@ -39,23 +391,6 @@
     if (level < 16e3) return "Advanced";
     return "Near native";
   }
-
-  // src/content/overlay.css
-  var overlay_default = ':host {\n  all: initial;\n  position: fixed; inset: auto; margin: 0; padding: 0; border: 0;\n  width: max-content; height: max-content; max-width: none; max-height: none;\n  background: none; overflow: visible; z-index: 2147483647;\n  color-scheme: dark; cursor: default;\n}\n:host(:not(:popover-open)) { display: none; }\n.stack { display: flex; flex-direction: column; gap: .4em; width: 22em; font: 400 1em/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }\n.card {\n  position: relative; overflow: hidden; touch-action: none; user-select: none; cursor: grab;\n  padding: .6em .8em .7em; border-radius: .55em; color: #fff;\n  background: rgb(0 0 0 / var(--shade, .66));\n  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);\n  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13);\n  animation: arrive .2s cubic-bezier(.2, .8, .3, 1);\n}\n.dragging .card { cursor: grabbing; }\n.card.leaving { opacity: 0; transition: opacity .25s; }\n.top { display: flex; align-items: baseline; gap: .5em; }\n.word { font-size: 1.14em; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }\n.pos { font-size: .8em; color: rgb(255 255 255 / .78); }\n.marks { display: flex; gap: .35em; margin-left: auto; align-self: center; flex: none; }\nbutton {\n  all: unset; box-sizing: border-box; cursor: pointer; white-space: nowrap; text-align: center;\n  font-size: .78em; font-weight: 600; line-height: 1; padding: .45em .65em; border-radius: .4em;\n  background: rgb(255 255 255 / .16); color: #fff; transition: background .12s;\n}\nbutton:hover { background: rgb(255 255 255 / .32); }\nbutton:active { background: rgb(255 255 255 / .42); }\nbutton:focus-visible { outline: 2px solid #ffd84a; outline-offset: 1px; }\n.saved .save { background: #ffd84a; color: #161200; }\n.keys button::after { content: " " attr(data-key); font-weight: 400; opacity: .75; }\n.keys .marks { flex-direction: column; }\n.keys .card:not(:first-child) .marks { display: none; } /* shortcuts act on the newest word */\n.def { margin: .2em 0 0; font-size: .96em; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }\n.done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .96em; }\n@keyframes arrive { from { opacity: 0; transform: translateY(-.35em); } }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; } .card.leaving { transition: none; } }\n';
-
-  // src/shared/card.ts
-  var make = (tag, className, textContent = "") => Object.assign(document.createElement(tag), { className, textContent });
-  function fillCard(el2, card) {
-    el2.className = card.saved ? "card saved" : "card";
-    const top = make("div", "top"), marks = make("div", "marks");
-    const save = make("button", "save", card.saved ? "Saved" : "Save");
-    const know = make("button", "know", "Know it");
-    marks.append(save, know);
-    top.append(make("span", "word", card.word), make("span", "pos", card.pos), marks);
-    el2.replaceChildren(top, make("p", "def", card.def));
-    return { save, know };
-  }
-  var SHADES = { light: 0.5, medium: 0.66, dark: 0.82 };
 
   // src/shared/types.ts
   var DEFAULTS = {
@@ -102,30 +437,50 @@
   var ExampleCard = class {
     host = document.createElement("div");
     stack = document.createElement("div");
-    constructor() {
+    /** live: the buttons react as they do over a video. Otherwise it is only a picture of the card. */
+    constructor(live = false) {
       const root = this.host.attachShadow({ mode: "open" });
       const sheet = new CSSStyleSheet();
-      sheet.replaceSync(overlay_default);
+      sheet.replaceSync(overlay_default.replace("(prefers-reduced-motion: reduce)", "not all"));
       root.adoptedStyleSheets = [sheet];
       this.stack.className = "stack";
       root.append(this.stack);
-      Object.assign(this.host.style, { display: "block", position: "static", pointerEvents: "none" });
-      this.host.inert = true;
+      Object.assign(this.host.style, { display: "block", position: "static", pointerEvents: live ? "" : "none" });
+      this.host.inert = !live;
     }
     show(cards, look, fontSize = 14) {
       this.host.style.setProperty("--shade", String(SHADES[look.shade]));
       this.host.style.fontSize = `${fontSize * look.scale}px`;
       this.stack.replaceChildren(...cards.map((card) => {
         const el2 = document.createElement("div");
-        fillCard(el2, card);
+        this.fill(el2, card);
         return el2;
       }));
+      for (const key of this.stack.querySelectorAll(".card:not(:first-child) kbd")) key.hidden = true;
+    }
+    /** Shows the first word just after it was saved. */
+    saved(card) {
+      this.fill(this.stack.firstElementChild, { ...card, saved: true }, false);
+    }
+    /** Shows that the first word was marked as known. */
+    known(card, el2 = this.stack.firstElementChild) {
+      fillKnown(el2, card.word).onclick = () => this.fill(el2, card);
+    }
+    button(name) {
+      return this.stack.querySelector(`.${name}`);
+    }
+    fill(el2, card, was = card.saved) {
+      const changed = card.saved !== was;
+      const { save, other } = fillCard(el2, card, changed);
+      save.onclick = () => this.fill(el2, { ...card, saved: !card.saved }, was);
+      other.onclick = changed ? () => this.fill(el2, { ...card, saved: was }) : () => this.known(card, el2);
     }
   };
 
   // src/pages/scene.ts
   var seeded = (seed) => () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  function drawScene(canvas, horizon = 0.72) {
+  var SUNSET = { seed: 41, sky: ["#0b1030", "#2a2360", "#7a3a78", "#d9656a", "#ffb067"], disc: "#ffe3a8", glow: "255 200 130", discAt: [0.6, 10], haze: "214 104 122", rows: ["#6b3566", "#352048", "#141326"] };
+  function drawScene(canvas, horizon = 0.72, look = SUNSET) {
     const ctx = canvas.getContext("2d");
     let windows = [];
     const paintWindow = (w) => {
@@ -138,10 +493,10 @@
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.scale(ratio, ratio);
-      const random = seeded(41);
+      const random = seeded(look.seed);
       const base = height * horizon, unit = Math.max(height, 260) / 100;
       const sky = ctx.createLinearGradient(0, 0, 0, base);
-      for (const [at, color] of [[0, "#0b1030"], [0.4, "#2a2360"], [0.68, "#7a3a78"], [0.86, "#d9656a"], [1, "#ffb067"]]) sky.addColorStop(at, color);
+      look.sky.forEach((color, i) => sky.addColorStop([0, 0.4, 0.68, 0.86, 1][i], color));
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, width, height);
       for (let i = 0; i < width / 11; i++) {
@@ -149,15 +504,15 @@
         const s = random() < 0.12 ? 2 : 1;
         ctx.fillRect(random() * width, random() * base * 0.5, s, s);
       }
-      const sunX = width * 0.6, sunR = unit * 9;
-      const glow = ctx.createRadialGradient(sunX, base - unit * 9, 0, sunX, base - unit * 9, unit * 52);
-      glow.addColorStop(0, "rgb(255 214 140 / .75)");
-      glow.addColorStop(1, "rgb(255 160 110 / 0)");
+      const sunX = width * look.discAt[0], sunY = base - unit * look.discAt[1], sunR = unit * 9;
+      const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, unit * 52);
+      glow.addColorStop(0, `rgb(${look.glow} / .75)`);
+      glow.addColorStop(1, `rgb(${look.glow} / 0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, base);
-      ctx.fillStyle = "#ffe3a8";
+      ctx.fillStyle = look.disc;
       ctx.beginPath();
-      ctx.arc(sunX, base - unit * 10, sunR, 0, 7);
+      ctx.arc(sunX, sunY, sunR, 0, 7);
       ctx.fill();
       for (let i = 0; i < 9; i++) {
         ctx.fillStyle = `rgb(74 38 92 / ${0.2 + random() * 0.3})`;
@@ -166,7 +521,7 @@
         ctx.fill();
       }
       windows = [];
-      const rows = [["#6b3566", 10, 26, 0], ["#352048", 14, 36, 0.1], ["#141326", 9, 30, 0.36]];
+      const rows = [[look.rows[0], 10, 26, 0], [look.rows[1], 14, 36, 0.1], [look.rows[2], 9, 30, 0.36]];
       rows.forEach(([color, low, high, lit], row) => {
         const foot = base + unit * row * 5;
         let x = -unit * 4;
@@ -187,8 +542,8 @@
           x += w + (random() < 0.3 ? unit * 1.5 : 0);
         }
         const haze = ctx.createLinearGradient(0, foot - unit * 14, 0, foot + unit * 6);
-        haze.addColorStop(0, "rgb(255 150 120 / 0)");
-        haze.addColorStop(1, `rgb(214 104 122 / ${[0.34, 0.16, 0][row]})`);
+        haze.addColorStop(0, `rgb(${look.haze} / 0)`);
+        haze.addColorStop(1, `rgb(${look.haze} / ${[0.34, 0.16, 0][row]})`);
         ctx.fillStyle = haze;
         ctx.fillRect(0, foot - unit * 14, width, unit * 20);
       });
@@ -201,6 +556,10 @@
         paintWindow(w);
       }
     }, 700);
+    return (next) => {
+      look = next;
+      draw();
+    };
   }
 
   // src/pages/welcome.ts
@@ -217,6 +576,7 @@
   var show = (id) => {
     document.body.dataset.step = id;
     for (const s of document.querySelectorAll("section")) s.hidden = s.id !== id;
+    scrollTo(0, 0);
   };
   var bank = [];
   var answers = [];
@@ -255,9 +615,63 @@
     await saveSettings({ level, levelChecked: true });
     $("result").textContent = `You know about ${roundLevel(level)} words`;
     $("explain").textContent = `That's ${levelName(level).toLowerCase()} level. Minute explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
-    await bindSites($("sites"));
     show("done");
   }
+  var TASKS = [
+    { task: "save", name: "Save it", text: "Keeps the word, its meaning and its line. B for bookmark.", say: ["Press ", "B", " on your keyboard to save this word."] },
+    { task: "undo", name: "Undo", text: "Takes back your last save or tick.", say: ["Changed your mind? Press ", "Z", " to undo."] },
+    { task: "know", name: "I know it", text: "Minute stops explaining that word. The V key looks like the tick.", say: ["Know this one? Press ", "V", "."] },
+    { task: "move", name: "Drag the card", text: "Put it anywhere over the video. It remembers the place.", say: ["Now ", "drag", " the card somewhere else."] }
+  ];
+  var PRACTICE = {
+    save: { word: "ominous", surface: "ominous", pos: "adjective", def: "Making you feel that something bad is going to happen.", rank: 0, saved: false },
+    know: { word: "truce", surface: "truce", pos: "noun", def: "An agreement between enemies to stop fighting for a time.", rank: 0, saved: false },
+    move: { word: "relentless", surface: "relentless", pos: "adjective", def: "Never stopping or getting weaker.", rank: 0, saved: false }
+  };
+  var tried = /* @__PURE__ */ new Set();
+  var practice = null;
+  var nextTimer = 0;
+  function task() {
+    const now = TASKS.find((t) => !tried.has(t.task));
+    $("symbols").querySelectorAll("li").forEach((li, i) => {
+      li.classList.toggle("ok", tried.has(TASKS[i].task));
+      li.classList.toggle("now", TASKS[i] === now);
+    });
+    const [before, word, after] = now?.say ?? ["That's all. ", "Enjoy", " the show."];
+    $("say").replaceChildren(el("span", { className: "subtitle" }, before, el("mark", { textContent: word }), after));
+    practice.hint(now && now.task !== "move" ? now.task : null);
+    if (now && now.task !== "undo") {
+      practice.clear();
+      practice.show([PRACTICE[now.task]], "");
+    }
+  }
+  function did(t) {
+    if (tried.has(t)) return;
+    tried.add(t);
+    practice.hint(null);
+    clearTimeout(nextTimer);
+    nextTimer = window.setTimeout(task, 1100);
+  }
+  async function guide() {
+    show("guide");
+    tried = /* @__PURE__ */ new Set();
+    practice?.destroy();
+    practice = new Overlay({ ...DEFAULTS, maxCards: 1, scale: 1.3 }, {
+      mark: (_, status) => {
+        did(status === "saved" ? "save" : status ? "know" : "undo");
+      },
+      moved: () => did("move")
+    });
+    practice.setVideo({ paused: true, getBoundingClientRect: () => $("stage").getBoundingClientRect() });
+    task();
+    await bindSites($("sites"));
+  }
+  for (const { task: sign, name, text } of TASKS) {
+    const mark = el("span", { className: "sign" });
+    mark.append(icon(sign));
+    $("symbols").append(el("li", {}, mark, el("b", {}, name, ...sign === "move" ? [] : [el("kbd", { textContent: KEYS[sign] })]), el("p", { textContent: text })));
+  }
+  $("learn").onclick = guide;
   $("start").onclick = begin;
   $("again").onclick = begin;
   $("skip").onclick = () => show("manual");
@@ -270,6 +684,8 @@
     location.href = "https://www.youtube.com/";
   };
   document.addEventListener("keydown", (e) => {
+    const button = $("guide").hidden ? null : buttonFor(e);
+    if (button && practice?.press(button)) return e.preventDefault();
     if (e.repeat || $("quiz").hidden) return;
     if (e.key === "ArrowRight") answer(true);
     else if (e.key === "ArrowLeft") answer(false);
@@ -294,4 +710,5 @@
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) setInterval(() => {
     if (!$("intro").hidden) play();
   }, 4500);
+  if (location.search === "?guide") void guide();
 })();

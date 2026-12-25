@@ -2,5 +2,6 @@
 *.png binary
 *.woff2 binary
 dist/** linguist-generated
+docs/** linguist-generated
 src/static/data/** linguist-generated
 package-lock.json linguist-generated

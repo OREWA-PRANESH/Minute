@@ -1,5 +1,7 @@
+import { Overlay } from '../content/overlay.ts';
 import { applyDecoys, DECOYS, estimate, levelName, nextWord, type Answer } from '../engine/level.ts';
-import type { Meta } from '../shared/types.ts';
+import { buttonFor, icon, KEYS, type CardButton } from '../shared/card.ts';
+import { DEFAULTS, type Card, type Meta } from '../shared/types.ts';
 import { $, bindSites, el, ExampleCard, roundLevel, saveSettings } from './common.ts';
 import { drawScene } from './scene.ts';
 
@@ -15,6 +17,7 @@ const LEVELS: [string, string, number][] = [
 const show = (id: string) => {
   document.body.dataset.step = id;
   for (const s of document.querySelectorAll('section')) s.hidden = s.id !== id;
+  scrollTo(0, 0);
 };
 let bank: Meta['quiz'] = [];
 let answers: Answer[] = [], used = new Set<string>(), claimed = 0, asked = 0;
@@ -45,9 +48,61 @@ async function finish(level: number) {
   await saveSettings({ level, levelChecked: true });
   $('result').textContent = `You know about ${roundLevel(level)} words`;
   $('explain').textContent = `That's ${levelName(level).toLowerCase()} level. Minute explains words rarer than that, and keeps adjusting as you save words and mark the ones you know.`;
-  await bindSites($<HTMLInputElement>('sites'));
   show('done');
 }
+
+// ---------- The guide: try each symbol on the real card ----------
+type Task = CardButton | 'move';
+const TASKS: { task: Task; name: string; text: string; say: [string, string, string] }[] = [
+  { task: 'save', name: 'Save it', text: 'Keeps the word, its meaning and its line. B for bookmark.', say: ['Press ', 'B', ' on your keyboard to save this word.'] },
+  { task: 'undo', name: 'Undo', text: 'Takes back your last save or tick.', say: ['Changed your mind? Press ', 'Z', ' to undo.'] },
+  { task: 'know', name: 'I know it', text: 'Minute stops explaining that word. The V key looks like the tick.', say: ['Know this one? Press ', 'V', '.'] },
+  { task: 'move', name: 'Drag the card', text: 'Put it anywhere over the video. It remembers the place.', say: ['Now ', 'drag', ' the card somewhere else.'] },
+];
+const PRACTICE: Record<Exclude<Task, 'undo'>, Card> = {
+  save: { word: 'ominous', surface: 'ominous', pos: 'adjective', def: 'Making you feel that something bad is going to happen.', rank: 0, saved: false },
+  know: { word: 'truce', surface: 'truce', pos: 'noun', def: 'An agreement between enemies to stop fighting for a time.', rank: 0, saved: false },
+  move: { word: 'relentless', surface: 'relentless', pos: 'adjective', def: 'Never stopping or getting weaker.', rank: 0, saved: false },
+};
+let tried = new Set<Task>(), practice: Overlay | null = null, nextTimer = 0;
+
+function task() {
+  const now = TASKS.find((t) => !tried.has(t.task));
+  $('symbols').querySelectorAll('li').forEach((li, i) => {
+    li.classList.toggle('ok', tried.has(TASKS[i].task));
+    li.classList.toggle('now', TASKS[i] === now);
+  });
+  const [before, word, after] = now?.say ?? ["That's all. ", 'Enjoy', ' the show.'];
+  $('say').replaceChildren(el('span', { className: 'subtitle' }, before, el('mark', { textContent: word }), after));
+  practice!.hint(now && now.task !== 'move' ? now.task : null);
+  // Undo needs the card that was just saved.
+  if (now && now.task !== 'undo') { practice!.clear(); practice!.show([PRACTICE[now.task]], ''); }
+}
+function did(t: Task) {
+  if (tried.has(t)) return;
+  tried.add(t);
+  practice!.hint(null);
+  clearTimeout(nextTimer);
+  nextTimer = window.setTimeout(task, 1100); // leave time to see what the button did
+}
+async function guide() {
+  show('guide');
+  tried = new Set();
+  practice?.destroy();
+  practice = new Overlay({ ...DEFAULTS, maxCards: 1, scale: 1.3 }, {
+    mark: (_, status) => { did(status === 'saved' ? 'save' : status ? 'know' : 'undo'); },
+    moved: () => did('move'),
+  });
+  practice.setVideo({ paused: true, getBoundingClientRect: () => $('stage').getBoundingClientRect() });
+  task();
+  await bindSites($<HTMLInputElement>('sites'));
+}
+for (const { task: sign, name, text } of TASKS) {
+  const mark = el('span', { className: 'sign' });
+  mark.append(icon(sign));
+  $('symbols').append(el('li', {}, mark, el('b', {}, name, ...(sign === 'move' ? [] : [el('kbd', { textContent: KEYS[sign] })])), el('p', { textContent: text })));
+}
+$('learn').onclick = guide;
 
 $('start').onclick = begin;
 $('again').onclick = begin;
@@ -57,6 +112,8 @@ $('no').onclick = () => answer(false);
 $('mine').onclick = () => { location.href = 'library.html'; };
 $('watch').onclick = () => { location.href = 'https://www.youtube.com/'; };
 document.addEventListener('keydown', (e) => {
+  const button = $('guide').hidden ? null : buttonFor(e);
+  if (button && practice?.press(button)) return e.preventDefault();
   if (e.repeat || $('quiz').hidden) return;
   if (e.key === 'ArrowRight') answer(true); else if (e.key === 'ArrowLeft') answer(false);
 });
@@ -80,3 +137,4 @@ const play = () => {
 };
 play();
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!$('intro').hidden) play(); }, 4500);
+if (location.search === '?guide') void guide();

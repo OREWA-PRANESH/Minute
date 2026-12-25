@@ -1,0 +1,53 @@
+/* The page is one flight through a city. Shared parts come from site.css. */
+html, .flying { background: #0b1030; }
+.flying { color: #fff; }
+#city { position: fixed; inset: 0; width: 100%; height: 100vh; height: 100lvh; display: block; background: linear-gradient(#0b1030, #2a2360 40%, #7a3a78 62%, #ffb067 78%, #141326 78%); }
+.top { position: fixed; z-index: 10; inset: 0 0 auto; display: flex; align-items: center; gap: 10px 26px; padding: 20px var(--side); font-weight: 600; transition: translate .4s cubic-bezier(.2, .85, .25, 1); }
+.top.away { translate: 0 -110%; }
+.flying .logo img { box-shadow: none; }
+.flying .get { background: var(--sub); color: #150e2b; } .flying .get:hover { background: #fff; }
+.flying :focus-visible { outline-color: var(--sub); }
+.motion .flight { height: 1150vh; }
+.stage { position: relative; }
+.motion .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.beat { padding: 90px var(--side); }
+.motion .beat { position: absolute; inset: 0; padding: 96px var(--side) clamp(30px, 6vh, 62px); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; visibility: hidden; pointer-events: none; }
+.beat a { pointer-events: auto; }
+.flying h1, .beat h2 { margin: 0; font: 800 clamp(40px, 6.1vw, 112px)/.93 var(--display); font-stretch: 82%; letter-spacing: -.04em; text-wrap: balance; }
+/* A soft shade under the text instead of a shadow on every letter. */
+.motion .beat::before { content: ""; position: absolute; z-index: -1; inset: 38% 0 0; background: linear-gradient(rgb(6 6 22 / 0), rgb(6 6 22 / .72)); }
+.motion .hello::before { inset: 0; background: linear-gradient(rgb(6 6 22 / .5), rgb(6 6 22 / 0) 55%, rgb(6 6 22 / .75)); }
+.motion .end::before { inset: 0; background: radial-gradient(64% 38% at 50% 56%, rgb(6 6 22 / .6), rgb(6 6 22 / 0)); }
+.flying h1 { font-size: min(13.6vw, 25svh); font-stretch: 75%; line-height: .84; letter-spacing: -.032em; margin: 0 0 auto; padding-top: 1.5vh; }
+.beat h2 { max-width: 9.6em; }
+.beat .lead { margin-top: 18px; max-width: 46ch; text-shadow: 0 1px 16px rgb(8 8 28 / .8); }
+.low { width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; }
+.low .lead { margin: 0; max-width: 32ch; } .low .acts { margin: 0; }
+.end { align-items: center !important; justify-content: center !important; text-align: center; }
+.end h2 { font-size: clamp(50px, 9.6vw, 176px); max-width: 8.6em; } .end .acts { margin-top: 34px; justify-content: center; }
+.beat .cut { padding: 0 .1em .16em 0; margin: 0 -.1em -.16em 0; }
+.end .cut { padding-left: .1em; margin-left: -.1em; }
+#card { position: absolute; top: 96px; right: clamp(20px, 3vw, 54px); visibility: hidden; }
+html:not(.motion) #card { display: none; }
+.flying #key { z-index: 6; }
+
+.ready { position: relative; z-index: 2; background: var(--sub); color: var(--ink); padding: clamp(80px, 13vh, 150px) var(--side); border-radius: 44px 44px 0 0; }
+.ready h2 { max-width: 9em; }
+.ready ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 36px clamp(28px, 4vw, 70px); margin-top: clamp(40px, 8vh, 90px); counter-reset: step; }
+.ready li { counter-increment: step; display: flex; flex-direction: column; align-items: flex-start; }
+.ready li::before { content: counter(step); font: 800 clamp(90px, 11vw, 190px)/.8 var(--display); font-stretch: 75%; letter-spacing: -.05em; margin-bottom: 22px; }
+.ready li b { font: 700 clamp(23px, 2vw, 31px)/1.12 var(--display); letter-spacing: -.02em; }
+.ready li p { margin: 8px 0 20px; max-width: 36ch; }
+.flying .ready .get { background: var(--ink); color: #fff; } .flying .ready .get:hover { background: #000; }
+.ready .copy { background: rgb(21 14 43 / .12); } .ready .copy:hover { background: rgb(21 14 43 / .22); }
+.flying .where { position: relative; z-index: 2; color: var(--ink); } .flying .where .ask { margin-top: 0; }
+.flying .ready :focus-visible, .flying .where :focus-visible { outline-color: var(--ink); }
+.flying footer { position: relative; z-index: 2; }
+@media (max-width: 860px) {
+  .top .plain, .top .get { display: none; }
+  .flying h1 { font-size: min(18.4vw, 15svh); line-height: .88; }
+  .ready ol { grid-template-columns: minmax(0, 1fr); }
+  #card { left: 20px; right: 20px; top: 84px; }
+  .motion .end::before { background: radial-gradient(90% 26% at 50% 52%, rgb(6 6 22 / .6), rgb(6 6 22 / 0)); }
+  .beat h2 { font-size: 11vw; } .end h2 { font-size: 15vw; }
+}

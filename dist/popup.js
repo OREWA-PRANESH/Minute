@@ -38,9 +38,25 @@
   var ALL_SITES = { origins: ["*://*/*"] };
   var roundLevel = (n) => (Math.round(n / 100) * 100).toLocaleString("en");
   function bindChoice(name, value, save) {
-    for (const input of document.querySelectorAll(`input[name="${name}"]`)) {
+    const inputs = [...document.querySelectorAll(`input[name="${name}"]`)];
+    const box = inputs[0].closest(".choice");
+    const slide = () => {
+      const on = inputs.find((i) => i.checked)?.parentElement;
+      if (!on?.offsetWidth) return;
+      box.style.setProperty("--at", `${on.offsetLeft}px`);
+      box.style.setProperty("--wide", `${on.offsetWidth}px`);
+    };
+    for (const input of inputs) {
       input.checked = input.value === value;
-      input.onchange = () => save(input.value);
+      input.onchange = () => {
+        slide();
+        save(input.value);
+      };
+    }
+    slide();
+    if (!box.dataset.watched) {
+      box.dataset.watched = "1";
+      new ResizeObserver(slide).observe(box);
     }
   }
   async function bindSites(input) {
@@ -56,7 +72,8 @@
 
   // src/pages/scene.ts
   var seeded = (seed) => () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  function drawScene(canvas, horizon = 0.72) {
+  var SUNSET = { seed: 41, sky: ["#0b1030", "#2a2360", "#7a3a78", "#d9656a", "#ffb067"], disc: "#ffe3a8", glow: "255 200 130", discAt: [0.6, 10], haze: "214 104 122", rows: ["#6b3566", "#352048", "#141326"] };
+  function drawScene(canvas, horizon = 0.72, look = SUNSET) {
     const ctx = canvas.getContext("2d");
     let windows = [];
     const paintWindow = (w) => {
@@ -69,10 +86,10 @@
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.scale(ratio, ratio);
-      const random = seeded(41);
+      const random = seeded(look.seed);
       const base = height * horizon, unit = Math.max(height, 260) / 100;
       const sky = ctx.createLinearGradient(0, 0, 0, base);
-      for (const [at, color] of [[0, "#0b1030"], [0.4, "#2a2360"], [0.68, "#7a3a78"], [0.86, "#d9656a"], [1, "#ffb067"]]) sky.addColorStop(at, color);
+      look.sky.forEach((color, i) => sky.addColorStop([0, 0.4, 0.68, 0.86, 1][i], color));
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, width, height);
       for (let i = 0; i < width / 11; i++) {
@@ -80,15 +97,15 @@
         const s = random() < 0.12 ? 2 : 1;
         ctx.fillRect(random() * width, random() * base * 0.5, s, s);
       }
-      const sunX = width * 0.6, sunR = unit * 9;
-      const glow = ctx.createRadialGradient(sunX, base - unit * 9, 0, sunX, base - unit * 9, unit * 52);
-      glow.addColorStop(0, "rgb(255 214 140 / .75)");
-      glow.addColorStop(1, "rgb(255 160 110 / 0)");
+      const sunX = width * look.discAt[0], sunY = base - unit * look.discAt[1], sunR = unit * 9;
+      const glow = ctx.createRadialGradient(sunX, sunY, 0, sunX, sunY, unit * 52);
+      glow.addColorStop(0, `rgb(${look.glow} / .75)`);
+      glow.addColorStop(1, `rgb(${look.glow} / 0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, base);
-      ctx.fillStyle = "#ffe3a8";
+      ctx.fillStyle = look.disc;
       ctx.beginPath();
-      ctx.arc(sunX, base - unit * 10, sunR, 0, 7);
+      ctx.arc(sunX, sunY, sunR, 0, 7);
       ctx.fill();
       for (let i = 0; i < 9; i++) {
         ctx.fillStyle = `rgb(74 38 92 / ${0.2 + random() * 0.3})`;
@@ -97,7 +114,7 @@
         ctx.fill();
       }
       windows = [];
-      const rows = [["#6b3566", 10, 26, 0], ["#352048", 14, 36, 0.1], ["#141326", 9, 30, 0.36]];
+      const rows = [[look.rows[0], 10, 26, 0], [look.rows[1], 14, 36, 0.1], [look.rows[2], 9, 30, 0.36]];
       rows.forEach(([color, low, high, lit], row) => {
         const foot = base + unit * row * 5;
         let x = -unit * 4;
@@ -118,8 +135,8 @@
           x += w + (random() < 0.3 ? unit * 1.5 : 0);
         }
         const haze = ctx.createLinearGradient(0, foot - unit * 14, 0, foot + unit * 6);
-        haze.addColorStop(0, "rgb(255 150 120 / 0)");
-        haze.addColorStop(1, `rgb(214 104 122 / ${[0.34, 0.16, 0][row]})`);
+        haze.addColorStop(0, `rgb(${look.haze} / 0)`);
+        haze.addColorStop(1, `rgb(${look.haze} / ${[0.34, 0.16, 0][row]})`);
         ctx.fillStyle = haze;
         ctx.fillRect(0, foot - unit * 14, width, unit * 20);
       });
@@ -132,6 +149,10 @@
         paintWindow(w);
       }
     }, 700);
+    return (next) => {
+      look = next;
+      draw();
+    };
   }
 
   // src/pages/popup.ts
@@ -166,6 +187,7 @@
     $("library").onclick = () => open("library.html");
     $("check").textContent = settings.levelChecked ? `Level: ${roundLevel(settings.level)} words` : "Check my level";
     $("check").onclick = () => open("welcome.html");
+    $("guide").onclick = () => open("welcome.html?guide");
     await showStatus(settings.enabled);
     $("search").onsubmit = async (e) => {
       e.preventDefault();
@@ -178,9 +200,11 @@
       }
       const { card, senses } = found;
       const save = el("button", { textContent: card.saved ? "Saved" : "Save", disabled: card.saved });
+      let saved2 = false;
       save.onclick = async () => {
-        await send({ type: "mark", card, status: "saved", line: "", source: "", url: "" });
-        Object.assign(save, { textContent: "Saved", disabled: true });
+        saved2 = !saved2;
+        save.textContent = saved2 ? "Undo save" : "Save";
+        await send({ type: "mark", card, status: saved2 ? "saved" : null, line: "", source: "", url: "" });
       };
       $("result").replaceChildren(el(
         "div",

@@ -1,5 +1,6 @@
 import { Overlay } from './overlay.ts';
 import { SubtitleReader } from './subtitles.ts';
+import { buttonFor } from '../shared/card.ts';
 import { DEFAULTS, type Card, type Request, type Settings } from '../shared/types.ts';
 
 declare global { interface Window { __minute?: () => void } }
@@ -54,9 +55,8 @@ async function start() {
   };
 
   const onKey = (e: KeyboardEvent) => {
-    if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !overlay.visible) return;
-    const status = e.code === 'KeyS' ? 'saved' : e.code === 'KeyK' ? 'known' : null;
-    if (status && overlay.markLatest(status)) { e.preventDefault(); e.stopImmediatePropagation(); }
+    const button = overlay.visible ? buttonFor(e) : null;
+    if (button && overlay.press(button)) { e.preventDefault(); e.stopImmediatePropagation(); }
   };
 
   const onStorage = (changes: Record<string, chrome.storage.StorageChange>) => {

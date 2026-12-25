@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minute: understand the hard words in your subtitles</title>
+<meta name="description" content="A free Chrome extension that explains the difficult words in your English subtitles, right on the video, while it plays.">
+<meta property="og:title" content="Hard word? Keep watching.">
+<meta property="og:description" content="Minute explains the difficult words in your English subtitles, right on the video, while it plays. Free for Chrome.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://orewa-pranesh.github.io/Minute/">
+<meta property="og:image" content="https://orewa-pranesh.github.io/Minute/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd84a">
+<link rel="canonical" href="https://orewa-pranesh.github.io/Minute/">
+<link rel="icon" href="../icon.png">
+<link rel="preload" href="../fonts/bricolage-grotesque-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add('motion'); // without scripts, the page is a plain readable one</script>
+</head>
+<body>
+<header class="hero" id="top">
+  <nav>
+    <a class="logo" href="#top"><img src="../icon.png" alt="" width="36" height="36">Minute</a>
+    <a class="plain" href="https://github.com/OREWA-PRANESH/Minute">GitHub</a>
+    <a class="get small" href="https://github.com/OREWA-PRANESH/Minute/archive/refs/heads/main.zip" data-get>Download Minute</a>
+  </nav>
+  <h1><span class="hidden">Hard word? Keep watching.</span>
+    <span class="big" aria-hidden="true"><span class="row"><span id="hero-word">Ominous?</span></span><span class="row"><span id="hero-line">Keep watching.</span></span></span></h1>
+  <div class="under">
+    <div>
+      <p class="lead">Minute explains the difficult words in your English subtitles, right on the video, while it plays. No pausing, no searching.</p>
+      <div class="acts"><a class="get" href="https://github.com/OREWA-PRANESH/Minute/archive/refs/heads/main.zip" data-get>Download Minute</a><span>Free, for Chrome on a computer</span></div>
+    </div>
+    <div id="hero-card" class="card-at"></div>
+  </div>
+</header>
+
+<main>
+<section class="film" aria-label="How it works">
+  <div class="screen" id="screen">
+    <article class="shot"><canvas aria-hidden="true"></canvas><h2>A hard word comes up. So does its meaning.</h2><div class="card-at"></div><p class="line"><span class="subtitle">He is a <mark>ruthless</mark> man, and he knows your name.</span></p></article>
+    <article class="shot"><canvas aria-hidden="true"></canvas><h2>Want to keep it? Press B.</h2><div class="card-at"></div><p class="line"><span class="subtitle">Her last words were an <mark>ominous</mark> warning.</span></p></article>
+    <article class="shot"><canvas aria-hidden="true"></canvas><h2>Already know it? Press V and it won't come back.</h2><div class="card-at"></div><p class="line"><span class="subtitle">We signed a <mark>truce</mark>. We never signed a peace.</span></p></article>
+    <div id="key" aria-hidden="true"></div>
+    <div class="played" aria-hidden="true"><i id="played"></i></div>
+  </div>
+</section>
+
+<section class="tabs" id="tabs">
+  <div class="tabs-in">
+    <div class="say">
+      <h2>One hard word, seven tabs later</h2>
+      <p class="clock"><span class="pause" aria-hidden="true"></span><span class="hidden">Paused for 11 minutes 42 seconds</span><span id="clock" aria-hidden="true">11:42</span></p>
+      <p class="lead">Every look-up pulls you out of the story. Minute keeps you in it.</p>
+    </div>
+    <ul class="pile" id="pile">
+      <li>ominous meaning</li><li>ominous meaning easy words</li><li>ominous vs obnoxious</li><li>how to pronounce ominous</li><li>episode 4 ending explained</li><li>wait who is the brother</li><li>cat videos</li>
+    </ul>
+  </div>
+</section>
+
+<section class="game" id="game">
+  <h2 data-lines>Tap the words you couldn't explain to a friend</h2>
+  <div class="play">
+    <div id="words" class="words"></div>
+    <div class="side"><div id="game-card" class="card-at"></div><p id="score" class="lead" aria-live="polite">Everybody's list is different. So Minute checks your level first, then explains only the words that are hard for you.</p></div>
+  </div>
+</section>
+
+<section class="kept">
+  <h2 data-lines>Every word you save keeps the scene it came from</h2>
+  <div class="reel" id="reel" aria-hidden="true">
+    <p><span class="subtitle">I have always <mark>loathed</mark> the winters here.</span><span class="subtitle">You would <mark>betray</mark> your own brother?</span><span class="subtitle">He has been <mark>relentless</mark> since the war.</span></p>
+    <p><span class="subtitle">Resistance is <mark>futile</mark>, captain.</span><span class="subtitle">That <mark>smug</mark> little smile gave her away.</span><span class="subtitle">The old king died without an <mark>heir</mark>.</span></p>
+  </div>
+  <figure><img src="../vocabulary.png" alt="Minute's vocabulary page: cards with a word, its meaning, the subtitle line and the show it came from" width="1800" height="1140" loading="lazy"><figcaption class="lead">Your vocabulary page. Search it, sort it, or export it to a spreadsheet for revision.</figcaption></figure>
+</section>
+
+<section class="where">
+  <h2 data-lines>Works where you already watch</h2>
+  <ul id="sites">
+    <li><b>YouTube</b></li>
+    <li><b>Netflix</b></li>
+    <li><b>Crunchyroll</b></li>
+    <li><b>Hotstar</b></li>
+    <li><b>Prime Video</b><span>Set up, but not tried on the real site yet</span></li>
+    <li><b>Other players</b><span>Turn on one switch. Works with most web players</span></li>
+  </ul>
+  <div class="ask">
+    <h2>Good questions</h2>
+    <div>
+      <details><summary>Is it really free?</summary><p>Yes. There is no account, no ads and no paid plan. The code is <a href="https://github.com/OREWA-PRANESH/Minute">public on GitHub</a>.</p></details>
+      <details><summary>Does it send what I watch anywhere?</summary><p>No. The dictionary is inside the extension, so subtitles are read on your computer and your words stay in your browser. <a href="https://github.com/OREWA-PRANESH/Minute/blob/main/PRIVACY.md">Read the privacy page</a>.</p></details>
+      <details><summary>Will it get in the way of the show?</summary><p>It is a small see-through card in the corner. Drag it anywhere, change its size, or show only one word at a time. It leaves by itself after a few seconds.</p></details>
+      <details><summary>Does it always pick the right meaning?</summary><p>Not always. It looks at the words around it, but a word with several meanings can show the wrong one. It explains single words, not idioms.</p></details>
+      <details><summary>Why isn't it in the Chrome Web Store?</summary><p>It isn't there yet. For now you add it yourself, in <a href="#install">the three steps below</a>.</p></details>
+      <details><summary>Can I use it on my phone?</summary><p>No, you need Chrome on a computer.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="next" id="install">
+  <canvas id="night" aria-hidden="true"></canvas>
+  <div class="next-in">
+    <h2 data-lines>Ready before the next episode</h2>
+    <ol>
+      <li><b>Download it and unzip it</b><p>Keep the folder somewhere safe. Chrome runs Minute from there.</p><a class="get" href="https://github.com/OREWA-PRANESH/Minute/archive/refs/heads/main.zip" data-get>Download Minute</a></li>
+      <li><b>Open Chrome's extensions page</b><p>Paste this into the address bar, then turn on Developer mode at the top right.</p><button type="button" id="copy" class="copy">Copy chrome://extensions</button></li>
+      <li><b>Press Load unpacked</b><p>Choose the folder named dist. A one-minute level check opens, then a short guide to the keys.</p></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Minute is made by <a href="https://github.com/OREWA-PRANESH">OREWA-PRANESH</a>. It is an independent project, not connected to YouTube, Netflix, Crunchyroll, JioHotstar or Prime Video.</p>
+  <p><a href="https://github.com/OREWA-PRANESH/Minute#licence-and-credits">Licences and credits</a><a href="https://github.com/OREWA-PRANESH/Minute/issues">Report a problem</a></p>
+</footer>
+<a class="get float" id="float" href="#install">Get Minute</a>
+<script src="classic.js"></script>
+</body>
+</html>

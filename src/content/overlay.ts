@@ -1,15 +1,20 @@
 import css from './overlay.css';
-import { cardFontSize, fillCard, make, SHADES } from '../shared/card.ts';
+import { cardFontSize, fillCard, fillKnown, SHADES, type CardButton } from '../shared/card.ts';
 import type { Card, Settings, Status } from '../shared/types.ts';
 
-interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean }
+/** was: whether the word was saved before this card. changed: when a button was last pressed, to undo the latest first. */
+interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean; was: boolean; changed: number }
 
 export interface OverlayEvents {
   mark(card: Card, status: Status | null, line: string): void;
   moved(x: number, y: number): void;
 }
 
+/** What the card sits on: a video, or the practice picture in the guide. */
+export type Screen = Pick<HTMLVideoElement, 'paused' | 'getBoundingClientRect'>;
+
 const TICK = 200;
+const TIME_TO_UNDO = 4000;
 const MARGIN = 14;
 
 /** The small see-through card. It lives in the browser's top layer, so it also shows in fullscreen. */
@@ -20,7 +25,8 @@ export class Overlay {
   private timer = 0;
   private hovering = false;
   private dragging = false;
-  private video: HTMLVideoElement | null = null;
+  private presses = 0;
+  private video: Screen | null = null;
   private settings: Settings;
   private events: OverlayEvents;
 
@@ -48,7 +54,7 @@ export class Overlay {
     window.addEventListener('resize', this.place);
   }
 
-  setVideo(video: HTMLVideoElement | null) {
+  setVideo(video: Screen | null) {
     if (video === this.video) return;
     this.video = video;
     this.clear();
@@ -63,7 +69,7 @@ export class Overlay {
     for (const card of cards.slice(0, maxCards)) {
       const same = this.items.find((i) => i.card.word === card.word && !i.done);
       if (same) { same.left = seconds * 1000; continue; }
-      const item: Item = { card, line, el: document.createElement('div'), left: seconds * 1000, done: false };
+      const item: Item = { card, line, el: document.createElement('div'), left: seconds * 1000, done: false, was: card.saved, changed: 0 };
       this.render(item);
       this.items.unshift(item);
       this.stack.prepend(item.el);
@@ -73,16 +79,29 @@ export class Overlay {
       const oldest = this.items.findLastIndex((i) => !i.el.matches(':hover'));
       this.remove(this.items[oldest < 0 ? this.items.length - 1 : oldest], true);
     }
+    this.showKeys();
     this.open();
   }
 
-  /** The newest word on screen, for keyboard shortcuts. */
-  markLatest(status: Status): boolean {
-    const item = this.items.find((i) => !i.done);
-    if (!item) return false;
-    this.mark(item, status);
-    return true;
+  /** Presses a button by its key. False when there is nothing on screen to press. */
+  press(name: CardButton): boolean {
+    const button = this.host.style.visibility === 'hidden' ? undefined : this.target(name);
+    button?.click();
+    return !!button;
   }
+
+  /** The button a key acts on: the newest word that still has it, or for Undo the latest change. */
+  private target(name: CardButton): HTMLButtonElement | undefined {
+    const items = name === 'undo' ? [...this.items].sort((a, b) => b.changed - a.changed) : this.items;
+    return items.map((i) => i.el.querySelector<HTMLButtonElement>(`.${name}`)).find((b) => b?.querySelector('kbd')) ?? undefined;
+  }
+  /** Each key is shown only on the button it acts on. */
+  private showKeys() {
+    for (const { el } of this.items) for (const key of el.querySelectorAll('kbd')) key.hidden = key.parentElement !== this.target(key.parentElement!.className as CardButton);
+  }
+
+  /** Makes one button pulse, for the guide. */
+  hint(button: CardButton | null) { if (button) this.stack.dataset.hint = button; else delete this.stack.dataset.hint; }
 
   get visible() { return this.items.length > 0; }
 
@@ -99,36 +118,27 @@ export class Overlay {
   }
 
   private render(item: Item) {
-    const { card, el } = item;
-    if (item.done) {
-      const row = make('div', 'done');
-      const undo = make('button', 'undo', 'Undo');
-      undo.addEventListener('click', () => { item.done = false; item.left = this.settings.seconds * 1000; this.events.mark(card, card.saved ? 'saved' : null, item.line); this.render(item); });
-      row.append(make('span', '', `You know “${card.word}”`), undo);
-      el.className = 'card';
-      el.replaceChildren(row);
-      return;
+    const { card, el, was } = item;
+    let undo: HTMLButtonElement | null = null;
+    if (item.done) undo = fillKnown(el, card.word);
+    else {
+      const changed = card.saved !== was;
+      const { save, other } = fillCard(el, card, changed);
+      save.addEventListener('click', () => this.change(item, !card.saved));
+      if (changed) undo = other; else other.addEventListener('click', () => this.change(item, card.saved, true));
     }
-    const { save, know } = fillCard(el, card);
-    save.title = card.saved ? 'Remove from my vocabulary' : 'Add to my vocabulary (Alt+S)';
-    know.title = 'I know this word, stop showing it (Alt+K)';
-    save.dataset.key = 'Alt+S';
-    know.dataset.key = 'Alt+K';
-    save.addEventListener('click', () => this.mark(item, 'saved'));
-    know.addEventListener('click', () => this.mark(item, 'known'));
+    undo?.addEventListener('click', () => this.change(item, item.done ? card.saved : was));
   }
 
-  private mark(item: Item, status: Status) {
-    if (status === 'saved') {
-      item.card = { ...item.card, saved: !item.card.saved };
-      item.left = Math.max(item.left, 2500);
-      this.events.mark(item.card, item.card.saved ? 'saved' : null, item.line);
-    } else {
-      item.done = true;
-      item.left = 2500;
-      this.events.mark(item.card, 'known', item.line);
-    }
+  private change(item: Item, saved: boolean, done = false) {
+    const back = item.done && !done;
+    item.card = { ...item.card, saved };
+    item.done = done;
+    item.changed = ++this.presses;
+    item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1000 : TIME_TO_UNDO);
+    this.events.mark(item.card, done ? 'known' : saved ? 'saved' : null, item.line);
     this.render(item);
+    this.showKeys();
     this.place();
   }
 
@@ -136,6 +146,7 @@ export class Overlay {
     const at = this.items.indexOf(item);
     if (at < 0) return;
     this.items.splice(at, 1);
+    this.showKeys();
     const finish = () => { item.el.remove(); if (!this.items.length && !this.stack.childElementCount) this.close(); };
     if (now) return finish();
     item.el.classList.add('leaving');
@@ -167,7 +178,7 @@ export class Overlay {
   /**
    * In fullscreen, the browser ignores clicks on anything outside the fullscreen element,
    * so the card has to live inside it. A bare <video> cannot hold it: there the card is
-   * still visible on top, and shows its keyboard shortcuts instead.
+   * still visible on top, and shows only what a key can press.
    */
   private settle() {
     let full = document.fullscreenElement;

@@ -1,25 +1,133 @@
 "use strict";
 (() => {
   // src/content/overlay.css
-  var overlay_default = ':host {\n  all: initial;\n  position: fixed; inset: auto; margin: 0; padding: 0; border: 0;\n  width: max-content; height: max-content; max-width: none; max-height: none;\n  background: none; overflow: visible; z-index: 2147483647;\n  color-scheme: dark; cursor: default;\n}\n:host(:not(:popover-open)) { display: none; }\n.stack { display: flex; flex-direction: column; gap: .4em; width: 22em; font: 400 1em/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }\n.card {\n  position: relative; overflow: hidden; touch-action: none; user-select: none; cursor: grab;\n  padding: .6em .8em .7em; border-radius: .55em; color: #fff;\n  background: rgb(0 0 0 / var(--shade, .66));\n  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);\n  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .13);\n  animation: arrive .2s cubic-bezier(.2, .8, .3, 1);\n}\n.dragging .card { cursor: grabbing; }\n.card.leaving { opacity: 0; transition: opacity .25s; }\n.top { display: flex; align-items: baseline; gap: .5em; }\n.word { font-size: 1.14em; font-weight: 700; line-height: 1.25; overflow-wrap: anywhere; }\n.pos { font-size: .8em; color: rgb(255 255 255 / .78); }\n.marks { display: flex; gap: .35em; margin-left: auto; align-self: center; flex: none; }\nbutton {\n  all: unset; box-sizing: border-box; cursor: pointer; white-space: nowrap; text-align: center;\n  font-size: .78em; font-weight: 600; line-height: 1; padding: .45em .65em; border-radius: .4em;\n  background: rgb(255 255 255 / .16); color: #fff; transition: background .12s;\n}\nbutton:hover { background: rgb(255 255 255 / .32); }\nbutton:active { background: rgb(255 255 255 / .42); }\nbutton:focus-visible { outline: 2px solid #ffd84a; outline-offset: 1px; }\n.saved .save { background: #ffd84a; color: #161200; }\n.keys button::after { content: " " attr(data-key); font-weight: 400; opacity: .75; }\n.keys .marks { flex-direction: column; }\n.keys .card:not(:first-child) .marks { display: none; } /* shortcuts act on the newest word */\n.def { margin: .2em 0 0; font-size: .96em; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }\n.done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .96em; }\n@keyframes arrive { from { opacity: 0; transform: translateY(-.35em); } }\n@media (prefers-reduced-motion: reduce) { .card { animation: none; } .card.leaving { transition: none; } }\n';
+  var overlay_default = `:host {
+  all: initial;
+  position: fixed; inset: auto; margin: 0; padding: 0; border: 0;
+  width: max-content; height: max-content; max-width: none; max-height: none;
+  background: none; overflow: visible; z-index: 2147483647;
+  color-scheme: dark; cursor: default;
+}
+:host(:not(:popover-open)) { display: none; }
+.stack { display: flex; flex-direction: column; gap: .45em; width: 22.5em; font: 400 1em/1.4 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+.card {
+  position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab;
+  padding: .55em .6em .75em .95em; border-radius: .95em; color: #fff;
+  background: linear-gradient(rgb(255 255 255 / .07), rgb(255 255 255 / 0) 60%), rgb(0 0 0 / var(--shade, .66));
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .1), inset 0 1px 0 rgb(255 255 255 / .14), 0 .5em 1.6em rgb(0 0 0 / .28);
+  animation: arrive .32s cubic-bezier(.2, 1.1, .3, 1);
+}
+.card:hover { z-index: 1; } /* so a button's name is not hidden by the next card */
+.dragging .card { cursor: grabbing; }
+.card.leaving { opacity: 0; transform: translateY(-.3em) scale(.98); transition: opacity .25s, transform .25s; }
+.top { display: flex; align-items: center; gap: .5em; }
+.word { font-size: 1.16em; font-weight: 700; line-height: 1.25; letter-spacing: -.01em; overflow-wrap: break-word; max-width: 11em; }
+.long { font-size: 1em; max-width: 12.8em; }
+.pos { font-size: .78em; color: rgb(255 255 255 / .72); padding-top: .2em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.marks { display: flex; gap: .3em; margin-left: auto; flex: none; }
+button {
+  all: unset; box-sizing: border-box; position: relative; flex: none; cursor: pointer;
+  display: grid; grid-auto-flow: column; place-items: center; width: 1.95em; height: 1.95em; border-radius: 99em;
+  background: rgb(255 255 255 / .13); color: #fff; transition: background .15s, color .15s, transform .15s;
+}
+button:has(kbd:not([hidden])) { width: auto; gap: .36em; padding: 0 .42em 0 .52em; }
+kbd { all: unset; display: grid; place-items: center; min-width: 1.62em; height: 1.62em; border-radius: .42em; background: rgb(255 255 255 / .2); font-size: .74em; font-weight: 700; line-height: 1; }
+kbd[hidden] { display: none; }
+button:hover kbd { background: rgb(0 0 0 / .13); }
+svg { display: block; width: 1.12em; height: 1.12em; fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+button:hover { background: #fff; color: #111; }
+button:active { transform: scale(.88); }
+button:focus-visible { outline: 2px solid #ffd84a; outline-offset: 2px; }
+.saved .save { background: #ffd84a; color: #161200; }
+.saved .save svg { fill: currentColor; animation: pop .35s cubic-bezier(.2, 1.6, .4, 1); }
+button::after {
+  content: attr(data-tip); position: absolute; top: calc(100% + .55em); right: 0; pointer-events: none;
+  padding: .4em .75em; border-radius: 99em; background: #fff; color: #111; font-size: .8em; font-weight: 600; line-height: 1.2; white-space: nowrap;
+  opacity: 0; transform: translateY(-.25em); transition: opacity .12s, transform .12s;
+}
+button:hover::after, button:focus-visible::after { opacity: 1; transform: none; }
+.dragging button::after { opacity: 0; }
+/* Where the card cannot be clicked, show only what a key can press. */
+.keys button:has(kbd[hidden]) { display: none; }
+/* The practice card in the guide points at the button to press. */
+[data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: hint 1.4s infinite; }
+.def { margin: .3em .35em 0 0; font-size: .97em; line-height: 1.42; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .97em; margin-bottom: -.2em; }
+@keyframes arrive { from { opacity: 0; transform: translateY(-.6em) scale(.96); } }
+@keyframes pop { from { transform: scale(.4); } }
+@keyframes hint { 0% { box-shadow: 0 0 0 0 rgb(255 216 74 / .9); } 80%, 100% { box-shadow: 0 0 0 .85em rgb(255 216 74 / 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .card, .saved .save svg { animation: none; } .card.leaving, button, button::after { transition: none; }
+  [data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: none; box-shadow: 0 0 0 .2em #ffd84a; }
+}
+`;
 
   // src/shared/card.ts
   var make = (tag, className, textContent = "") => Object.assign(document.createElement(tag), { className, textContent });
-  function fillCard(el, card) {
+  var ICONS = {
+    save: "M7 4.5h10v15l-5-3.8-5 3.8z",
+    know: "M5 12.6l4.6 4.6L19 7.4",
+    undo: "M9 5.5 4.5 10 9 14.5M4.5 10h10a4.7 4.7 0 0 1 0 9.4H11",
+    back: "M14.5 5.5 8 12l6.5 6.5",
+    forward: "M9.5 5.5 16 12l-6.5 6.5",
+    remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
+    move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
+  };
+  var KEYS = { save: "B", know: "V", undo: "Z" };
+  function buttonFor(e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.repeat || e.isComposing) return null;
+    if (e.altKey) return e.code === "KeyS" ? "save" : e.code === "KeyK" ? "know" : null;
+    const at = e.composedPath()[0];
+    if (at instanceof HTMLElement && (at.isContentEditable || at.matches("textarea, select, input:not([type=range], [type=checkbox], [type=radio], [type=button], [type=submit])"))) return null;
+    const letter = /^[a-z]$/i.test(e.key) ? e.key.toUpperCase() : e.code.replace("Key", "");
+    return Object.keys(KEYS).find((b) => KEYS[b] === letter) ?? null;
+  }
+  function icon(name) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg"), path = document.createElementNS(ns, "path");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    path.setAttribute("d", ICONS[name]);
+    svg.append(path);
+    return svg;
+  }
+  function iconButton(name, label, key = "") {
+    const button = make("button", name);
+    button.append(icon(name));
+    button.setAttribute("aria-label", label);
+    button.dataset.tip = label;
+    if (key) {
+      button.append(make("kbd", "", key));
+      button.setAttribute("aria-keyshortcuts", key);
+    }
+    return button;
+  }
+  function fillCard(el, card, changed = false) {
     el.className = card.saved ? "card saved" : "card";
     const top = make("div", "top"), marks = make("div", "marks");
-    const save = make("button", "save", card.saved ? "Saved" : "Save");
-    const know = make("button", "know", "Know it");
-    marks.append(save, know);
-    top.append(make("span", "word", card.word), make("span", "pos", card.pos), marks);
+    const save = iconButton("save", card.saved ? "Saved" : "Save", card.saved ? "" : KEYS.save);
+    const other = changed ? iconButton("undo", "Undo", KEYS.undo) : iconButton("know", "I know it", KEYS.know);
+    save.setAttribute("aria-pressed", String(card.saved));
+    marks.append(save, other);
+    top.append(make("span", card.word.length > 14 ? "word long" : "word", card.word), make("span", "pos", card.pos), marks);
     el.replaceChildren(top, make("p", "def", card.def));
-    return { save, know };
+    return { save, other };
+  }
+  function fillKnown(el, word) {
+    el.className = "card";
+    const row = make("div", "done");
+    const undo = iconButton("undo", "Undo", KEYS.undo);
+    row.append(make("span", "", `You know \u201C${word}\u201D`), undo);
+    el.replaceChildren(row);
+    return undo;
   }
   var SHADES = { light: 0.5, medium: 0.66, dark: 0.82 };
   var cardFontSize = (videoWidth, scale) => `${(Math.min(19, Math.max(13, videoWidth * 98e-4)) * scale).toFixed(2)}px`;
 
   // src/content/overlay.ts
   var TICK = 200;
+  var TIME_TO_UNDO = 4e3;
   var MARGIN = 14;
   var Overlay = class {
     host = document.createElement("div");
@@ -28,6 +136,7 @@
     timer = 0;
     hovering = false;
     dragging = false;
+    presses = 0;
     video = null;
     settings;
     events;
@@ -75,7 +184,7 @@
           same.left = seconds2 * 1e3;
           continue;
         }
-        const item = { card, line, el: document.createElement("div"), left: seconds2 * 1e3, done: false };
+        const item = { card, line, el: document.createElement("div"), left: seconds2 * 1e3, done: false, was: card.saved, changed: 0 };
         this.render(item);
         this.items.unshift(item);
         this.stack.prepend(item.el);
@@ -84,14 +193,28 @@
         const oldest = this.items.findLastIndex((i) => !i.el.matches(":hover"));
         this.remove(this.items[oldest < 0 ? this.items.length - 1 : oldest], true);
       }
+      this.showKeys();
       this.open();
     }
-    /** The newest word on screen, for keyboard shortcuts. */
-    markLatest(status) {
-      const item = this.items.find((i) => !i.done);
-      if (!item) return false;
-      this.mark(item, status);
-      return true;
+    /** Presses a button by its key. False when there is nothing on screen to press. */
+    press(name) {
+      const button = this.host.style.visibility === "hidden" ? void 0 : this.target(name);
+      button?.click();
+      return !!button;
+    }
+    /** The button a key acts on: the newest word that still has it, or for Undo the latest change. */
+    target(name) {
+      const items = name === "undo" ? [...this.items].sort((a, b) => b.changed - a.changed) : this.items;
+      return items.map((i) => i.el.querySelector(`.${name}`)).find((b) => b?.querySelector("kbd")) ?? void 0;
+    }
+    /** Each key is shown only on the button it acts on. */
+    showKeys() {
+      for (const { el } of this.items) for (const key of el.querySelectorAll("kbd")) key.hidden = key.parentElement !== this.target(key.parentElement.className);
+    }
+    /** Makes one button pulse, for the guide. */
+    hint(button) {
+      if (button) this.stack.dataset.hint = button;
+      else delete this.stack.dataset.hint;
     }
     get visible() {
       return this.items.length > 0;
@@ -107,46 +230,34 @@
       this.host.remove();
     }
     render(item) {
-      const { card, el } = item;
-      if (item.done) {
-        const row = make("div", "done");
-        const undo = make("button", "undo", "Undo");
-        undo.addEventListener("click", () => {
-          item.done = false;
-          item.left = this.settings.seconds * 1e3;
-          this.events.mark(card, card.saved ? "saved" : null, item.line);
-          this.render(item);
-        });
-        row.append(make("span", "", `You know \u201C${card.word}\u201D`), undo);
-        el.className = "card";
-        el.replaceChildren(row);
-        return;
+      const { card, el, was } = item;
+      let undo = null;
+      if (item.done) undo = fillKnown(el, card.word);
+      else {
+        const changed = card.saved !== was;
+        const { save, other } = fillCard(el, card, changed);
+        save.addEventListener("click", () => this.change(item, !card.saved));
+        if (changed) undo = other;
+        else other.addEventListener("click", () => this.change(item, card.saved, true));
       }
-      const { save, know } = fillCard(el, card);
-      save.title = card.saved ? "Remove from my vocabulary" : "Add to my vocabulary (Alt+S)";
-      know.title = "I know this word, stop showing it (Alt+K)";
-      save.dataset.key = "Alt+S";
-      know.dataset.key = "Alt+K";
-      save.addEventListener("click", () => this.mark(item, "saved"));
-      know.addEventListener("click", () => this.mark(item, "known"));
+      undo?.addEventListener("click", () => this.change(item, item.done ? card.saved : was));
     }
-    mark(item, status) {
-      if (status === "saved") {
-        item.card = { ...item.card, saved: !item.card.saved };
-        item.left = Math.max(item.left, 2500);
-        this.events.mark(item.card, item.card.saved ? "saved" : null, item.line);
-      } else {
-        item.done = true;
-        item.left = 2500;
-        this.events.mark(item.card, "known", item.line);
-      }
+    change(item, saved, done = false) {
+      const back = item.done && !done;
+      item.card = { ...item.card, saved };
+      item.done = done;
+      item.changed = ++this.presses;
+      item.left = done ? TIME_TO_UNDO : Math.max(item.left, back ? this.settings.seconds * 1e3 : TIME_TO_UNDO);
+      this.events.mark(item.card, done ? "known" : saved ? "saved" : null, item.line);
       this.render(item);
+      this.showKeys();
       this.place();
     }
     remove(item, now = false) {
       const at = this.items.indexOf(item);
       if (at < 0) return;
       this.items.splice(at, 1);
+      this.showKeys();
       const finish = () => {
         item.el.remove();
         if (!this.items.length && !this.stack.childElementCount) this.close();
@@ -176,7 +287,7 @@
     /**
      * In fullscreen, the browser ignores clicks on anything outside the fullscreen element,
      * so the card has to live inside it. A bare <video> cannot hold it: there the card is
-     * still visible on top, and shows its keyboard shortcuts instead.
+     * still visible on top, and shows only what a key can press.
      */
     settle() {
       let full = document.fullscreenElement;
@@ -504,9 +615,8 @@
       reader.refresh(video);
     };
     const onKey = (e) => {
-      if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !overlay.visible) return;
-      const status = e.code === "KeyS" ? "saved" : e.code === "KeyK" ? "known" : null;
-      if (status && overlay.markLatest(status)) {
+      const button = overlay.visible ? buttonFor(e) : null;
+      if (button && overlay.press(button)) {
         e.preventDefault();
         e.stopImmediatePropagation();
       }

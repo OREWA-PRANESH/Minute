@@ -343,9 +343,10 @@
   chrome.permissions.onAdded.addListener(() => sync(true));
   chrome.permissions.onRemoved.addListener(() => sync(false));
   chrome.runtime.onStartup.addListener(() => sync(false));
-  chrome.runtime.onInstalled.addListener(({ reason }) => {
+  chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
     sync(true);
     if (reason === "update") void refreshMeanings();
     if (reason === "install") void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") });
+    if (reason === "update" && /^1\.[0-2]\./.test(previousVersion ?? "")) void chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html?guide") });
   });
 })();

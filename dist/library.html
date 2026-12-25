@@ -6,103 +6,136 @@
 <link rel="icon" href="icons/32.png">
 <link rel="stylesheet" href="page.css">
 <style>
-  body { display: grid; grid-template-columns: 236px minmax(0, 1fr); min-height: 100vh; }
-  aside { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 30px; padding: 26px 16px 20px; background: var(--panel); }
-  aside .logo { padding: 0 10px; }
-  nav { display: grid; gap: 3px; }
-  nav a { display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 9px; text-decoration: none; font-weight: 600; color: var(--dim); }
-  nav a:hover { background: var(--raised); color: var(--ink); }
-  nav a[aria-current] { background: var(--raised); color: var(--ink); }
-  nav a span { font-variant-numeric: tabular-nums; font-weight: 500; }
-  .level { margin-top: auto; padding: 16px; border-radius: 12px; background: var(--raised); display: grid; gap: 4px; }
-  .level b { font: 700 26px/1.1 var(--display); }
-  .gauge { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin: 8px 0 10px; }
-  .gauge i { height: 6px; border-radius: 3px; background: #3a4158; }
+  /* A list of words on the left. On the right, a screen that replays where the chosen word came from. */
+  body { min-height: 100vh; overflow-y: scroll; }
+  .bar { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; gap: 14px 34px; height: 76px; padding: 0 clamp(18px, 3vw, 44px); background: rgb(10 12 20 / .86); backdrop-filter: blur(14px); }
+  nav { position: relative; display: flex; gap: 2px; padding: 4px; border-radius: 99px; background: var(--panel); }
+  nav::before { content: ""; position: absolute; inset: 4px auto 4px 0; width: var(--wide, 0); translate: var(--at, 0) 0; border-radius: 99px; background: var(--ink); transition: translate .36s var(--ease), width .36s var(--ease); }
+  nav a { position: relative; padding: 8px 18px; border-radius: 99px; text-decoration: none; font-weight: 600; font-size: 16px; color: var(--dim); transition: color .2s; }
+  nav a:hover { color: var(--ink); }
+  nav a[aria-current] { color: var(--night); }
+  nav span { display: inline-block; font-variant-numeric: tabular-nums; margin-left: 3px; opacity: .75; }
+  .level { margin-left: auto; display: flex; align-items: center; gap: 12px; padding: 9px 12px; background: none; color: var(--dim); }
+  .level b { color: var(--ink); }
+  .gauge { display: flex; align-items: flex-end; gap: 3px; height: 18px; }
+  .gauge i { width: 5px; border-radius: 2px; background: #3a4158; transition: background .3s; }
+  .gauge i:nth-child(1) { height: 6px; } .gauge i:nth-child(2) { height: 9px; } .gauge i:nth-child(3) { height: 12px; } .gauge i:nth-child(4) { height: 15px; } .gauge i:nth-child(5) { height: 18px; }
   .gauge i.on { background: var(--sub); }
-  .level button { background: #2a3044; padding: 8px; }
-  .level button:hover { background: #363d55; }
 
-  .banner { position: relative; height: 200px; overflow: hidden; display: flex; align-items: flex-end; padding: 0 clamp(20px, 4vw, 48px) 26px; }
-  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 12 20 / .97), rgb(10 12 20 / .9) 34%, rgb(10 12 20 / .1) 72%); }
-  .banner > div { position: relative; z-index: 1; }
-  .banner h1 { font-size: 46px; font-weight: 800; letter-spacing: -.03em; }
-  .banner p { margin-top: 6px; color: #dcdfe9; }
-  main { padding: 26px clamp(20px, 4vw, 48px) 64px; max-width: 1240px; }
+  main { max-width: 1560px; margin: 0 auto; padding: 10px clamp(18px, 3vw, 44px) 40px; }
+  main > section { display: grid; grid-template-columns: minmax(330px, 5fr) minmax(0, 8fr); gap: clamp(22px, 2.6vw, 44px); align-items: start; }
+  .head h1 { font-size: 34px; font-weight: 800; letter-spacing: -.03em; }
+  .head p { margin-top: 4px; color: var(--dim); font-size: 16px; }
+  .tools { position: sticky; top: 76px; z-index: 3; display: grid; grid-template-columns: 1fr auto auto; gap: 8px; padding: 16px 0 12px; background: var(--night); }
+  .tools input, .tools select, .tools button { height: 44px; }
+  #filter { padding-left: 15px; font-size: 16px; }
 
-  .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
-  .tools input { flex: 1 1 200px; }
-  #list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
-  #list > li { display: flex; flex-direction: column; background: var(--panel); border-radius: 14px; padding: 20px; min-width: 0; }
-  #list h3 { font-size: 25px; overflow-wrap: anywhere; }
-  #list .pos { font: 500 14px/1 "Hanken", sans-serif; letter-spacing: 0; color: var(--dim); margin-left: 8px; }
-  #list .def { margin-top: 8px; font-size: 16px; }
-  #list .line { margin-top: 16px; line-height: 1.85; font-size: 14.5px; }
-  #list .from { margin-top: 8px; font-size: 13.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  #list .from a:not(:hover) { text-decoration: none; }
-  #list .acts { display: flex; gap: 6px; margin-top: auto; padding-top: 18px; }
-  #list .acts button { padding: 7px 12px; font-size: 14px; }
-  .empty { max-width: 46ch; padding: 44px 0; }
-  .empty h2 { font-size: 28px; }
-  .empty p { margin-top: 10px; color: var(--dim); font-size: 16px; }
+  #list { position: relative; list-style: none; margin: 0; padding: 0; }
+  #list::before { content: ""; position: absolute; inset: 0 0 auto; height: var(--tall, 0); translate: 0 var(--at, 0); border-radius: 13px; background: var(--raised); transition: translate .34s var(--ease), height .34s var(--ease); }
+  #list .group { padding: 20px 14px 8px; color: var(--dim); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #list .group:first-child { padding-top: 6px; }
+  #list .row { position: relative; border-radius: 13px; }
+  .pick { width: 100%; display: block; text-align: left; padding: 11px 62px 12px 14px; border-radius: 13px; background: none; font-weight: 400; }
+  .pick:hover { background: rgb(255 255 255 / .035); }
+  .pick .name { display: block; font: 700 20px/1.25 var(--display); letter-spacing: -.015em; overflow-wrap: anywhere; transition: color .2s; }
+  .pick .short { display: block; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pick[aria-current] .name { color: var(--sub); }
+  .round { width: 38px; height: 38px; padding: 0; display: grid; place-items: center; border-radius: 50%; }
+  .round svg, .act svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .quick { position: absolute; right: 12px; top: 50%; translate: 0 -50%; background: rgb(255 255 255 / .1); opacity: 0; scale: .7; transition: opacity .15s, scale .25s var(--ease), background .15s, color .15s; }
+  .row:hover .quick, .quick:focus-visible { opacity: 1; scale: 1; }
+  .quick:hover { background: var(--sub); color: var(--on-sub); }
 
-  #settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 400px); gap: 20px 40px; align-items: start; }
-  .set > * { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-  .set > :first-child { padding-top: 4px; }
-  .set > * > :first-child { font-weight: 600; min-width: 0; }
+  .screen { position: sticky; top: 92px; height: calc(100vh - 116px); min-height: 460px; border-radius: 22px; overflow: hidden; background: #0b1030; }
+  .screen::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 9 20 / .84), rgb(8 9 20 / .55) 45%, rgb(8 9 20 / .05) 85%), linear-gradient(rgb(8 9 20 / .5), rgb(8 9 20 / 0) 26%, rgb(8 9 20 / 0) 62%, rgb(8 9 20 / .85)); }
+  .screen canvas { transition: opacity .5s; }
+  .screen > div { position: absolute; z-index: 1; }
+  .from { inset: 24px 30px auto; color: #dfe1ec; font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .from a { font-weight: 600; }
+  .about { left: 30px; right: 30px; top: 46%; transform: translateY(-50%); }
+  .about h2 { font-size: clamp(44px, 6.2vw, 104px); font-weight: 800; letter-spacing: -.045em; line-height: 1; padding-bottom: .1em; overflow-wrap: anywhere; }
+  .about .pos { color: #cfd3e2; font-size: 17px; }
+  .about .def { margin-top: 10px; font-size: clamp(19px, 1.75vw, 27px); line-height: 1.36; max-width: 25em; }
+  .said { inset: auto 30px 104px; text-align: center; font-size: clamp(17px, 1.6vw, 25px); line-height: 1.65; }
+  .deck { inset: auto 24px 24px; display: flex; align-items: center; gap: 8px; }
+  .deck .count { margin: 0 auto 0 8px; font-variant-numeric: tabular-nums; color: #dfe1ec; }
+  .deck .round, .act { background: rgb(255 255 255 / .16); }
+  .deck .round { width: 46px; height: 46px; }
+  .deck .round:hover, .act:hover { background: rgb(255 255 255 / .3); }
+  .deck .round:active, .act:active { transform: scale(.95); }
+  .act { display: flex; align-items: center; gap: 9px; white-space: nowrap; height: 46px; padding: 0 20px 0 15px; border-radius: 99px; font-size: 16px; transition: background .15s, transform .15s; }
+  .act.yes { background: var(--sub); color: var(--on-sub); } .act.yes:hover { background: #ffe47e; }
+  .through { inset: auto 0 0; height: 5px; background: rgb(255 255 255 / .2); }
+  .through i { display: block; height: 100%; background: var(--sub); transform-origin: 0; transform: scaleX(var(--part, 0)); transition: transform .45s var(--ease); }
+  .screen.blank .said, .screen.blank .deck, .screen.blank .through, .screen.blank .from { display: none; }
+  .about .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .about .links button { padding: 14px 22px; font-size: 16px; border-radius: 99px; }
+
+  .set > * { display: flex; justify-content: space-between; align-items: center; gap: 20px; min-height: 68px; border-bottom: 1px solid var(--line); }
+  .set > * > :first-child { font-weight: 600; font-size: 16px; min-width: 0; }
   .set > * > :last-child { flex: none; }
-  .preview { position: sticky; top: 24px; }
-  .preview .screen { position: relative; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; }
-  #preview-card { position: absolute; top: 12px; right: 12px; }
-  .preview .screen .line { position: absolute; inset: auto 0 16px; text-align: center; font-size: 15px; }
-  .preview p.dim { margin-top: 12px; font-size: 14px; }
-  .fine { margin-top: 34px; color: var(--dim); font-size: 14px; display: grid; gap: 8px; max-width: 70ch; }
+  .set .choice label { padding: 7px 14px; }
+  .fine { margin-top: 22px; color: var(--dim); display: grid; gap: 6px; }
+  .preview-line { inset: auto 20px 34px; text-align: center; font-size: clamp(17px, 1.6vw, 24px); line-height: 1.6; }
+  #settings .screen::after { background: none; }
+  #preview-card { left: calc(20px + (100% - 40px) * var(--x)); top: calc(20px + (100% - 40px) * var(--y)); transform: translate(calc(-100% * var(--x)), calc(-100% * var(--y))); transition: left .5s var(--ease), top .5s var(--ease), transform .5s var(--ease); }
 
-  #toast { position: fixed; left: 50%; bottom: 26px; translate: -50% 0; z-index: 5; background: var(--ink); color: var(--night); font-weight: 500; padding: 12px 18px; border-radius: 11px; display: flex; gap: 18px; box-shadow: 0 8px 30px rgb(0 0 0 / .5); }
-  #toast button { background: none; padding: 0; text-decoration: underline; text-underline-offset: 3px; }
-  @media (max-width: 1060px) { #settings { grid-template-columns: 1fr; } .preview { position: static; order: -1; max-width: 460px; } }
-  @media (max-width: 460px) { .set > * { flex-wrap: wrap; } }
-  @media (max-width: 760px) {
-    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-    aside { position: static; height: auto; gap: 14px; padding: 16px; }
-    nav { grid-template-columns: repeat(3, 1fr); } nav a { justify-content: center; gap: 7px; padding: 9px 6px; }
-    .level { display: none; } .banner { height: 140px; } .banner h1 { font-size: 34px; }
-    #list { grid-template-columns: 1fr; }
+  #toast { position: fixed; left: max(clamp(18px, 3vw, 44px), 50vw - 736px); bottom: 24px; z-index: 9; background: var(--ink); color: var(--night); font-weight: 600; font-size: 16px; padding: 14px 22px; border-radius: 99px; display: flex; gap: 18px; box-shadow: 0 10px 40px rgb(0 0 0 / .55); white-space: nowrap; }
+  #toast button { background: none; padding: 0; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+  @media (max-width: 860px) {
+    .bar { flex-wrap: wrap; height: auto; padding-top: 12px; padding-bottom: 12px; } .level span { display: none; }
+    nav a { padding: 8px 13px; font-size: 15px; }
+    main > section { grid-template-columns: minmax(0, 1fr); }
+    .screen { position: relative; top: 0; order: -1; height: 430px; min-height: 0; } .tools { position: static; }
+    .about { left: 20px; right: 20px; } .from { left: 20px; right: 20px; } .deck { left: 14px; right: 14px; } .said { bottom: 88px; }
+    .act { padding: 0 14px 0 11px; font-size: 15px; } .deck .count { display: none; } .deck .act.yes { margin-left: auto; } #remove { width: 46px; padding: 0; justify-content: center; font-size: 0; gap: 0; }
+    .set > * { flex-wrap: wrap; padding: 14px 0; } .quick { opacity: 1; scale: 1; }
   }
 </style>
 <body>
-<aside>
+<header class="bar">
   <span class="logo"><img src="icons/128.png" alt="">Minute</span>
   <nav aria-label="Pages"><a href="#saved">Saved <span id="n-saved"></span></a><a href="#known">Known <span id="n-known"></span></a><a href="#settings">Settings</a></nav>
-  <div class="level"><span class="dim">You know about</span><b id="level"></b><span id="level-name" class="dim"></span><div id="gauge" class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><button id="check">Check again</button></div>
-</aside>
-<div>
-  <div class="banner"><canvas id="scene" class="scene" aria-hidden="true"></canvas><div><h1 id="title"></h1><p id="intro"></p></div></div>
-  <main>
-    <section id="words">
-      <div class="tools">
-        <input id="filter" type="search" placeholder="Search words, meanings or shows" aria-label="Search words, meanings or shows">
-        <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="az">A to Z</option><option value="hard">Rarest first</option></select>
-        <button id="export">Export CSV</button>
+  <button id="check" class="level"><span id="level"></span><i id="gauge" class="gauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></i></button>
+</header>
+<main>
+  <section id="words">
+    <div>
+      <div class="head"><h1 id="title"></h1><p id="intro"></p></div>
+      <div class="tools" id="tools">
+        <input id="filter" type="search" placeholder="Search" aria-label="Search words, meanings or shows">
+        <select id="sort" aria-label="Order"><option value="new">Newest first</option><option value="show">By show</option><option value="az">A to Z</option><option value="hard">Rarest first</option></select>
+        <button id="export" title="Download these words as a spreadsheet file">Export</button>
       </div>
       <ul id="list"></ul>
-      <div id="empty" class="empty" hidden></div>
-    </section>
-    <section id="settings" hidden>
+    </div>
+    <div class="screen" id="screen" aria-live="polite">
+      <canvas id="scene-a" class="scene" aria-hidden="true"></canvas><canvas id="scene-b" class="scene" aria-hidden="true" style="opacity: 0"></canvas>
+      <div class="from" id="from"></div>
+      <div class="about"><h2 id="word"></h2><p id="pos" class="pos"></p><p id="def" class="def"></p><div id="links" class="links"></div></div>
+      <div class="said" id="said"></div>
+      <div class="deck"><button id="back" class="round" aria-label="Previous word" title="Previous word (up arrow key)"></button><button id="forward" class="round" aria-label="Next word" title="Next word (down arrow key)"></button><span id="count" class="count"></span><button id="move" class="act yes"></button><button id="remove" class="act"></button></div>
+      <div class="through" aria-hidden="true"><i id="through"></i></div>
+    </div>
+  </section>
+  <section id="settings" hidden>
+    <div>
+      <div class="head"><h1>Settings</h1><p>Changes show on the right and in your videos at once.</p></div>
       <div class="set">
         <div><span id="l-amount">Words to explain</span><div class="choice" role="radiogroup" aria-labelledby="l-amount"><label><input type="radio" name="amount" value="fewer">Fewer</label><label><input type="radio" name="amount" value="balanced">Balanced</label><label><input type="radio" name="amount" value="more">More</label></div></div>
-        <div><span id="l-max">Most words on screen at once</span><div class="choice" role="radiogroup" aria-labelledby="l-max"><label><input type="radio" name="maxCards" value="1">1</label><label><input type="radio" name="maxCards" value="2">2</label><label><input type="radio" name="maxCards" value="3">3</label></div></div>
-        <div><span id="l-sec">Keep each word on screen for</span><div class="choice" role="radiogroup" aria-labelledby="l-sec"><label><input type="radio" name="seconds" value="4">4 s</label><label><input type="radio" name="seconds" value="7">7 s</label><label><input type="radio" name="seconds" value="12">12 s</label></div></div>
+        <div><span id="l-max">Most words at once</span><div class="choice" role="radiogroup" aria-labelledby="l-max"><label><input type="radio" name="maxCards" value="1">1</label><label><input type="radio" name="maxCards" value="2">2</label><label><input type="radio" name="maxCards" value="3">3</label></div></div>
+        <div><span id="l-sec">Keep each word for</span><div class="choice" role="radiogroup" aria-labelledby="l-sec"><label><input type="radio" name="seconds" value="4">4 s</label><label><input type="radio" name="seconds" value="7">7 s</label><label><input type="radio" name="seconds" value="12">12 s</label></div></div>
         <div><span id="l-scale">Card size</span><div class="choice" role="radiogroup" aria-labelledby="l-scale"><label><input type="radio" name="scale" value="0.85">Small</label><label><input type="radio" name="scale" value="1">Medium</label><label><input type="radio" name="scale" value="1.25">Large</label></div></div>
         <div><span id="l-shade">Card background</span><div class="choice" role="radiogroup" aria-labelledby="l-shade"><label><input type="radio" name="shade" value="light">Clearer</label><label><input type="radio" name="shade" value="medium">Medium</label><label><input type="radio" name="shade" value="dark">Darker</label></div></div>
-        <div><span>Card position</span><button id="corner">Move back to the top right</button></div>
+        <div><span>Card position</span><button id="corner">Move to the top right</button></div>
         <label><span>Work on all other video sites too</span><input id="sites" class="switch" type="checkbox"></label>
       </div>
-      <div class="preview"><div class="screen"><canvas id="preview-scene" class="scene" aria-hidden="true"></canvas><div id="preview-card"></div><p class="line"><span class="subtitle">What a <mark>preposterous</mark>, <mark>audacious</mark>, <mark>futile</mark> plan.</span></p></div>
-        <p class="dim">Cards stay while the video is paused or the pointer is on them. Alt+S saves the newest word, Alt+K marks it as known.</p></div>
-      <div class="fine"><p>Your words and subtitles stay on this computer.</p><p>Some meanings come from <a href="data/WORDNET-LICENSE.txt">WordNet, © Princeton University</a>.</p></div>
-    </section>
-  </main>
-</div>
+      <div class="fine"><p><a href="welcome.html?guide">See the card's shortcut keys</a></p><p>Your words and subtitles stay on this computer. Some meanings come from <a href="data/WORDNET-LICENSE.txt">WordNet, © Princeton University</a>.</p></div>
+    </div>
+    <div class="screen"><canvas id="preview-scene" class="scene" aria-hidden="true"></canvas><div id="preview-card"></div><div class="preview-line"><span class="subtitle">What a <mark>preposterous</mark>, <mark>audacious</mark>, <mark>futile</mark> plan.</span></div></div>
+  </section>
+</main>
 <div id="toast" role="status" hidden></div>
 <script src="library.js"></script>
 </body>
