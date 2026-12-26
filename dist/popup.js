@@ -1,5 +1,36 @@
 "use strict";
 (() => {
+  // src/shared/report.ts
+  var PAGE = "https://github.com/OREWA-PRANESH/MeanIt/issues/new";
+  var LONGEST = 6e3;
+  var LINE = 200;
+  var MOST = 3500;
+  var flat = (text) => {
+    const letters = [...text.replace(/`/g, "'").replace(/\s+/g, " ").trim()].slice(0, LINE);
+    while (new URLSearchParams([["", letters.join("")]]).toString().length * 5 / 3 > MOST) letters.pop();
+    return letters.join("");
+  };
+  function reportPage(reports, version) {
+    const page = (some) => {
+      const names = some.map((r) => r.word), more = names.length - 3;
+      const title = `Wrong meaning${names.length > 1 ? "s" : ""}: ${names.slice(0, 3).join(", ")}${more > 0 ? ` and ${more} more` : ""}`;
+      const blocks = some.map((r) => `Word:      ${flat(r.word)} (${flat(r.pos)})
+Shown:     ${flat(r.def)}
+Line:      ${flat(r.line)}
+Should be: `);
+      return `${PAGE}?${new URLSearchParams({ title, body: `If you know the right meaning, write it after "Should be". You can also leave it empty.
+
+\`\`\`
+${blocks.join("\n\n")}
+\`\`\`
+
+MeanIt ${version}` })}`;
+    };
+    let count = 1;
+    while (count < reports.length && encodeURIComponent(page(reports.slice(0, count + 1))).length <= LONGEST) count++;
+    return { url: page(reports.slice(0, count)), count };
+  }
+
   // src/shared/types.ts
   var DEFAULTS = {
     enabled: true,
@@ -168,6 +199,41 @@
     $("sites-row").hidden = builtIn;
     $("status").textContent = !enabled ? "MeanIt is off. No words will be explained." : last && Date.now() - last < 6e4 ? "Reading the subtitles on this page." : builtIn || $("sites").checked ? `No subtitles seen in this tab yet. Turn on English subtitles in the player${/crunchyroll\.com\/(.+\/)?watch\//.test(url) ? ", or reload the page if it was open before you added MeanIt" : ""}.` : "MeanIt is not on for this site yet. Turn this on to use it on every video site.";
   }
+  async function showReports() {
+    const all = Object.entries(await chrome.storage.local.get(null)).filter(([k]) => k.startsWith("r:"));
+    const fresh = all.filter(([, r]) => !r.opened).sort((a, b) => a[1].at - b[1].at), list = fresh.length ? fresh : all, keys = list.map(([k]) => k);
+    const forget = async () => {
+      await chrome.storage.local.remove(keys);
+      await showReports();
+    };
+    const mark = (some, opened) => chrome.storage.local.set(Object.fromEntries(some.map(([k, r]) => [k, { ...r, opened }])));
+    const say = (text, note, yes, no) => {
+      $("reports-text").textContent = text;
+      $("reports-note").textContent = note;
+      $("reports-yes").textContent = yes;
+      $("reports-no").textContent = no;
+    };
+    $("reports").hidden = !list.length;
+    if (!list.length) return;
+    const many = list.length > 1;
+    if (fresh.length) {
+      say(`${list.length} wrong meaning${many ? "s" : ""} to report`, "You can check it on GitHub before you post it. Needs a free GitHub account.", "Report on GitHub", many ? "Delete them" : "Delete it");
+      $("reports-yes").onclick = async () => {
+        const { url, count } = reportPage(list.map(([, r]) => r), chrome.runtime.getManifest().version);
+        await mark(list.slice(0, count), true);
+        await showReports();
+        void chrome.tabs.create({ url });
+      };
+      $("reports-no").onclick = forget;
+    } else {
+      say(`Did you post your report${many ? "s" : ""}?`, "MeanIt cannot see this, so it keeps them until you answer.", "Yes, posted", "No, not yet");
+      $("reports-yes").onclick = forget;
+      $("reports-no").onclick = async () => {
+        await mark(list, false);
+        await showReports();
+      };
+    }
+  }
   async function main() {
     drawScene($("scene"), 0.94);
     const settings = await getSettings();
@@ -188,6 +254,7 @@
     $("check").textContent = settings.levelChecked ? `Level: ${roundLevel(settings.level)} words` : "Check my level";
     $("check").onclick = () => open("welcome.html");
     $("guide").onclick = () => open("welcome.html?guide");
+    await showReports();
     await showStatus(settings.enabled);
     $("search").onsubmit = async (e) => {
       e.preventDefault();

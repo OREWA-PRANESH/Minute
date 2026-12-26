@@ -48,6 +48,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 | **V** or the tick | You know it. Stops explaining that word |
 | **Z** or the arrow | Undo. Takes back your last save or tick |
 | **X** | Not sure, or not now. Closes the card and saves nothing. The word can come back later. Doing nothing works too |
+| The small flag | The meaning is wrong for this line. MeanIt keeps the report until you send it from the toolbar icon, which opens it on GitHub for you to check and post. Click the flag again to take it back |
 | Drag the card | Moves it anywhere over the video |
 | Pause, or point at the card | The card stays until you are done reading |
 | Point at a button | Shows its name |
@@ -69,7 +70,7 @@ Keep the folder where it is, because Chrome loads the extension from there. To u
 
 ## What it can't do
 
-- Always pick the right meaning. It looks at the words around it, but a word with several meanings can show the wrong one.
+- Always pick the right meaning. It looks at the words around it, but a word with several meanings can show the wrong one. The flag on the card reports it.
 - Explain idioms and phrases. It works one word at a time.
 - Read subtitles that are part of the picture. Crunchyroll is the exception: MeanIt reads the matching subtitle file instead.
 
@@ -81,7 +82,7 @@ You need [Node.js](https://nodejs.org) 24 or newer.
 npm install
 npm run build         # rebuild dist/, then press the reload arrow in chrome://extensions
 npm run typecheck
-npm test              # word engine, level check and subtitle files
+npm test              # word engine, level check, reports and subtitle files
 npm run test:browser  # the extension in a real browser (first: npx playwright install chromium)
 npm run data          # rebuild the dictionary, after changing data-src/ or scripts/build-data.mjs
 npm run site          # open the landing page at http://127.0.0.1:4173
@@ -99,7 +100,7 @@ The browser tests run on Windows. On other systems, set `CHROMIUM` and `FFMPEG` 
 - `motion`: the 22-second ad, drawn frame by frame from code. `finish.sh` says how to make it. It is left out of the download above
 - `data-src/meanings.txt`: the meanings written for MeanIt (about 3,560 words), shown before the dictionary's own
 
-**The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
+**The easiest way to help is a better meaning.** Flag a wrong one on the card and send it. Or add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
 
 ## Licence and credits
 

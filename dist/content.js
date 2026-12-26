@@ -53,6 +53,13 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
 /* The practice card in the guide points at the button to press. */
 [data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: hint 1.4s infinite; }
 .def { margin: .3em .35em 0 0; font-size: .97em; line-height: 1.42; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.card:has(.report) .def { margin-right: 1.7em; }
+.report { position: absolute; right: .5em; bottom: .5em; width: 1.7em; height: 1.7em; background: none; opacity: .5; }
+.report svg { width: .95em; height: .95em; }
+.card:hover .report, .report:focus-visible, .report[aria-pressed=true] { opacity: 1; }
+.report[aria-pressed=true]:not(:hover) { color: #ffd84a; }
+.report[aria-pressed=true] svg { fill: currentColor; }
+.keys .report { display: none; }
 .done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .97em; margin-bottom: -.2em; }
 @keyframes arrive { from { opacity: 0; transform: translateY(-.6em) scale(.96); } }
 @keyframes pop { from { transform: scale(.4); } }
@@ -73,6 +80,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     forward: "M9.5 5.5 16 12l-6.5 6.5",
     remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
     close: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+    report: "M6.5 20.5V4.5M6.5 5h11l-2.6 4 2.6 4h-11",
     move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
   };
   var KEYS = { save: "B", know: "V", undo: "Z", close: "X" };
@@ -114,6 +122,12 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     top.append(make("span", card.word.length > 14 ? "word long" : "word", card.word), make("span", "pos", card.pos), marks);
     el.replaceChildren(top, make("p", "def", card.def));
     return { save, other };
+  }
+  function addFlag(el, reported) {
+    const flag = iconButton("report", reported ? "Reported. Send it from the MeanIt menu" : "Wrong meaning?");
+    flag.setAttribute("aria-pressed", String(reported));
+    el.append(flag);
+    return flag;
   }
   function fillKnown(el, word) {
     el.className = "card";
@@ -185,7 +199,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
           same.left = seconds2 * 1e3;
           continue;
         }
-        const item = { card, line, el: document.createElement("div"), left: seconds2 * 1e3, done: false, was: card.saved, changed: 0 };
+        const item = { card, line, el: document.createElement("div"), left: seconds2 * 1e3, done: false, was: card.saved, changed: 0, reported: false };
         this.render(item);
         this.items.unshift(item);
         this.stack.prepend(item.el);
@@ -203,6 +217,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
         if (line === i.line || !line.startsWith(i.line)) continue;
         i.line = line;
         if (i.changed) this.events.longer?.(i.card.word, line);
+        if (i.reported) this.events.report?.(i.card, line, true);
       }
     }
     /** Presses a button by its key, or closes all the cards. False when there is nothing on screen to press. */
@@ -253,6 +268,7 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
         save.addEventListener("click", () => this.change(item, !card.saved));
         if (changed) undo = other;
         else other.addEventListener("click", () => this.change(item, card.saved, true));
+        if (this.events.report) addFlag(el, item.reported).addEventListener("click", () => this.report(item));
       }
       undo?.addEventListener("click", () => this.change(item, item.done ? card.saved : was));
     }
@@ -266,6 +282,13 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       this.render(item);
       this.showKeys();
       this.place();
+    }
+    report(item) {
+      item.reported = !item.reported;
+      item.left = Math.max(item.left, TIME_TO_UNDO);
+      this.events.report?.(item.card, item.line, item.reported);
+      this.render(item);
+      this.showKeys();
     }
     remove(item, now = false) {
       const at = this.items.indexOf(item);
@@ -564,6 +587,9 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
     }
   };
 
+  // src/shared/report.ts
+  var reportKey = (word, def) => `r:${word}|${def}`;
+
   // src/shared/types.ts
   var DEFAULTS = {
     enabled: true,
@@ -615,6 +641,12 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
       },
       longer(word, line) {
         marks = marks.then(() => send({ type: "longer", word, line }));
+      },
+      report({ word, pos, def }, line, on) {
+        const key = reportKey(word, def), report = { word, pos, def, line, at: Date.now() };
+        marks = marks.then(() => on ? chrome.storage.local.set({ [key]: report }) : chrome.storage.local.remove(key)).catch(() => {
+          if (!chrome.runtime?.id) stop();
+        });
       },
       async moved(x, y) {
         const { settings: s } = await chrome.storage.local.get("settings");

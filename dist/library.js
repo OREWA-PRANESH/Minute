@@ -23,6 +23,7 @@
     forward: "M9.5 5.5 16 12l-6.5 6.5",
     remove: "M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8",
     close: "M6.5 6.5l11 11M17.5 6.5l-11 11",
+    report: "M6.5 20.5V4.5M6.5 5h11l-2.6 4 2.6 4h-11",
     move: "M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6"
   };
   var KEYS = { save: "B", know: "V", undo: "Z", close: "X" };
@@ -120,6 +121,13 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
 /* The practice card in the guide points at the button to press. */
 [data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: hint 1.4s infinite; }
 .def { margin: .3em .35em 0 0; font-size: .97em; line-height: 1.42; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.card:has(.report) .def { margin-right: 1.7em; }
+.report { position: absolute; right: .5em; bottom: .5em; width: 1.7em; height: 1.7em; background: none; opacity: .5; }
+.report svg { width: .95em; height: .95em; }
+.card:hover .report, .report:focus-visible, .report[aria-pressed=true] { opacity: 1; }
+.report[aria-pressed=true]:not(:hover) { color: #ffd84a; }
+.report[aria-pressed=true] svg { fill: currentColor; }
+.keys .report { display: none; }
 .done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .97em; margin-bottom: -.2em; }
 @keyframes arrive { from { opacity: 0; transform: translateY(-.6em) scale(.96); } }
 @keyframes pop { from { transform: scale(.4); } }
