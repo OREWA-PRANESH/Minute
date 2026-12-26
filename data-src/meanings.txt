@@ -198,7 +198,7 @@ astute a quick to understand a situation and use it well
 asylum n protection given to a person who escaped danger in another country, or an old word for a mental hospital
 athletic a strong, fit and good at sports
 atmosphere n the feeling a place gives you, or the air around the earth
-atom n the smallest part of any substance
+atom n one of the tiny pieces that everything is made of
 atomic a using the huge energy inside atoms, as in a nuclear bomb
 atone v to do something good to make up for something bad you did
 atrocious a extremely bad or cruel
@@ -463,7 +463,7 @@ caliber n the width of a bullet, or the quality of a person's ability
 callous a cruel and not caring about other people's feelings
 camel n a large desert animal with one or two humps on its back
 cameraman n a man who works a film or TV camera
-canal n a long narrow waterway made by people for boats
+canal n a long narrow river made by people for boats
 canary n a small yellow bird that sings
 candid a honest and direct, even when the truth is uncomfortable
 candor n the quality of being honest and direct
@@ -640,7 +640,7 @@ composition n a piece of music or writing, or the parts that make up something
 composure n the ability to stay calm
 compound n an area of buildings with a wall or fence around it
 comprehend v to understand something fully
-compression n the act of pressing something into a smaller space, or pushing on the chest to restart the heart
+compression n the act of pressing something into a smaller space, or pushing on the chest to start the heart again
 conceal v to hide something or keep it secret
 conceive v to think of an idea, or to become pregnant
 concentration n the act of thinking hard about one thing
@@ -1345,6 +1345,7 @@ flap v to move up and down or from side to side, like a bird's wings
 flap n a flat piece that covers an opening
 flare v to burn suddenly with a bright light, or to become angry
 flashlight n a small electric light you hold in your hand
+flatten v to make something flat, or to beat someone completely
 flattering a making someone look or feel attractive or important
 flavor n the taste of a food or drink
 flavor v to give a taste to food or drink
@@ -1627,7 +1628,7 @@ hereby r by saying or signing this, in formal language
 heresy n a belief that goes against the official religion
 heritage n the traditions, buildings and history passed down from the past
 heroic a very brave
-herring n a small sea fish; a "red herring" is something that misleads you
+herring n a small sea fish; a "red herring" is something that points you the wrong way
 hesitate v to pause before doing something because you are unsure
 hideous a extremely ugly or unpleasant
 highlight n the best or most exciting part of something
@@ -2024,7 +2025,7 @@ linen n cloth made from a plant, or things like sheets and tablecloths
 lineup n a row of people shown to a witness, or a list of performers or players
 linger v to stay somewhere longer than you need to
 lingerie n women's attractive underwear
-liter n a unit for liquids, a little more than two pints
+liter n a unit for liquids, about four cups
 literary a connected with books and writing
 literature n books, plays and poems that are thought to be good
 lively a full of life and energy
@@ -2062,7 +2063,7 @@ lump n a small piece with no clear shape, or a hard swelling in the body
 lump v to put different things together as if they were the same
 lunacy n very foolish or crazy behaviour
 lunatic n a person who behaves in a crazy or dangerous way
-luncheon n a formal midday meal
+luncheon n a formal lunch
 lure v to attract someone into a trap or danger
 lurk v to wait somewhere secretly, often to do something bad
 lust n a very strong sexual desire, or a strong desire for something like power
@@ -2085,6 +2086,7 @@ malfunction v to stop working properly
 malice n the wish to harm someone on purpose
 malicious a meant to hurt or upset someone
 mambo n a lively dance from Cuba
+mandarin n the main language of China, or a small sweet orange
 mandatory a required by a rule or law
 maneuver n a skilful or planned movement
 manhood n the state of being a man, or the qualities a man should have
@@ -2172,7 +2174,7 @@ mil n an informal word for a million, or one thousandth of an inch
 mild a not strong or severe
 millennium n a period of one thousand years
 milligram n a very small unit of weight, one thousandth of a gram
-milord x an old way of speaking to a nobleman
+milord x an old way of speaking to a lord
 mineral n a natural substance found in the ground or in water, such as salt or iron
 mingle v to move around and talk to people at a party
 mini a very small
@@ -2203,7 +2205,7 @@ mold n green or black stuff that grows on old food, or a shape you pour liquid i
 mold v to make something soft into a shape
 mole n a spy working secretly inside an organisation, or a small dark spot on the skin
 molecular a connected with the smallest units of a substance
-molecule n the smallest unit of a substance, made of atoms
+molecule n a tiny piece of a substance, made of two or more atoms
 molest v to touch someone sexually when they do not want it
 monarch n a king or queen
 monastery n a place where monks live and pray
@@ -3444,6 +3446,7 @@ suture n a stitch used by a doctor to close a wound
 suture v to close a wound with stitches
 swab n a small piece of soft material used to clean a wound or take a test
 swab v to clean something or take a test with a small piece of soft material
+swag n free things given to guests or fans, or a very confident style
 swamp n an area of very wet, soft land
 swap v to give one thing and get another in return
 swap n an exchange of one thing for another
@@ -3584,15 +3587,15 @@ tile v to cover a floor, wall or roof with flat square pieces
 tilt v to lean to one side
 tilt n a position in which one side is higher
 timber n wood used for building
-tingle v to have a slight prickly feeling on the skin
-tingle n a slight prickly feeling on the skin
+tingle v to have a slight feeling like small needles on the skin
+tingle n a slight feeling like small needles on the skin
 tinkle v to make a light ringing sound, or a child's word for passing urine
 tinkle n a light ringing sound
 titty n a rude word for a woman's breast
 toad n an animal like a frog, with dry rough skin
 tobacco n a plant whose dried leaves are smoked in cigarettes and cigars
 toenail n the hard part at the end of a toe
-tofu n a soft white food made from soya beans
+tofu n a soft white food made from beans
 token n a small round piece used like a coin, or a small sign of a feeling
 tolerance n the ability to accept things or people that are different, or to take a drug without effect
 tolerate v to accept something you do not like without complaining
@@ -3787,6 +3790,7 @@ vendetta n a long fight in which someone tries to get revenge
 vengeance n punishing someone because they hurt you or your family
 venomous a producing poison, or full of hate
 vent v to express strong anger or other feelings
+vent n an opening that lets air, smoke or gas pass through
 venture n a new activity or business that involves risk
 verbal a spoken, or connected with words
 verdict n the decision a jury makes in court about whether someone is guilty
@@ -3828,6 +3832,7 @@ vintage n the year in which a wine was made
 violate v to break a law, promise or rule, or to treat something without respect
 violation n an action that breaks a rule, law or agreement
 violin n a small wooden instrument with four strings, held under the chin
+viral a spreading very quickly on the internet, or caused by a virus
 virginity n the state of never having had sex
 virtual a made by a computer and not physically real, or almost the same as
 virtually r almost completely
@@ -3912,8 +3917,8 @@ whilst x during the time that; while
 whim n a sudden wish to do something without a good reason
 whimper v to make small, weak crying sounds
 whine v to complain in an annoying, sad voice
-whir v to make a low continuous sound, like a machine or wings
-whir n a low continuous sound, like a machine or wings make
+whir v to make a low steady sound, like a machine or wings
+whir n a low steady sound, like a machine or wings make
 whisky n a strong brown alcoholic drink
 whither x to what place (old-fashioned)
 whiz n a person who is extremely good at something
