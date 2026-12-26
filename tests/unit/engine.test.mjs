@@ -65,6 +65,24 @@ test('gives film and TV meanings first', async () => {
   assert.equal((await of('scroll')).def, 'A roll of paper with writing on it.');
   assert.equal((await of('tobacco')).def, 'A plant whose dried leaves are smoked in cigarettes and cigars.');
 });
+test('gives the everyday meaning, not a rare or old one', async () => {
+  const card = async (line, word) => (await engine.analyse(line, viewer(3000), newTabState())).find((c) => c.word === word)?.def;
+  assert.equal(await card('The video went viral overnight.', 'viral'), 'Spreading very quickly on the internet, or caused by a virus.');
+  assert.equal(await card('she speaks fluent mandarin and a little french', 'mandarin'), 'The main language of China, or a small sweet orange.');
+  assert.equal(await card('We were married in a cathedral.', 'cathedral'), 'A very large and important church.');
+  assert.equal(await card('He came crawling out of the vent.', 'vent'), 'An opening that lets air, smoke or gas pass through.');
+  assert.equal(await card('The truck will flatten you.', 'flatten'), 'To make something flat, or to beat someone completely.');
+});
+test('shows the meaning written for MeanIt before the dictionary one', () => {
+  const shards = Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map((l) => [l, read(l)])), seen = new Set(), wrong = [];
+  for (const line of fs.readFileSync(new URL('../../data-src/meanings.txt', import.meta.url), 'utf8').split(/\r?\n/)) {
+    const [, word, , text] = /^([a-z-]+) ([nvarx]) (.+)$/.exec(line) ?? [];
+    if (!word || seen.has(word)) continue;
+    seen.add(word);
+    if (shards[word[0]][word]?.[1][0][1].replace(/[.!?]$/, '').toLowerCase() !== text.replace(/, \(/g, ' (').replace(/[.!?]$/, '').toLowerCase()) wrong.push(word);
+  }
+  assert.deepEqual(wrong, []);
+});
 test('knows words WordNet leaves out', async () => {
   assert.deepEqual(await words('Be quiet, lest they hear us.'), ['lest']);
 });
