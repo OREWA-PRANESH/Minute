@@ -1,8 +1,11 @@
 # word, part of speech (n noun, v verb, a adjective, r adverb, x other), meaning in one plain sentence.
 # These are shown before the dictionary's own meanings. Add or change lines, then run: npm run data && npm run build
 abandon v to leave someone or something and never come back
+abdomen n the part of the body that holds the stomach
+abdominal a connected with the stomach area
 abduct v to take someone away by force
 abduction n the crime of taking someone away by force
+abide v to obey a rule ("abide by"), or accept something you do not like
 abolish v to officially end a law or system
 abomination n something so terrible that it causes disgust
 abroad r in or to a foreign country
@@ -13,11 +16,13 @@ absorb v to take in liquid, heat or information
 absurd a so silly or unreasonable that it is hard to believe
 academic a connected with schools, colleges and studying
 academic n a person who teaches or studies at a university
+accelerate v to go faster
 accessory n something extra like a bag or belt, or a person who helps a criminal
 accidentally r by mistake, without planning to
 accompany v to go somewhere with someone
 accomplice n a person who helps someone commit a crime
 accomplish v to succeed in doing something difficult
+accomplishment n something good that you managed to do
 accurate a correct in every detail
 accusation n a statement saying that someone did something wrong
 accustomed a used to something because you have done it often
@@ -40,17 +45,22 @@ adept a very skilled at something
 adjourn v to stop a meeting or court case for a time
 adjust v to change something slightly so that it works or fits better
 adjustment n a small change made to improve something
+administer v to give medicine to someone, or manage an organization
 admirer n a person who likes or loves someone, often from a distance
 admission n the act of saying that something bad is true, or the price to go in
 adopt v to legally take someone else's child as your own, or to start using an idea
 adoption n the act of legally becoming the parent of another person's child
 adorable a very cute and easy to love
 adore v to love someone or something very much
+adrenaline n a chemical your body makes when you are excited or afraid
 adversary n an enemy or opponent
 advisor n a person who gives advice as a job
+advocate n a person who publicly supports an idea or speaks for others
+advocate v to publicly support an idea
 affection n a gentle feeling of love or liking
 affidavit n a written statement that you swear is true, used in court
 agenda n a list of things to discuss, or a secret aim
+agitate v to make someone worried or upset, or shake a liquid
 agitated a nervous, upset and unable to stay calm
 agony n extreme pain or suffering
 ailing a ill or in a bad condition
@@ -66,6 +76,7 @@ alibi n proof that someone was elsewhere when a crime happened
 alike a very similar to each other
 allege v to say someone did something wrong without yet proving it
 alleged a said to be true, but not yet proved
+allegiance n loyalty to a country, leader or group
 allergy n a bad reaction of the body to a food, animal or plant
 alligator n a large dangerous animal with a long mouth that lives in rivers
 alluring a attractive in an exciting and mysterious way
@@ -94,6 +105,7 @@ amuse v to make someone laugh or keep them pleasantly busy
 amusement n the feeling when something is funny, or something you do for fun
 analyst n a person whose job is to study information and explain it
 analyze v to study something carefully to understand it
+anatomy n the study of how a body is built
 ancestor n a member of your family who lived long ago
 anchor n a heavy metal object dropped to stop a ship from moving
 anguish n extreme suffering of the mind or body
@@ -101,6 +113,7 @@ animosity n a strong feeling of dislike and anger toward someone
 annoy v to make someone a little angry
 annual a happening once every year
 anonymous a not giving or showing a name
+antenna n a metal pole or wire that receives radio or TV signals
 antibiotic n a medicine that kills bacteria
 anticipate v to expect something and prepare for it
 antidote n something that stops the effects of a poison
@@ -108,6 +121,7 @@ antique n an old object that is valuable
 anxiety n a strong feeling of worry or nervousness
 anyplace r in or to any location
 apiece r for or to each one
+appal v to shock someone very much because something is so bad
 appalling a shockingly bad
 apparent a easy to see or understand, or seeming to be true
 appease v to give someone what they want so they stop being angry
@@ -120,6 +134,7 @@ apprehend v to catch and arrest someone
 approval n permission, or the feeling that something is good
 arch n a curved top on a door or bridge, or the curved part under your foot
 arch v to bend into a curved shape
+architecture n the art and work of designing buildings
 arduous a very difficult and tiring
 arena n a large building with seats around it for sports or shows
 arise v to begin to happen or appear
@@ -140,6 +155,7 @@ assassinate v to murder an important person
 assassination n the murder of an important person
 assemble v to put the parts of something together, or come together as a group
 assembly n a meeting of a large group, or the act of putting parts together
+assessment n a careful judgement about someone or something
 asset n a useful person or thing, or something valuable that you own
 assets n the things of value that a person or company owns
 assign v to give someone a job or duty
@@ -157,12 +173,14 @@ atomic a using the huge energy inside atoms, as in a nuclear bomb
 atone v to do something good to make up for something bad you did
 atrocious a extremely bad or cruel
 atrocity n an extremely cruel and violent act
+attach v to join one thing to another
 attendant n a person whose job is to help people in a public place
 audacious a brave and willing to take shocking risks
 audacity n the courage or rudeness to do something shocking
 audio n recorded sound
 aura n a feeling or energy that seems to surround someone
 authentic a real, not a copy
+authorization n official permission
 authorize v to give official permission for something
 automatic a working by itself, without a person controlling it
 automatically r without anyone having to do anything
@@ -185,12 +203,18 @@ bachelor n a man who has never been married
 backpack n a bag that you carry on your back
 backpack v to travel cheaply, carrying your things on your back
 backstage r behind the stage, where the audience cannot go
+backward a towards the place behind you, or slow to develop
+backward r towards the place behind you
+bacteria n tiny living things, some of which cause disease
 badass a tough and impressive (slang)
+badger v to ask someone again and again until they do what you want
+badger n a wild animal with a black and white face that lives underground
 baffle v to confuse someone completely
 bagel n a round bread with a hole in the middle
 baggage n the bags you take when you travel
 bail n money paid so someone can leave jail until their trial
 bait n food or a trick used to attract and catch someone
+bakery n a place where bread and cakes are made or sold
 bald a having no hair on the head
 ballroom n a very large room for formal dances
 bam x the sound of a sudden hard hit
@@ -201,6 +225,7 @@ bandage v to tie a strip of cloth around a wound
 bandit n a robber, especially one of a group that attacks travellers
 banish v to send someone away as punishment
 banquet n a large formal dinner for many people
+barbarian n a violent person with no manners; long ago, a person from a wild tribe
 barbaric a extremely cruel and uncivilised
 barber n a person who cuts men's hair
 bare a not covered by anything
@@ -218,10 +243,14 @@ batch n a number of things made or dealt with at one time
 bathe v to wash the body in water
 bathtub n a large container you fill with water to wash your body
 battalion n a large group of soldiers made of several companies
+battlefield n a place where armies fight
 beacon n a light or signal that guides ships, planes or people
+beads n small round pieces with holes, put on a string to wear
 bearable a possible to accept or deal with
 beckon v to signal with your hand for someone to come closer
 bedtime n the time when you usually go to sleep
+beeper n a small device that makes a sound when someone wants you to call
+beetle n an insect with a hard shiny back
 befriend v to become someone's friend
 beggar n a poor person who asks people for money
 beguile v to charm someone, often in order to trick them
@@ -229,53 +258,69 @@ behaviour n the way someone acts
 belittle v to make someone feel small or unimportant
 beneath x under something, or not good enough for someone
 benevolent a kind and wanting to help others
+berry n a small soft fruit
 berserk a wild and violent with anger
 besiege v to surround a place with an army, or to crowd around someone
 betray v to be disloyal to someone who trusts you
 betrayal n breaking the trust of someone who relied on you
 betwixt x between (old-fashioned)
+beverage n a drink
 bewildered a very confused
 bicker v to argue about small, unimportant things
 bicycle n a vehicle with two wheels that you move with your feet
+bikini n a swimming costume for women, in two small pieces
 bin n a container for rubbish or for storing things
 bind v to tie something tightly, or to make someone keep a promise
 biological a connected with living things, or related by blood
 biology n the study of living things
+biscuit n a small dry cake; in America, a kind of soft bread
 bitter a having a sharp taste, or angry about something unfair that happened
 bizarre a very strange and unusual
 blackjack n a card game where you try to get 21
 blackmail v to demand money from someone by threatening to reveal their secret
 blackout n a time when the electricity stops, or when you lose memory or pass out
 bladder n the part of the body that holds urine
+blare v to make a very loud, unpleasant noise
 blasphemy n words or actions that insult God or religion
 blatant a done openly without any shame
 blaze v to burn very brightly and strongly
 blaze n a large, strong fire
+bleach n a strong chemical used to clean things or make them white
+bleach v to make something white or lighter with a chemical
 bleak a without hope or comfort, or cold and empty
 bleep v to cover a rude word with a high sound
 bleep n a short high sound made by a machine
 blend v to mix things together well, or look the same as what is around you
 blend n a mixture of two or more things
+blindfold n a cloth tied over someone's eyes so that they cannot see
+blindfold v to cover someone's eyes with a cloth
 blink v to close and open your eyes quickly
+bliss n perfect happiness
 bloke n an ordinary man, in informal British English
 bloom v to produce flowers, or to become healthy and beautiful
 blossom v to grow into something beautiful, or produce flowers
 blossom n the flowers on a tree
 blouse n a shirt for women
+blueberry n a small round dark blue fruit
 blueprint n a detailed plan for making or building something
 bluff v to pretend to be stronger or more certain than you are
 blunder n a stupid or careless mistake
 blunt a not sharp, or saying what you think without being polite
+blur n something you cannot see or remember clearly
+blur v to make something hard to see clearly
 blush v to become red in the face because you feel shy or embarrassed
 blush n a red colour in the face, or make-up for the cheeks
 boast v to talk with too much pride about yourself
+boiler n a machine that heats water for a building
 bold a brave and not afraid to take risks
 bolt v to run away suddenly, or to lock a door with a metal bar
 booby n a silly person, or a rude word for a breast; a "booby trap" is a hidden bomb
 boogie v to dance to fast music, or go somewhere quickly
+bookie n a person who takes bets on races and games
 bookstore n a shop that sells books
 boost v to increase or improve something
 boost n something that gives help or makes you feel better
+booster n an extra dose of medicine, or something that gives more power
 booty n goods taken by thieves or soldiers, or a slang word for the bottom
 booze n alcoholic drink
 bosom n a woman's chest; a "bosom friend" is a very close friend
@@ -284,20 +329,29 @@ boundary n a line that marks the edge of something, or a limit on behaviour
 bounty n money offered for catching someone
 bouquet n a bunch of flowers given to someone
 bourbon n a type of American whiskey
+bowel n the long tube below the stomach where solid waste is made
+bozo n a stupid or silly person
 brag v to talk too proudly about what you have or did
 brat n a badly behaved, annoying child
 brazen a doing something bad openly and without shame
 breach n a break in a wall, a law or an agreement
 breakdown n a time when someone can no longer cope, or when a machine stops working
+breakthrough n an important discovery after a long time of trying
+breakup n the end of a romantic relationship
 breed v to keep animals so that they have babies, or to cause something bad to grow
 breeze n a light and gentle wind, or something very easy to do
 brew v to make beer, tea or coffee, or start to develop, like a storm
 brew n a drink such as beer, tea or coffee
 bribe n money given to someone so that they will do something dishonest
 bridesmaid n a girl or woman who helps the bride at a wedding
+briefly r for a short time, or in a few words
+brig n a prison on a ship
+brigade n a large group of soldiers, or a group formed to do a job
 brink n the point where something important or terrible is about to happen
 brisk a quick and full of energy
 brittle a hard but easily broken
+brochure n a thin book with pictures that advertises something
+bronze n a brown metal, or the medal for third place
 brood v to think for a long time about something that upsets you
 brooding a quietly unhappy and deep in thought
 broom n a brush on a long stick for cleaning the floor
@@ -307,8 +361,13 @@ bruise n a dark mark on the skin where someone has been hit
 brunch n a meal between breakfast and lunch
 brunette n a woman with dark brown hair
 brutal a extremely violent, cruel or harsh
+brute n a cruel, violent man
+brute a using only strength, not skill or thought ("brute force")
 buckle v to fasten a belt, or bend and fall under a weight
 buckle n the metal part that fastens a belt
+buff n a person who knows a lot about a subject
+buff a having big muscles
+buff v to make something shine by rubbing it
 buffet n a meal where people take their own food from a table
 buffet v to hit again and again with force, as strong wind does
 bugger n a rude British word for an annoying person, or for a person you pity
@@ -325,10 +384,14 @@ burglary n the crime of entering a building to steal
 burial n the act of putting a dead body in the ground
 burst v to break open suddenly because of pressure inside
 butler n the main male servant in a rich person's house
+buzzard n a large bird that eats dead animals
 buzzer n an electric thing that makes a low sound as a signal
+bygone a belonging to a time long ago
+bygone n something in the past; "let bygones be bygones" means forgive old quarrels
 bypass n an operation to send blood around a blocked part of the heart, or a road around a town
 bypass v to go around something, or avoid it
 bystander n a person who sees something happen but takes no part
+cabbage n a large round green vegetable with many leaves
 cadet n a young person who is training for the army, navy or police
 cafe n a small place that sells coffee and simple meals
 cafeteria n a place in a school or office where you choose your food and carry it
@@ -337,13 +400,18 @@ calf n a young cow, or the back part of your leg below the knee
 callous a cruel and not caring about other people's feelings
 camel n a large desert animal with one or two humps on its back
 canal n a long narrow waterway made by people for boats
+canary n a small yellow bird that sings
 candid a honest and direct, even when the truth is uncomfortable
 candor n the quality of being honest and direct
+canister n a metal container for gas or dry food
 canoe n a light narrow boat that you move with a paddle
 canoe v to travel in a light narrow boat
 canvas n strong cloth used for tents and for painting on
 canvas v to go around an area asking people questions or for votes
+capability n the ability or power to do something
 capacity n the amount something can hold, or the ability to do something
+cappuccino n coffee with hot milk and foam on top
+capsule n a small container of medicine you swallow, or the part of a spacecraft people sit in
 captivate v to hold someone's attention completely
 captive n a person kept as a prisoner
 carbon n the chemical that is in coal, diamonds and all living things
@@ -351,24 +419,34 @@ cardiac a connected with the heart
 careless a not taking enough care, and so making mistakes
 cargo n the goods carried by a ship, plane or truck
 carnage n the violent killing of a large number of people
+carton n a light box made of thick paper for food or drinks
 cartoon n a film or picture with drawn characters, often funny
 carve v to cut wood, stone or meat into a shape or slices
+cashier n the person who takes your money in a shop
+casket n a box in which a dead person is buried
 casual a relaxed and not formal or serious
 casualty n a person hurt or killed in a war or accident
 catalog n a book or list of things you can buy
 catalog v to make a full list of things
+catalogue n a book or list of things you can buy
+catalogue v to make a full list of things
 catastrophe n a sudden and terrible disaster
 category n a group of things that are alike in some way
 cater v to provide food for a party; "cater to" means give someone what they want
+caterer n a person or company that provides food for parties
 cathedral n a very large and important church
 caution n great care to avoid danger
+cautious a careful to avoid danger
 cavalry n soldiers who fight on horses, or in fast vehicles
 caviar n fish eggs eaten as an expensive food
 cavity n a hole in a tooth, or an empty space inside something
 cease v to stop happening or stop doing something
+cellphone n a phone that you carry with you
 cement n a grey powder that becomes hard like stone when mixed with water
 cement v to make something firm and strong
 cereal n a dry breakfast food eaten with cold milk
+certainty n the state of being completely sure
+certify v to say officially that something is true or correct
 chakra n a centre of spiritual energy in the body
 chalk n a soft white stick for writing on a blackboard
 chalk v to write with a soft white stick; "chalk up to" means say what caused something
@@ -383,24 +461,30 @@ chatter v to talk quickly about unimportant things, or make a noise with your te
 chatter n quick talk about unimportant things
 chauffeur n a person paid to drive someone's car
 chauffeur v to drive someone around in a car
+cheerful a happy and showing it
 cheeseburger n a round flat piece of meat with cheese in bread
 cheque n a signed paper that tells your bank to pay someone
 cherish v to love something and take good care of it
 childish a silly, in the way a young child is
 chilly a a little too cold
+chime n the sound of a bell
+chime v to ring like a bell; "chime in" means join a conversation
 chimney n a tall pipe that takes smoke out through the roof
 chimp n a clever African ape with dark hair
 choir n a group of people who sing together, often in church
 choke v to be unable to breathe because something is blocking your throat
+chord n two or more musical notes played together; "strike a chord" means make people feel something
 chore n a boring but necessary job, often in the house
 chorus n the part of a song that is repeated, or a large group of singers
 chow n an informal word for food
 chronic a lasting for a long time, like an illness
+chum n a friend, or bits of fish used to attract sharks
 chump n a stupid person who is easy to trick
 chunk n a thick piece of something
 chute n a slide that things drop down, or a parachute
 cinch n something very easy
 cinema n a place where you watch films, or films as an art
+circulation n the movement of blood around the body, or the number of papers sold
 civilization n a large, organised society with its own culture and laws
 civilized a polite and well organized, like a modern society
 clam n a sea animal with two shells that people eat
@@ -411,14 +495,22 @@ clap v to hit your hands together to show you liked something
 classical a in a serious old style, such as the music of Mozart
 classmate n a person in the same class at school
 classroom n a room in a school where lessons are given
+clause n one part of a legal agreement
 claw n the sharp, curved nail on an animal's foot
+cleanse v to make something completely clean or pure
+climate n the usual weather of a place
 cling v to hold on tightly to someone or something
 cloak n a loose coat without sleeves, or something that hides the truth
 clone n an exact copy of a living thing or a person
 clone v to make an exact copy of something
+clot n a thick lump of dried blood
+clot v to become thick and stop flowing, as blood does
 cloth n material used for making clothes, or a piece of it for cleaning
 clumsy a moving in an awkward way and often dropping or breaking things
+clutch v to hold something very tightly
+clutch n the part of a car you press to change gears, or a tight hold
 coax v to gently persuade someone to do something
+cockpit n the part of a plane where the pilot sits
 cockroach n a large brown insect that lives in dirty places
 cocky a too confident in an annoying way
 cocoa n a brown powder used to make chocolate, or a hot drink made from it
@@ -426,11 +518,18 @@ coconut n a large hard brown nut with white food and sweet water inside
 coerce v to make someone do something by using threats
 coffin n the box in which a dead person is buried
 coincidence n two things happening at the same time by chance
+collateral n something valuable you promise to give if you cannot pay back a loan
+collateral a not intended; "collateral damage" means people hurt by accident in war
+cologne n a light perfume, often for men
 colony n a country ruled by another country, or a group living together
+colorful a having many bright colours, or interesting and unusual
 combine v to join two or more things together
+comeback n a return to success, or a quick clever answer
 comedian n a person whose job is to make people laugh
+comet n an object in space with a bright tail
 commence v to start
 commend v to praise someone officially
+commerce n the buying and selling of goods
 commitment n a promise to do something or stay loyal to someone
 commotion n sudden noise and confusion
 comparison n the act of looking at how two things are alike or different
@@ -442,9 +541,11 @@ compelling a so interesting or convincing that you must pay attention
 compensate v to pay someone or do something to make up for a loss
 competent a having enough skill to do something well
 competitive a wanting very much to win, or hard to win against others
+competitor n a person or company that tries to beat others
 complacent a too satisfied with yourself to notice danger or try harder
 complication n something that makes a situation or illness more difficult
 comply v to do what a rule or person demands
+component n one part of a machine or system
 compose v to write music, or make yourself calm
 composure n the ability to stay calm
 compound n an area of buildings with a wall or fence around it
@@ -460,10 +561,12 @@ condescending a acting as if you are better or cleverer than others
 condo n an apartment that you own in a larger building
 condolence n an expression of sympathy when someone has died
 condone v to accept behaviour that most people think is wrong
+conductor n a person who leads an orchestra, or who checks tickets on a train
 confide v to tell someone a secret because you trust them
 confidential a meant to be kept secret
 confine v to keep someone or something inside a limited space
 confirmation n a statement or proof that something is true or arranged
+confiscate v to officially take something away from someone
 conflict n a serious disagreement, fight or war
 confront v to face someone or a problem directly
 confusion n the state of not understanding what is happening
@@ -478,13 +581,16 @@ consequence n a result of something that happened, often a bad one
 conservative a not liking change or new ideas
 conservative n a person who prefers old ways, especially in politics
 considerable a large or important enough to notice
+considerate a careful not to upset or trouble others
 consideration n careful thought, or kindness toward others
 consistent a always happening or behaving in the same way
+consolation n something that makes you feel better after a loss
 console v to make someone who is sad feel better
 conspicuous a very easy to notice
 conspiracy n a secret plan by a group to do something bad or illegal
 constant a happening all the time or never changing
 construct v to build something
+consul n an official who helps people from their own country in a foreign city
 consulate n an office in a foreign city that helps people from its own country
 consult v to ask an expert for advice or information
 consultant n an expert who is paid to give advice
@@ -495,13 +601,18 @@ contaminate v to make something dirty or poisonous
 contemplate v to think deeply about something for a long time
 contempt n the feeling that someone deserves no respect at all
 contestant n a person who takes part in a competition or game show
+context n the situation or words around something that help you understand it
 continent n one of the seven large areas of land, such as Africa or Asia
 contrary a completely different or opposite
 contribute v to give something, such as money or ideas, to help with others
 contribution n something you give or do to help
 convenience n the quality of being easy or useful for you
 convenient a easy to use or suited to what you need
+convent n a place where nuns live
+conventional a normal and traditional
 convert v to change something into a different form, or change to another religion
+convertible n a car with a roof that folds down
+convey v to make an idea or feeling known to someone, or carry something
 convict n a person who is in prison for a crime
 convict v to decide in court that someone is guilty
 conviction n a strong belief, or a court's decision that someone is guilty
@@ -509,18 +620,26 @@ convoluted a too complicated and hard to follow
 convoy n a group of vehicles or ships travelling together for safety
 cooperation n working together to reach the same goal
 coordinate v to organise people or things so they work well together
+cope v to manage to deal with a difficult situation
 cordial a polite and friendly
 core n the central or most important part of something
+cork n the piece that closes a wine bottle
 corny a silly and used too many times, like an old joke
 coroner n an official who finds out how someone died
 correctly r in the right way, with no mistakes
 corridor n a long passage inside a building with doors on each side
 corrupt a using power dishonestly to get money or advantages
 corruption n dishonest behaviour by people with power
+cosmetic a making only the outside look better
+cosmetic n something you put on your face or skin to look better
+cosmic a connected with space and the universe, or extremely large
 cottage n a small house, usually in the country
 counselor n a person who gives advice, or a lawyer in court
+countdown n the act of counting backwards to zero before something starts
 counterfeit a made to look real in order to trick people
+countryside n land with fields and trees, away from towns
 coupon n a piece of paper or code that lets you pay less
+courageous a very brave
 courier n a person who carries packages or messages
 courtesy n polite and respectful behaviour
 courthouse n the building where trials are held
@@ -529,31 +648,48 @@ coward n a person who is not brave
 cower v to bend down or move back because you are afraid
 coyote n a wild animal like a small wolf, found in North America
 cozy a warm, comfortable and pleasant
+cradle n a small bed for a baby that moves from side to side
+cradle v to hold someone or something gently in your arms
 craft n a skill in making things by hand, or a boat or aircraft
+cram v to push too many things into a small space, or study hard just before a test
 cramp n a sudden pain when a muscle becomes tight
 cramp v to limit someone, so they cannot act as they want
 crank v to turn a handle to start something, or turn the sound up
 crank n a handle you turn, or a person with strange ideas
+cranky a easily annoyed and in a bad mood
 crate n a large wooden or plastic box for moving things
 crave v to want something very much
+craze n something that becomes very popular for a short time
 creak v to make a long high sound when moved, like an old door
 creak n a long high sound, like an old door makes
+credentials n papers or experience that show you can be trusted to do a job
+credibility n the quality of being believed and trusted
 creepy a strange in a way that makes you feel nervous or afraid
 crib n a small bed with high sides for a baby
 cricket n a jumping insect that sings at night, or a British game with bat and ball
 cripple v to damage someone or something so badly that they cannot work properly
 crippling a causing very serious damage or pain
+crisp a pleasantly hard and easy to break, or cool and fresh
+crisp n a very thin fried piece of potato, in British English
+criticism n the act of saying what is bad about something
 criticize v to say what is bad about someone or something
 crook n a dishonest person or a thief
 crucial a extremely important because other things depend on it
 crucify v to kill someone by fixing them to a cross, or criticize someone very cruelly
 crude a rude and unpleasant, or simple and roughly made
+cruelty n behaviour that makes people or animals suffer
 cruiser n a police car, or a large fast ship
 crumb n a very small piece of bread or cake
+crumble v to break into small pieces, or slowly fall apart
+crummy a of very bad quality
 crunch v to make a noise by breaking something hard with your teeth or feet
 crunch n a difficult time when quick action is needed, or an exercise for the stomach
 crusade n a long, determined fight for something you believe in
 crust n the hard outer part of bread, a pie or the earth
+cuckoo a an informal word for crazy
+cuckoo n a bird that lays eggs in other birds' nests
+cuddle v to hold someone close in your arms to show love
+cuddle n a warm hug
 cue n a signal that tells someone to begin
 cuff v to put handcuffs on someone
 culpable a deserving blame
@@ -569,13 +705,18 @@ curfew n a rule that people must be indoors by a certain time
 curiosity n a strong wish to know or learn something
 curl v to form a round or curved shape
 curl n a piece of hair in a round shape
+currency n the money used in a country
 currently r now, at this time
 curt a rude because of using very few words
 curve n a line or road that bends smoothly
 curve v to bend smoothly
+cushion n a soft bag to sit on or lean against
+cushion v to make a fall or hit less hard
 custody n being held by police; also the right to raise a child
 cynical a believing that people only care about themselves
 dagger n a short pointed knife used as a weapon
+damp a slightly wet
+damp v to make something slightly wet, or make a feeling less strong
 dandy a very good (old-fashioned)
 dandy n a man who cares too much about his clothes
 dash v to run or go somewhere very quickly
@@ -594,6 +735,7 @@ decease v to die, in formal language
 deceased a dead, used in formal or legal language
 deceive v to make someone believe something that is not true
 decency n honest, polite and moral behaviour
+deception n the act of making someone believe something false
 declaration n an official or public statement
 declare v to say something officially or very clearly
 decline v to politely refuse, or to become smaller or weaker
@@ -603,6 +745,7 @@ decoy n something used to distract or trick
 decree n an official order from a ruler or government
 dedicate v to give all your time and energy to something
 dedicated a giving a lot of time and effort to something you care about
+dedication n hard work and strong loyalty to something
 deed n something that a person does, or a legal paper showing who owns a house
 deem v to consider something in a particular way
 defect v to leave your country or side to join the enemy
@@ -616,6 +759,9 @@ definition n an explanation of exactly what a word means
 defy v to refuse to obey someone
 degrade v to treat someone without respect
 dejected a sad and disappointed
+delegate v to give part of your work to someone else
+delegate n a person chosen to speak for a group at a meeting
+delete v to remove something from a computer or phone
 deliberate a done on purpose, or slow and careful
 deliberately r on purpose, not by accident
 delicate a easily broken or needing careful treatment
@@ -623,8 +769,11 @@ delightful a very pleasant and enjoyable
 delusion n a false belief that someone holds even when it is clearly not true
 demeanor n the way a person looks and behaves
 demise n the end or death of someone or something
+demo n an example that shows how something works, or a first recording of a song
+demo v to show how something works
 democracy n a system where people vote to choose their leaders
 demolish v to completely destroy a building or an idea
+demolition n the act of destroying a building on purpose
 demonstrate v to show clearly how something works or that it is true
 demonstration n showing how something works, or a public protest
 den n the home of a wild animal, or a place for secret or illegal activity
@@ -636,7 +785,9 @@ dental a connected with teeth
 depart v to leave, especially to start a trip
 departure n the act of leaving a place
 deploy v to move soldiers or equipment into place, ready to be used
+deport v to send a person out of the country by law
 deposition n an official statement made for a court before the trial
+depot n a place where goods, trains or buses are kept
 depraved a morally evil
 deprive v to stop someone from having something they need
 deprived a not having the basic things needed for a good life
@@ -645,6 +796,7 @@ deranged a behaving in a crazy and dangerous way
 derelict a empty, old and in bad condition
 descend v to go down
 descendant n a person related to someone who lived long ago
+designate v to officially choose someone or something for a purpose
 desolate a empty, lonely and sad
 despair n the feeling of having no hope at all
 desperately r in a way that shows you need or want something very much
@@ -662,6 +814,7 @@ deter v to stop someone from doing something by making them afraid of the result
 deteriorate v to become worse
 detest v to hate someone or something very much
 detonate v to make a bomb explode
+detonator n the part that makes a bomb explode
 devastate v to destroy something, or to make someone extremely upset
 devastated a extremely shocked and sad
 deviant a different from what is considered normal, especially in sexual behaviour
@@ -670,15 +823,19 @@ devote v to give most of your time, energy or love to something
 devoted a loving someone or something very much and staying loyal
 devotion n great love or loyalty
 devour v to eat something quickly and hungrily
+diabetes n an illness in which there is too much sugar in the blood
 diagnose v to say what illness someone has after tests
 diagnosis n a doctor's decision about what illness someone has
 dialogue n the words spoken in a film, play or book, or a serious talk
 dibs n the right to have or use something first
+dickhead n a very rude word for a stupid or annoying person
 dictate v to say words for someone to write down, or give orders
 dictionary n a book that explains what words mean
+differ v to not be the same, or not agree
 digest v to break down food in your stomach, or take time to understand something
 digest n a short report of the main facts
 digital a using computer signals, or showing the time in numbers
+dignify v to make something seem more important than it is
 dignity n calm and serious behaviour that makes people respect you
 dilemma n a difficult choice between two things
 diligent a hard-working and careful
@@ -686,10 +843,12 @@ dim a not bright, or not very clever
 dimension n a size such as height or width, or another world in stories
 dine v to eat dinner, usually in a formal or pleasant way
 dinosaur n one of the huge animals that lived millions of years ago
+diploma n an official paper that shows you finished a course of study
 diplomatic a careful not to upset people, or connected with relations between countries
 dire a extremely serious or terrible
 disable v to stop something from working; "disabled" means unable to use part of the body fully
 disappointment n the sad feeling when something is not as good as you hoped
+disc n a flat round object, such as a CD, or a soft part between the bones of the back
 discard v to throw something away
 discern v to see or understand something that is not obvious
 discipline n the control you use to follow rules and work hard
@@ -719,16 +878,22 @@ disregard v to pay no attention to something
 disrupt v to stop something from continuing in the normal way
 dissolve v to mix into a liquid until it disappears, or officially end something
 distant a far away, or not friendly
+distinct a clearly different or easy to notice
+distinction n a clear difference between two things, or a special honour
 distinguish v to see or understand the difference between two things
 distract v to take someone's attention away from what they are doing
 distraction n something that takes your attention away from what you are doing
 distraught a extremely upset and worried
 distress n great worry, sadness or suffering
+distribute v to give things out to many people or places
+distribution n the act of giving things out to many people or places
 disturbance n noise or trouble that upsets the peace
 diversion n something done to take attention away from what is really happening
+divert v to send something in another direction, or take someone's attention away
 divide v to separate something into parts
 divine a coming from God or a god, or wonderful
 documentary n a film about real people and events
+doggie n a child's word for a dog
 doggy n a child's word for a dog
 dolphin n a clever, friendly sea animal with a long nose
 domestic a connected with the home or family, or with your own country
@@ -740,6 +905,8 @@ donor n a person who gives money, blood or an organ to help others
 donut n a small round fried cake, often with a hole in the middle
 doom n a terrible fate that cannot be avoided
 doomed a certain to fail, die or end badly
+doorman n a man who opens the door of a hotel or large building for people
+doorstep n the step in front of the door of a house
 doorway n the space in a wall where you go in or out
 dork n a silly person who is not cool
 dormant a not active now but able to become active later
@@ -766,8 +933,12 @@ drummer n a person who plays the drums
 drunken a having had too much alcohol, or caused by it
 dubious a not to be trusted, or not sure about something
 duct n a pipe that carries air through a building
+duel n a fight between two people with swords or guns
+duel v to fight one other person with swords or guns
 dumbfounded a so surprised that you cannot speak
 dungeon n a dark underground prison in a castle
+dunk v to dip food into a drink, or push the ball down through the basket
+dunk n a basketball shot pushed down through the basket
 duplicate n an exact copy
 duplicate v to make an exact copy of something
 duress n threats or force used to make someone do something
@@ -777,15 +948,20 @@ dwell v to live somewhere, or to think about something for too long (dwell on)
 dwindle v to slowly become smaller or fewer
 dye v to change the colour of hair or cloth with a liquid
 dye n a liquid used to change the colour of hair or cloth
+dyke n a very rude word for a gay woman, or a wall that keeps water out
 dynasty n a series of rulers from the same family
 eager a very keen and excited to do something
 eccentric a behaving in a strange and unusual way
+eclipse n a time when the sun or moon is hidden for a few minutes
+eclipse v to make someone or something seem less important by being better
 economic a connected with money, trade and business
 economy n the system of money, jobs and trade in a country
+ecstasy n a feeling of extreme happiness, or an illegal party drug
 ecstatic a extremely happy and excited
 edit v to correct or change a text, film or picture before it is finished
 edition n one version of a book, newspaper or show
 educate v to teach someone, especially at a school
+educational a teaching you something
 eerie a strange in a frightening way
 effective a working well and giving the result you wanted
 efficient a working well without wasting time or energy
@@ -800,12 +976,17 @@ elect v to choose someone for a job by voting
 electronic a using small electric parts, like a computer or phone
 elegant a graceful, stylish and attractive
 elementary a basic and simple, or for the first years of school
+elevate v to lift something up or make it more important
 elf n a small magic person with pointed ears in stories
 elicit v to get information or a reaction from someone
+eligible a allowed to have or do something because you meet the rules
 eliminate v to completely remove or get rid of something or someone
 elsewhere r in or to another place
 elude v to escape from someone, or to be hard to remember
 elusive a hard to find, catch or understand
+elves n small magic people with pointed ears in stories
+email n a message sent by computer or phone
+email v to send a message by computer or phone
 embark v to start something new and important, or to go onto a ship
 embarrassment n the bad feeling when you look silly in front of others
 embezzle v to steal money from the place where you work
@@ -816,6 +997,7 @@ empathy n the ability to understand how someone else feels
 employ v to pay someone to work for you, or use something
 employer n a person or company that pays people to work
 employment n paid work
+enable v to make it possible for someone to do something
 enchant v to put a magic spell on something, or to delight someone
 enchanted a under a magic spell
 encounter v to meet someone or something, especially unexpectedly
@@ -837,7 +1019,9 @@ entice v to attract someone by offering something nice
 entitle v to give someone the right to have or do something
 entitled a having a right to something, or acting as if you deserve special treatment
 entrust v to give someone the responsibility for something
+environmental a connected with nature and keeping it safe
 envy n the unhappy feeling of wanting what someone else has
+epidemic n a disease that spreads quickly to many people
 epiphany n a moment when you suddenly understand something important
 equally r to the same degree or in the same amounts
 equation n a line of maths that shows two amounts are equal
@@ -852,14 +1036,18 @@ essay n a short piece of writing on one subject, often for school
 essence n the most important quality of something
 essential a completely necessary
 essential n something that is completely necessary
+essentially r in the most important way; basically
 establish v to start something that is meant to last, or to prove that something is true
 establishment n a business or place, or the people who hold power in a country
+esteem n respect and a good opinion of someone
+esteem v to respect someone very much
 esteemed a greatly respected and admired
 estimate v to guess the size, cost or value of something
 eternal a lasting forever, without an end
 eternity n time that never ends
 ethics n ideas about what is right and wrong
 evacuate v to move people out of a dangerous place
+evacuation n the act of moving people out of a dangerous place
 evade v to escape from or avoid someone or something
 evaluation n a careful judgement of how good something is
 evict v to legally force someone to leave their home
@@ -869,6 +1057,8 @@ exaggerate v to make something sound bigger, better or worse than it is
 examination n a careful look at something, or a test of what you know
 exasperated a very annoyed because you cannot solve a problem
 exceed v to be more than a number or limit
+excess n more than is needed or wanted
+excess a more than is needed
 exclusive a limited to only one person or a special group
 excruciating a extremely painful
 execute v to kill someone as a legal punishment, or to carry out a plan
@@ -890,10 +1080,12 @@ expertise n special skill or knowledge in a subject
 expire v to come to an end and no longer be valid
 exploit v to use someone or something unfairly for your own advantage
 exploitation n unfair use of someone for your own advantage
+explorer n a person who travels to unknown places
 exposure n the state of being affected by something harmful, or of being seen by the public
 exquisite a extremely beautiful and delicate
 extend v to make something longer in time or size
 extension n extra time or an extra part, or a phone line inside a building
+extensive a large in amount or area
 extent n how large, serious or important something is
 extort v to get money from someone by threats
 extract v to remove something, often with effort
@@ -911,6 +1103,7 @@ fag n a very rude word for a gay man; in Britain, a cigarette
 faithful a loyal and always keeping your promises
 famine n a time when there is not enough food and many people die
 fanatic n a person with extreme beliefs or too much interest in something
+fantasize v to imagine something you would love to happen
 farce n a situation that is so badly organised it is ridiculous
 fare n the money you pay to travel by bus, train or taxi
 fare v to do well or badly in something
@@ -918,6 +1111,8 @@ farewell n the act of saying goodbye
 farther r at or to a greater distance
 farther a more distant
 fascinate v to interest someone very strongly
+fascist n a person who supports cruel rule by one all-powerful leader
+fascist a connected with cruel rule by one all-powerful leader
 fasten v to close or tie something so that it holds firmly
 fatal a causing death, or having a very bad result
 fathom v to understand something after a lot of thought
@@ -979,6 +1174,9 @@ fling n a short romance that is not serious
 flirt v to behave as if you are attracted to someone, in a playful way
 flock n a group of birds or sheep
 flock v to come together in large numbers
+flop n a film, play or plan that fails completely
+flop v to fail completely, or sit or fall down heavily
+flour n white powder made from grain, used for bread and cakes
 flourish v to grow or develop successfully
 flu n a common illness like a bad cold with fever
 flunk v to fail a test or class
@@ -989,6 +1187,7 @@ foolproof a so simple or well planned that it cannot fail
 footage n film or video that shows an event
 footprint n the mark left by a foot on the ground
 footstep n the sound of a foot when someone walks
+foreigner n a person from another country
 foreman n the leader of a group of workers or of a jury
 forensic a using science to help solve a crime
 forensics n the use of science to solve crimes
@@ -1000,27 +1199,44 @@ forlorn a sad, alone and without hope
 formidable a so strong or impressive that it causes fear or respect
 forsake v to leave someone when they need you
 fortify v to make a place or person stronger against attack
+fortress n a very strong building that is hard to attack
 fracture n a crack or break in a bone
 fragile a easily broken or damaged
 fragment n a small piece broken off something
 frail a weak and easily hurt
 franc n the money used in Switzerland, and before 2002 in France
+franchise n a shop run under a big company's name, or a series of connected films
 frantic a wild and hurried because of fear or worry
+frat n a club for male students at an American university
+fraternity n a club for male students at an American university
 fraud n the crime of getting money by tricking people
 freaky a very strange, in a way that may scare you
 freeway n a wide, fast road in America
 freight n goods carried by ship, train, truck or plane
 frenzy n wild, uncontrolled excitement or activity
 frequency n how often something happens, or the number of a radio signal
+frequent a happening often
+frequent v to visit a place often
+frequently r often
+freshen v to make something cleaner or newer; "freshen up" means wash quickly
 fret v to worry about something
 frivolous a silly and not serious
+frontier n the edge of a settled land or of what is known
+frown v to make an unhappy or angry face, with lines above your eyes
+frown n an unhappy or angry face, with lines above the eyes
 frugal a careful to spend very little money
 frustrate v to make someone annoyed because they cannot do what they want
+frustration n the angry feeling when you cannot do what you want
+fudge n a soft sweet made from sugar, butter and milk
+fudge v to change facts or numbers a little to hide the truth
 fugitive n a person who is running away from the police
 fulfil v to do what you promised, or make a hope come true
 fulfill v to do what you promised, or make a hope come true
+fundamental a basic and very important
+funk n music with a strong dance beat, or a sad mood
 funky a strange or smelly, or having a strong dance beat
 furious a extremely angry
+furnace n a closed fire that heats a building or melts metal
 fury n violent anger
 fuse n the part you light to make a bomb explode, or a safety part in an electric circuit
 fuse v to join together to become one thing
@@ -1038,8 +1254,13 @@ garrison n soldiers stationed in a fort or town to defend it
 gasoline n the liquid that makes cars run
 gasp v to breathe in suddenly because of surprise or pain
 gator n a large dangerous animal with a long mouth that lives in rivers
+gauge n a tool that measures how much there is of something
+gauge v to judge or measure something
 gaze v to look at something for a long time
+geisha n a Japanese woman trained to entertain guests with music and talk
+gem n a precious stone, or a very special person or thing
 generate v to produce something, such as power, money or ideas
+generosity n the quality of giving a lot to others
 genie n a magic spirit in a lamp that gives you wishes
 gent n a polite man
 genuine a real and honest, not fake
@@ -1050,10 +1271,15 @@ ghastly a horrible or very frightening
 ghetto n a poor part of a city where one group of people lives
 ghosted v to stopped replying to someone without explaining
 gibberish n words that have no meaning
+gigantic a extremely large
 giggle v to laugh quietly in a silly or nervous way
 ginger n a root with a hot taste, used in cooking
 ginger a having orange-red hair
+glamour n the quality of being exciting, rich and beautiful
+glamour v to make something look beautiful and exciting
 glance v to look quickly at something
+gland n a part of the body that makes chemicals it needs
+glide v to move smoothly and quietly, as if without effort
 glimpse n a very quick look at something
 glimpse v to see something for only a moment
 gloat v to be happy in an unkind way about someone else's failure
@@ -1065,14 +1291,19 @@ glue n a sticky liquid used to join things together
 glue v to stick things together
 goddam a a rude word used to show anger
 goddamned a a rude word used to show anger
+goldfish n a small orange fish kept as a pet
+goodwill n friendly and helpful feelings
 goody x a child's way of saying that they are pleased
 goody n something nice to eat or have
 goof v to make a silly mistake; "goof off" means waste time
 goof n a silly mistake, or a silly person
 goofy a silly in a funny way
 goon n a violent man paid to frighten or hurt people
+gospel n one of the four Bible books about Jesus, or a lively church music
 gossip n talk about other people's private lives, often not true
+govern v to control and lead a country
 gracious a polite, kind and generous
+grad n a person who has finished college
 grain n the seeds of plants like wheat and rice, or a tiny piece of something
 grandchild n the child of your son or daughter
 granddaughter n the daughter of your son or daughter
@@ -1102,6 +1333,7 @@ groovy a fashionable and exciting (old-fashioned)
 grotesque a ugly or strange in a frightening way
 grovel v to beg in a weak, shameful way for forgiveness or favours
 growl v to make a low, angry sound like a dog
+grub n an informal word for food, or a young insect like a small fat worm
 grudge n a feeling of anger you keep for a long time against someone who hurt you
 grueling a extremely tiring and difficult
 gruesome a very unpleasant because it involves death or injury
@@ -1110,26 +1342,39 @@ guidance n help and advice about what to do
 guinea n an old British gold coin; a "guinea pig" is a small furry pet
 gullible a easily tricked because you believe everything
 gunfire n the sound or act of shooting
+gunman n a man who uses a gun to commit a crime
 gutter n a channel at the side of a road or roof that carries rainwater away
+hacker n a person who gets into computers secretly
 hallucination n something you see or hear that is not really there
 hamper v to make it hard for someone to do something
+handbag n a small bag used by a woman to carry her things
 handful n the amount you can hold in one hand, or a few
 handicap n something that makes life or a task harder for a person
 handicap v to make something harder for someone; "handicapped" is an old word for disabled
 handkerchief n a small square of cloth for wiping your nose or eyes
+handshake n the act of holding someone's hand to greet them or agree
 handwriting n the way someone writes with a pen
+hangar n a very large building where planes are kept
 hangover n the sick feeling the day after drinking too much alcohol
 hangry a bad-tempered because of hunger (slang)
 haphazard a without any order or plan
 harass v to annoy or trouble someone again and again
 harassment n behaviour that annoys or upsets someone again and again
+hardcore a extreme, or very serious about something
 hardware n tools and metal goods, or the physical parts of a computer
+harness n a set of straps that holds a person or animal safely
+harness v to control something so that you can use its power
+harp n a large musical instrument with strings that you pull with your fingers
+harp v to keep talking about something in an annoying way ("harp on")
 harrowing a extremely upsetting and frightening
 harsh a unkind, severe or unpleasant
 harvest v to collect crops from a field, or take organs from a body
 harvest n the time when crops are collected, or the crops themselves
+hash n a strong drug from the same plant as marijuana, or a dish of chopped meat and potatoes
+hash v to talk about something until you agree ("hash out")
 hassle n something annoying that causes trouble or extra work
 hassle v to annoy someone again and again
+hasty a done too quickly, without enough thought
 hatch v to come out of an egg, or to make a secret plan
 hatred n an extremely strong feeling of dislike
 haughty a proud and unfriendly toward people you think are below you
@@ -1143,8 +1388,12 @@ headline v to be the main performer in a show
 heap n a large untidy pile
 heap v to put things in a large pile
 heartbeat n one beat of your heart, or a very short time
+heartless a cruel, with no pity
 heathen n an old and insulting word for someone who does not follow your religion
 heavenly a wonderful, or coming from the sky or from God
+heavyweight n a boxer in the heaviest group, or an important person
+hedge n a row of bushes that makes a wall in a garden
+hedge v to avoid giving a clear answer; "hedge your bets" means keep more than one choice open
 heed v to pay attention to advice or a warning
 heinous a extremely evil and shocking
 heir n the person who will receive the money or title when someone dies
@@ -1158,6 +1407,7 @@ herd n a large group of animals that live together
 hereby r by saying or signing this, in formal language
 heresy n a belief that goes against the official religion
 heroic a very brave
+herring n a small sea fish; a "red herring" is something that misleads you
 hesitate v to pause before doing something because you are unsure
 hideous a extremely ugly or unpleasant
 highlight n the best or most exciting part of something
@@ -1165,6 +1415,8 @@ highlight v to mark something, or make people notice it
 hijack v to take control of a plane or vehicle by force
 hilarious a extremely funny
 hinder v to make it harder for something to happen
+hiss v to make a long "s" sound like a snake
+hiss n a long "s" sound like a snake makes
 hitch v to get a free ride in a stranger's car, or tie one thing to another
 hitch n a small problem that causes a delay
 hoard v to collect and hide large amounts of something
@@ -1177,15 +1429,23 @@ homosexual a attracted to people of the same sex
 homosexual n a person who is attracted to people of the same sex
 homunculus n a small artificial human made by alchemy
 honesty n the quality of telling the truth
+hoof n the hard foot of an animal such as a horse
+hoot n the sound of an owl, or something very funny
+hoot v to make the sound of an owl, or laugh loudly
+hopeful a believing that something good will happen
+hopeful n a person who hopes to succeed at something
 hopeless a having no chance of success or improvement
 horizon n the line where the sky seems to meet the land or sea
 hormone n a chemical made by the body that controls growth and feelings
+horrify v to shock someone very much
 hospitality n friendly and generous behaviour toward guests
 hostage n a person kept as a prisoner until demands are met
 hostess n a woman who welcomes guests at a party or restaurant
 hostile a very unfriendly and ready to fight
 hotshot n a person who is very successful and very sure of it
 housekeeper n a person paid to clean and look after a house
+housewife n a woman who stays at home to look after the house and family
+hover v to stay in the air in one place, or stay close to someone
 howl v to make a long, loud cry like a wolf
 hull n the main body of a ship
 hum v to sing a tune with your lips closed
@@ -1200,19 +1460,25 @@ hunch n a feeling that something is true, without proof
 hunger n the feeling of needing food, or of wanting something badly
 hunk n a large thick piece, or an attractive strong man
 hustle v to hurry someone along, or to work hard to make money, sometimes dishonestly
+hustler n a person who gets money by tricking others
 hypocrite n a person who says one thing but does the opposite
 hypothetical a imagined as possible but not real
 hysterical a unable to control your emotions, or extremely funny
 identical a exactly the same
 idle a not working or not doing anything
+idol n a person who is loved and admired by fans, or a statue people pray to
 ignition n the part of a car where you turn the key to start it
+ignorance n the state of not knowing things you should know
 ignorant a not knowing something you should know
 illusion n something that seems real but is not
 imaginary a not real; existing only in the mind
 imbecile n a very stupid person
 imitate v to copy the way someone behaves or speaks
+imitation n a copy of something, or the act of copying someone
 immaculate a perfectly clean or without any mistake
+immature a behaving like a much younger person
 immediate a happening right now without any delay
+immigrant n a person who comes to live in a new country
 imminent a about to happen very soon
 immortal a living forever and never dying
 immune a unable to catch a disease or be affected by something
@@ -1246,6 +1512,7 @@ inasmuch x to the extent that; because (inasmuch as)
 incantation n special words said to make magic happen
 incessant a never stopping, in an annoying way
 incite v to encourage people to do something violent or illegal
+inclined a likely or wanting to do something
 incoherent a impossible to understand because it is not clear
 incompetent a not having the skill to do a job properly
 inconvenience n something that causes small problems or extra work
@@ -1257,6 +1524,7 @@ independent a able to live or decide without help or control from others
 indication n a sign that something is true or will happen
 indifferent a not interested and not caring
 indignant a angry because something is unfair
+induce v to cause something to happen, such as sleep or a birth
 indulge v to let yourself or someone else enjoy something, often too much
 industrial a connected with factories
 inept a having no skill
@@ -1268,12 +1536,16 @@ infect v to give someone a disease
 infer v to decide something is true from the facts you have
 inferior a not as good as someone or something else
 infiltrate v to secretly join a group to get information or cause harm
+infinite a without any end or limit
 inflict v to make someone suffer something unpleasant
+info n facts about something
 informant n a person who secretly gives information to the police
+infrared a using light that people cannot see, but which shows heat
 ingenious a very clever and original
 ingredient n one of the foods used to make a dish
 inhale v to breathe in
 inherit v to receive money or property from someone who has died
+inheritance n money or property you get from someone who has died
 inhumane a very cruel to people or animals
 initiate v to make something begin
 inject v to put a drug into the body with a needle
@@ -1281,6 +1553,7 @@ injection n medicine put into the body with a needle
 inmate n a person kept in a prison
 innit x isn't it (British slang)
 innocence n the state of not being guilty, or of not knowing about bad things
+inquire v to ask for information
 inquiry n a question, or an official search for the truth about something
 inquisitive a always wanting to know more
 insanity n serious mental illness, or very foolish behaviour
@@ -1321,11 +1594,13 @@ intern n a student who works somewhere for a short time to learn the job
 intern v to work for a short time to learn a job
 internal a on the inside of something
 internet n the network that connects computers all over the world
+internship n a short period of work to learn a job
 interpret v to explain or understand the meaning of something
 interrogate v to ask someone many questions in a threatening way
 interrogation n a long period of questioning by police or soldiers
 intervene v to get involved in order to change or stop something
 intervention n the act of stepping in to stop something, or a meeting to make someone get help
+intimacy n a very close, private feeling between two people
 intimidate v to frighten someone so that they do what you want
 intolerable a too bad or painful to accept
 intoxicated a drunk
@@ -1334,6 +1609,7 @@ intrigue v to make someone very interested and curious
 intriguing a very interesting because it is unusual or mysterious
 intrude v to enter a place or conversation where you are not wanted
 intruder n a person who enters a place without permission
+intuition n a feeling that something is true without any proof
 invade v to enter a place by force to take control of it
 invasion n the act of entering a country by force
 inventory n a full list of the things in a place
@@ -1347,13 +1623,16 @@ irony n a situation that is strange or funny because it is the opposite of what 
 irrational a not based on clear thinking
 irrelevant a not important or not connected with the subject
 irreparable a too badly damaged to be repaired
+irresistible a so attractive that you cannot say no
 irritate v to make someone annoyed
 isekai n a story where someone is taken to another world (Japanese)
 isolate v to keep someone or something apart from others
 isolated a far away from others, or feeling alone
+isolation n the state of being alone, away from others
 itch n an uncomfortable feeling that makes you want to scratch
 jab v to push something hard with a finger or a pointed thing
 jab n a quick hit, or an injection in British English
+jackpot n the biggest prize in a game of luck
 jaded a bored and no longer excited because you have seen too much
 janitor n a person who cleans and takes care of a building
 janky a of poor quality or unreliable (slang)
@@ -1371,6 +1650,7 @@ journalism n the work of writing news stories
 judgement n an opinion or decision about something after thinking carefully
 judicious a showing good sense and careful judgment
 jug n a container with a handle for pouring liquids
+juggle v to keep several balls in the air, or try to do many things at once
 juicy a full of liquid and good to eat, or full of interesting gossip
 junkie n a person who is addicted to drugs
 jurisdiction n the official power to make legal decisions in an area
@@ -1379,31 +1659,51 @@ justify v to give a good reason for something
 jutsu n a technique or skill (Japanese)
 juvenile n a young person who is not yet an adult
 juvenile a connected with young people, or silly and childish
+karaoke n the fun of singing to recorded music in front of others
+karma n the idea that good or bad things you do will come back to you
 katana n a long, curved sword used by samurai
 keen a very interested and wanting to do something
 keg n a small barrel for beer
 ketchup n a thick red sauce made from tomatoes
+kiddie n an informal word for a child
+kilo n a unit of weight equal to 1,000 grams
+kilometer n one thousand metres
 kin n your family and relatives
 kindergarten n a class for children of about five, before real school starts
 kitten n a young cat
 knave n a dishonest man, in old stories
 kneel v to go down on one or both knees
 knit v to make clothes from wool using two long needles
+knob n a round handle or button that you turn
+knockout n a hit that ends a boxing match, or a very attractive person
+knuckles n the bones where your fingers join your hand
 kohai n a younger student or junior colleague (Japanese)
 kudos n praise for an achievement
 laboratory n a room where scientists do tests
+labour n the act of giving birth, or hard work
+labour v to work hard
 lace n delicate cloth with a pattern of holes, or a string that ties a shoe
 lace v to secretly add a drug or poison to food or drink, or tie a shoe
 lame a boring and not impressive, or unable to walk well
 lament v to express great sadness about something
 landlord n a person who owns a house or flat and rents it to others
 landscape n everything you can see across an area of land
+laptop n a small computer that you can carry
+lasagna n an Italian dish of flat pasta, meat, sauce and cheese
+lash v to attack with angry words ("lash out"), hit with a whip, or tie tightly
+lash n one of the hairs around your eye, or a hit with a whip
+latrine n a simple toilet in an army camp
+lava n hot melted rock from a volcano
 lavish a rich, expensive and more than enough
 lawsuit n a case brought to court by one person or company against another
+layout n the way the parts of a place or page are arranged
 leadership n the act or skill of guiding a group
 leap v to jump high or far
 lease n a legal agreement to rent a house, car or land
 leash n a rope or strap for holding a dog
+ledge n a narrow flat edge outside a window or on a cliff
+leech n a worm that drinks blood, or a person who lives off others
+leech v to live off other people without giving anything back
 leery a careful because you do not trust something
 legacy n something left behind by a person who has died
 legendary a very famous and talked about for a long time
@@ -1415,6 +1715,8 @@ lens n a curved piece of glass used in glasses and cameras
 leopard n a large wild cat with yellow fur and black spots
 lest x to avoid the risk that something happens
 lethal a able to kill
+lettuce n a green plant with large leaves, eaten in salads
+lever n a bar you push or pull to work a machine or lift something
 leverage n something that gives you power over someone
 liability n legal responsibility, or a person who causes problems
 liable a legally responsible for something, or likely to do something
@@ -1425,11 +1727,15 @@ licence n an official paper that lets you do something, such as drive
 lid n the cover of a pot, box or jar
 lifestyle n the way a person lives
 lighten v to make something less heavy or dark; "lighten up" means be less serious
+lighthouse n a tall tower with a strong light that guides ships
 limb n an arm, a leg or a branch of a tree
 lime n a small green fruit with a sour taste
+limousine n a very long, expensive car with a driver
 limp v to walk with difficulty because one leg hurts
 limp a soft and without strength
 linen n cloth made from a plant, or things like sheets and tablecloths
+lineup n a row of people shown to a witness, or a list of performers or players
+linger v to stay somewhere longer than you need to
 literature n books, plays and poems that are thought to be good
 lively a full of life and energy
 livid a extremely angry
@@ -1443,29 +1749,38 @@ loft n a room under the roof, or a large open flat in an old factory
 logic n a way of thinking that makes sense
 loiter v to stand around somewhere without any clear reason
 lone a alone, or the only one
+loner n a person who prefers to be alone
 lonesome a sad because you are alone
 lookout n a person who watches for danger
 loosen v to make something less tight
 loot v to steal things during a war or riot
+lotion n a liquid you rub on your skin to keep it soft
 lottery n a game where you buy a ticket with numbers and may win money
 louse n a tiny insect that lives in hair, or a bad person
 loyal a always supporting someone and never betraying them
 lucid a thinking clearly, or easy to understand
 lucrative a earning a lot of money
 ludicrous a so foolish that it makes people laugh
+lug v to carry or pull something heavy with difficulty
 lump n a small piece with no clear shape, or a hard swelling in the body
 lump v to put different things together as if they were the same
 lunacy n very foolish or crazy behaviour
 lunatic n a person who behaves in a crazy or dangerous way
+luncheon n a formal midday meal
 lure v to attract someone into a trap or danger
 lurk v to wait somewhere secretly, often to do something bad
 lust n a very strong sexual desire, or a strong desire for something like power
 luxury n something expensive and pleasant that you do not really need
 lyric n the words of a song
+macaroni n pasta in the shape of small tubes
+macho a trying too hard to look strong and manly
 madman n a man who is crazy
+maggot n a small soft white worm that becomes a fly
+magnet n a piece of metal that pulls iron towards it
 magnetic a able to pull metal things, or very attractive to people
 maiden n a young unmarried woman, in old stories
 mailbox n a box where letters are put
+mailman n a man who brings letters to your house
 mainly r mostly
 maintenance n the work of keeping something in good condition
 malevolent a wanting to cause harm to others
@@ -1478,19 +1793,26 @@ maniac n a person who behaves in a wild and dangerous way
 manifest v to appear or become clear
 manipulate v to control someone in a clever and unfair way
 manipulative a controlling people in a clever and unfair way
+manor n a large old country house with land
 mansion n a very large and expensive house
 manufacture v to make goods in a factory
+manuscript n the written pages of a book before it is printed
+maple n a tree with leaves that turn red, and whose juice makes a sweet syrup
 marathon n a running race of about 42 kilometres, or something very long
 marble n a hard stone used for buildings, or a small glass ball for playing
+marbles n small glass balls used in a children's game; "lose your marbles" means go crazy
 marijuana n a drug made from a plant and usually smoked
+marshmallow n a soft, light, white or pink sweet
 martial a connected with war or fighting
 martyr n a person who dies for what they believe in
 marvellous a wonderful
 massacre n the killing of a large number of people in a cruel way
 massive a extremely big or heavy
 masterpiece n an excellent work of art, or the best thing someone has made
+mathematics n the study of numbers and shapes
 mature a behaving like a sensible adult
 mayhem n violent disorder and confusion
+meaningful a important, or having a clear purpose
 meaningless a having no purpose or importance
 meatball n a small ball of cooked meat
 mechanic n a person who repairs cars and machines
@@ -1501,9 +1823,12 @@ mediocre a only average and not very good
 meek a quiet and always ready to do what others say
 meh x not impressive; said to show no interest
 melancholy n a deep sadness that lasts a long time
+mellow a relaxed and calm, or soft and pleasant
+mellow v to become calmer and more relaxed
 melodramatic a showing much stronger emotion than the situation needs
 melody n the main tune of a song
 melon n a large round fruit that is sweet and full of water
+mem n an old word used in India for a European lady
 menace n a person or thing that is dangerous
 menacing a looking or sounding dangerous
 mend v to repair something that is broken or torn
@@ -1513,10 +1838,12 @@ mentor n an experienced person who teaches and advises someone younger
 mercenary n a soldier who fights for anyone who pays
 merchandise n goods that are bought and sold
 merchant n a person who buys and sells goods
+merciful a kind to someone you have the power to punish
 merciless a showing no kindness or forgiveness
 mere a only, and nothing more than
 merger n the joining of two companies into one
 merit n a good quality that deserves praise
+mermaid n a woman in stories who has a fish's tail instead of legs
 metaphor n a way of describing something by calling it something else
 meteor n a piece of rock from space that burns brightly as it falls
 meticulous a very careful about every small detail
@@ -1524,9 +1851,14 @@ microphone n the thing you speak into to record or make your voice louder
 microwave n a small oven that heats food very quickly
 microwave v to heat food quickly in a small electric oven
 midget n a rude word for a very short person
+midst n the middle of something
+mil n an informal word for a million, or one thousandth of an inch
 mild a not strong or severe
 millennium n a period of one thousand years
+milord x an old way of speaking to a nobleman
+mineral n a natural substance found in the ground or in water, such as salt or iron
 mingle v to move around and talk to people at a party
+mini a very small
 minion n an unimportant follower who does what a boss says
 mink n a small animal with soft fur, or a coat made from it
 mint n a plant with a strong fresh taste, or a sweet made with it
@@ -1534,6 +1866,7 @@ mischief n playful bad behaviour that causes small trouble
 mischievous a enjoying causing small trouble in a playful way
 misconception n a wrong idea based on not understanding
 misery n great unhappiness or suffering
+misplace v to lose something for a short time by putting it in the wrong spot
 missus n an informal word for a wife
 mist n thin fog, or very small drops of water in the air
 mitzvah n a good deed in the Jewish religion; at a "bar mitzvah" a boy becomes an adult
@@ -1541,30 +1874,46 @@ moan v to make a low sound of pain or pleasure, or to complain
 mock v to laugh at someone in an unkind way
 mode n a way of working or behaving, or a setting on a machine
 modest a not talking proudly about yourself, or not very large
+modify v to change something a little
 mold n green or black stuff that grows on old food, or a shape you pour liquid into
 mold v to make something soft into a shape
 mole n a spy working secretly inside an organisation, or a small dark spot on the skin
+molecule n the smallest unit of a substance, made of atoms
+molest v to touch someone sexually when they do not want it
 monarch n a king or queen
 monastery n a place where monks live and pray
+monument n a large statue or building that helps people remember a person or event
+moor n a wide area of wild open land with few trees
+moor v to tie a boat to the land
 moose n a very large deer with wide horns
 mop v to clean a floor with a wet tool on a long stick
 mop n a tool on a long stick for washing floors
 morale n how confident and hopeful a group of people feels
+morality n ideas about what is right and wrong
 morbid a too interested in death and unpleasant things
 morgue n a place where dead bodies are kept before burial
 morphine n a very strong drug used to stop pain
 mortal n a human being, who must die one day
+mortar n a short gun that fires bombs high into the air, or the wet mix between bricks
 mortgage n a long-term loan from a bank to buy a house
 mortified a extremely embarrassed
 mosquito n a small flying insect that bites and drinks blood
+moth n an insect like a butterfly that flies at night
 motivate v to make someone want to do something
+motivation n the reason or wish that makes you do something
 motto n a short sentence that expresses what a person or group believes
 mourn v to feel or show deep sadness after a death
 moustache n the hair a man grows above his mouth
 mow v to cut grass with a machine
+muffled a quiet and not clear, as if covered by something
 multiple a many, or more than one
+multiply v to increase greatly, or add a number to itself several times
 mumble v to speak quietly and not clearly
 mundane a ordinary and not exciting
+murmur v to speak in a very quiet, soft voice
+murmur n a quiet, soft sound, or an unusual sound in the heart
+mush n a soft wet mass, such as food cooked too long
+mush v to shout to make sled dogs run
 mushroom n a plant with a round top and short stem, often eaten
 mustache n the hair a man grows above his mouth
 mustard n a hot yellow sauce eaten with meat
@@ -1586,6 +1935,7 @@ narrow a small in width from one side to the other
 naughty a behaving badly, usually said about a child
 nauseous a feeling that you are going to vomit
 naval a connected with a country's navy
+necessity n something you must have or do
 neglect v to fail to take care of someone or something
 negotiate v to discuss something in order to reach an agreement
 negotiation n talks between two sides who are trying to agree
@@ -1596,6 +1946,7 @@ neutral a not supporting either side in a fight or argument
 neutral n the position of a car's gears when no power goes to the wheels
 nightclub n a place where people drink and dance late at night
 nimble a able to move quickly and easily
+ninja n a Japanese fighter who moves secretly and silently
 ninth a coming after eight others
 nip v to bite lightly, or go somewhere quickly; "nip it in the bud" means stop it early
 nip n a small bite, or a small drink of alcohol
@@ -1603,7 +1954,12 @@ nobility n people of the highest social class, such as dukes and lords
 nod v to move your head up and down to say yes
 nod n a movement of the head up and down to say yes
 noisy a making a lot of sound
+nominate v to officially suggest someone for a job or prize
+nomination n an official suggestion that someone should get a job or prize
+non x not; used in front of another word, as in "non-smoker"
 noob n a beginner, especially in games (slang)
+northeast n the direction between north and east
+northeast r in the direction between north and east
 northwest n the direction between north and west
 northwest r in the direction between north and west
 nostalgia n a warm, sad feeling when you think of happy times in the past
@@ -1621,8 +1977,10 @@ nudge v to push someone gently, often with your elbow
 nuisance n a person or thing that annoys you
 nuke v to attack with nuclear bombs, or heat food in a microwave
 nuke n a nuclear bomb
+numerous a many
 oak n a large tree with hard wood
 oath n a serious promise
+oatmeal n a soft hot breakfast food made from grain
 obey v to do what a person, rule or law tells you to do
 objective n the goal you are trying to reach
 obligation n something you must do because of a rule, promise or duty
@@ -1661,7 +2019,9 @@ operative n a secret agent or worker
 operative a working, or in use
 opponent n the person you are playing or fighting against
 oppose v to disagree with something and try to stop it
+opposition n strong disagreement, or the people you are competing against
 oppress v to treat people cruelly and take away their freedom
+optimistic a believing that good things will happen
 opulent a very rich and expensive-looking
 oral a spoken, or connected with the mouth
 orator n a person who is good at speaking in public
@@ -1680,6 +2040,8 @@ ostracize v to refuse to let someone be part of a group
 ounce n a small unit of weight, about 28 grams
 outcome n the final result of something
 outlaw n a criminal who is hiding from the law, especially in the past
+outline v to describe the main points of something
+outline n the main points of something, or a line around its shape
 outrage n a strong feeling of shock and anger
 outrageous a shocking and completely unacceptable
 overall r in general, with everything counted
@@ -1687,9 +2049,14 @@ overall a including everything
 overall n loose trousers with a front part and straps, worn for work
 overboard r off the side of a ship into the water; "go overboard" means do too much
 overcome v to succeed in controlling or beating a problem
+overdo v to do too much of something
+overdose n too much of a drug taken at one time
+overdose v to take too much of a drug at one time
 overhead r above your head
 overhead n the money a business must always spend, such as rent
 overhear v to hear what others are saying without them knowing
+overload n too much work, information or electricity at one time
+overload v to put too much on or into something
 overlook v to fail to notice something, or to choose to ignore it
 overreact v to get much too angry or upset about something small
 override v to use your power to cancel a decision or an automatic system
@@ -1700,6 +2067,7 @@ overwhelm v to be too strong or too much for someone to deal with
 overwhelmed a feeling that there is too much to deal with
 oyster n a sea animal with a flat shell that people eat, often raw
 pacify v to make someone calm
+packet n a small paper or plastic container of something
 pact n a serious agreement or promise between people or countries
 paddle v to move a small boat with a short pole that has a flat end
 paddle n a short pole with a flat end, used to move a small boat
@@ -1710,6 +2078,7 @@ paltry a too small to be useful
 par n the usual or expected level, or the expected number of hits in golf
 parachute n a large cloth that lets a person fall slowly from a plane
 parachute v to jump from a plane and fall slowly under a large cloth
+paragraph n a group of sentences that starts on a new line
 parallel a going the same way and always the same distance apart
 parallel n a way in which two things are alike
 paralyze v to make someone unable to move
@@ -1723,6 +2092,7 @@ parrot n a colourful bird that can copy what people say
 parrot v to repeat someone's words without thinking
 participate v to take part in something
 particle n an extremely small piece of something
+partly r in some way or amount, but not completely
 passionate a having very strong feelings about something
 pasta n Italian food made from flour and water in many shapes
 patent n a legal right that stops others from copying an invention
@@ -1744,6 +2114,8 @@ peasant n a poor farm worker, especially in the past
 peck v to bite at something with a beak, or kiss quickly and lightly
 peck n a quick, light kiss
 peculiar a strange or unusual
+pedal n the part of a bicycle or car that you push with your foot
+pedal v to ride a bicycle by pushing with your feet
 peel v to take the skin off a fruit or vegetable, or come off in thin pieces
 peep v to look quickly and secretly
 peer n a person of the same age or level as you
@@ -1751,10 +2123,13 @@ peer v to look very carefully because it is hard to see
 penalty n a punishment for breaking a law or rule
 penance n something you do to show you are sorry for a sin
 penchant n a strong liking for something
+pending a waiting to be decided or finished
 penetrate v to go into or through something
 penguin n a black and white sea bird that cannot fly
 pension n money paid regularly to someone who has stopped working because of age
 penthouse n an expensive flat at the top of a tall building
+pep n energy and high spirits; a "pep talk" is a speech to give people confidence
+perceive v to notice something, or understand it in a certain way
 percentage n an amount out of every hundred
 perception n the way you see or understand something
 peril n serious danger
@@ -1762,6 +2137,8 @@ perilous a very dangerous
 perimeter n the outside edge of an area, often guarded
 perish v to die, especially in a sudden or terrible way
 perjury n the crime of lying in court
+perk n an extra benefit you get from your job
+perk v to become happier or more interested ("perk up")
 permanently r forever
 perpetrator n the person who committed a crime
 perpetual a never ending or changing
@@ -1772,10 +2149,16 @@ persistent a continuing to do something and refusing to stop
 perspective n a particular way of thinking about something
 persuade v to make someone agree to do something by giving good reasons
 pertinent a directly connected with the subject
+pest n an insect or animal that damages things, or an annoying person
 petition n a written request signed by many people
 petty a caring too much about small, unimportant things
+pharmaceutical a connected with making medicines
+pharmaceutical n a medicine
+pharmacy n a shop that sells medicine
 phenomenon n something that happens or exists, especially if it is unusual
 philosopher n a person who studies life and big questions
+phoney a false, and trying to trick people
+phoney n a person who pretends to be something they are not
 phony a fake and not genuine
 pier n a long platform built out over the sea
 pilgrim n a person who travels to a holy place
@@ -1783,21 +2166,27 @@ pillage v to steal things from a place using violence, especially in war
 pinch v to squeeze skin tightly between your finger and thumb
 pinnacle n the highest or most successful point
 pint n a unit for liquids, about half a litre, or a glass of beer
+pioneer n one of the first people to do something or settle a new land
+pioneer v to be the first to do or use something new
 pitcher n the baseball player who throws the ball, or a container for pouring drinks
 pitiful a so sad or weak that you feel sorry for it
 placate v to stop someone from being angry
 plague n a disease that spreads quickly and kills many people
 plaintiff n the person who brings a case against someone in court
+plantation n a large farm where one crop is grown, such as sugar or cotton
 plasma n the clear liquid part of blood
 plaster n soft white material that becomes hard, used on walls and broken bones
 plaster v to cover something thickly
 platform n a raised flat surface, such as where people wait for a train
+platter n a large flat dish for serving food
 plausible a seeming likely to be true
 playground n an outdoor area where children play
 plea n what an accused person says in court; also a serious request
 plead v to beg for something, or to say in court whether you are guilty
 pledge v to make a serious promise
 plight n a very difficult or sad situation
+plow n a farm tool that turns over the soil
+plow v to turn over soil, or crash into something with force
 pluck v to pull something out quickly, such as a hair or a feather
 plum n a small round purple fruit
 plumb a exactly straight up and down
@@ -1808,10 +2197,16 @@ plunge v to fall or push down suddenly and with force
 plunge n a sudden fall; "take the plunge" means finally decide to do something
 pneumonia n a serious illness of the lungs
 poignant a making you feel sad in a deep way
+pointless a having no purpose
+poisonous a able to kill you or make you ill if it gets into your body
 poke v to push someone or something with your finger or a pointed object
+poll n a set of questions that shows what many people think
+poll v to ask many people what they think
+polo n a game played on horses with long sticks and a ball
 pompous a acting as if you are more important than you are
 pond n a small area of still water
 ponder v to think about something carefully
+poodle n a dog with thick curly hair
 poop n a child's word for solid body waste
 poop v to let solid waste out of the body
 porno n films or pictures that show sex
@@ -1827,6 +2222,7 @@ postcard n a card with a picture that you send without an envelope
 posterity n all the people who will live in the future
 posthumous a happening after a person's death
 postpone v to move an event to a later time
+potentially r possibly, in the future
 potion n a magic or medical drink
 poverty n the state of being very poor
 powerless a not able to do anything to change or stop something
@@ -1847,6 +2243,7 @@ predict v to say what will happen in the future
 pregnancy n the months when a baby is growing inside its mother
 prejudice n an unfair opinion about someone because of the group they belong to
 preliminary a coming before the main part, as a first step
+premature a happening too early
 premeditated a planned in advance, especially a crime
 premiere n the first showing of a film or play
 premiere v to show a film or play for the first time
@@ -1867,6 +2264,7 @@ priceless a too valuable to have a price, or very funny
 primary a first or most important
 primitive a very simple and belonging to an early stage of development
 prior a happening or existing before something else
+probable a likely to be true or to happen
 probation n a period when a criminal must behave well instead of going to prison
 probe v to ask questions or search in order to find hidden information
 prodigal a spending money in a wasteful way
@@ -1875,12 +2273,14 @@ proficient a very good at something because of practice
 profound a very great, deep or serious
 prognosis n a doctor's opinion about how an illness will develop
 programme n a show on TV or radio, or a plan of things to do
+projection n a guess about the future based on facts, or a picture shown on a screen
 prolong v to make something last longer
 prominent a important and well known, or easy to see
 promotion n a move to a better and more important job
 pronounce v to make the sound of a word, or to announce something officially
 prop n an object used in a play or film, or something that holds another thing up
 prop v to support something by putting something under or against it
+propaganda n information that is false or unfair, used to control what people think
 prophecy n a statement telling what will happen in the future, often with magic
 proportion n the size of one part compared with the whole
 proposal n a plan you suggest to others, or the act of asking someone to marry you
@@ -1893,6 +2293,7 @@ prospect v to search the ground for gold
 prosper v to be successful, especially with money
 protein n something in food like meat, eggs and beans that builds muscle
 protocol n the official rules for how something must be done
+prototype n the first example of a new machine, made to test it
 province n one of the parts that a country is divided into
 provocative a meant to make people angry, excited or interested
 provoke v to make someone angry on purpose
@@ -1902,12 +2303,16 @@ psychiatric a connected with mental illness and its treatment
 psychological a connected with the mind
 psychologist n a person who studies the mind and helps people with their problems
 psychology n the study of the mind and how people behave
+psychopath n a person with a mental illness who feels no pity and may be dangerous
 psychotic a having a serious mental illness and not knowing what is real
 pub n a place in Britain where people drink and meet friends
 publicity n attention from newspapers, television and the public
 publisher n a person or company that produces books or newspapers
+puck n the hard flat disc used in ice hockey
 pudding n a soft sweet food made with milk; in Britain, any dessert
 pummel v to hit someone again and again with your fists
+puncture v to make a small hole in something
+puncture n a small hole made by something sharp
 pup n a young dog or seal
 pupil n a student at a school, or the black centre of the eye
 purely r only and completely
@@ -1919,16 +2324,19 @@ puzzle v to confuse someone because something is hard to understand
 pyramid n a huge stone building in Egypt with a square base and a pointed top
 quack n the sound a duck makes, or a bad or fake doctor
 quack v to make the sound of a duck
+quadrant n one of four parts of an area or circle
 quaint a attractive because it is old-fashioned or unusual
 qualify v to reach the standard needed to do or get something
 quantum n the smallest possible amount of energy in physics
 quarantine n a time when a sick person is kept away from others
 quarrel n an angry argument
+quart n a unit for liquids, about one litre
 quarterback n the player who leads the attack in American football
 queer a an old word for strange, now also a word for gay that can be rude
 queer n a word for a gay person, often rude
 quench v to stop your thirst by drinking, or to put out a fire
 quest n a long search or journey to achieve something
+quid n an informal British word for one pound in money
 quirky a unusual in an interesting way
 quiz n a short test or a game with questions
 quiz v to ask someone a lot of questions
@@ -1936,6 +2344,7 @@ rabbi n a Jewish religious leader and teacher
 racist a treating people badly because of their race
 racist n a person who thinks some races are better than others
 radical a completely new and different, or wanting great political change
+radioactive a giving out dangerous rays, as nuclear material does
 radius n the distance from the centre of a circle to its edge
 raft n a flat boat made of pieces of wood tied together, or one filled with air
 raft v to travel down a river on a flat boat
@@ -1946,15 +2355,19 @@ raisin n a small dried grape
 rake n a garden tool with a long handle for collecting leaves
 rake v to collect leaves with a garden tool; "rake in" means earn a lot of money
 rally n a large public meeting to support something
+ramp n a sloping path between two levels
+ramp v to increase something ("ramp up")
 rampage n a period of wild and violent behaviour
 random a happening by chance, without any plan or pattern
 ransom n the money demanded to free someone who was kidnapped
 rapid a very quick
+rapidly r very quickly
 rapist n a person who forces someone to have sex
 rarely r not often
 rascal n a naughty but likeable person
 rash a done too quickly, without careful thought
 rash n an area of red, itchy spots on the skin
+ratio n the relation between two amounts, such as two to one
 ration n a fixed amount of food given to one person, as in a war
 ration v to allow only a small fixed amount of something
 rational a based on clear thinking and reason
@@ -1969,10 +2382,14 @@ realistic a accepting things as they are, or looking like real life
 realm n a kingdom or world
 reap v to gather a crop; get something as a result of what you did
 reaper n one who harvests; Death shown as a figure with a scythe
+rearrange v to put things in a different order or place
 rebel n a person who fights against the people in power
+rebound n a ball that comes back after hitting something; "on the rebound" means just after a breakup
+rebound v to come back after hitting something, or get better after a bad time
 rebuild v to build something again after it was destroyed
 rebuke v to speak severely to someone because they did wrong
 recess n a short break during school or a court case
+recital n a small concert by one performer or by students
 recite v to say something aloud from memory
 reckless a not caring about danger or consequences
 reckon v to think or suppose
@@ -1983,9 +2400,11 @@ recommendation n advice that someone or something is good, or about what to do
 reconcile v to become friends again after an argument
 reconsider v to think again about a decision
 recruit v to find new people to join an army, company or group
+recycle v to use old paper, glass or plastic again to make new things
 redeem v to make up for something bad and win back respect
 redemption n making up for past wrongs; being saved from them
 redhead n a person with red hair
+redo v to do something again
 reduce v to make something smaller or less
 redundant a not needed because there is already enough
 reef n a line of rocks or coral near the top of the sea
@@ -1999,20 +2418,26 @@ reflex n a quick movement your body makes without thinking
 reform v to improve a system, or to stop behaving badly
 refresh v to make someone feel less tired, or load a page again
 refugee n a person who had to leave their country because of war or danger
+refund n money given back to you for something you bought
+refund v to give someone their money back
 refute v to prove that something is not true
 regain v to get something back again
 regardless r without being stopped by problems, or no matter what
 regiment n a large military group made of several battalions
 region n a large area of land, or a part of the body
+regional a connected with one part of a country
 registration n the act of putting a name on an official list, or the papers for a car
 regulation n an official rule
 rehearse v to practise a play, speech or performance
 reign n the period when a king or queen rules
 reimburse v to pay someone back the money they spent
+reindeer n a large deer from cold countries that pulls Santa's sleigh
 reinforcement n more soldiers or police sent to help, or something that makes a thing stronger
 reject v to refuse to accept someone or something
+rejection n the act of saying no to someone or something
 rejoice v to feel or show great happiness
 relation n a family member, or the way people or things are connected
+relatively r compared with other things; quite
 relay v to pass on a message or signal
 relay n a race in which each team member runs one part
 relentless a never stopping or getting weaker
@@ -2023,15 +2448,19 @@ relieve v to make pain, stress or worry go away or feel less strong
 reluctant a not wanting to do something and therefore slow to do it
 rely v to trust or depend on someone or something
 remark n something you say that gives an opinion
+remedy n something that cures an illness or solves a problem
+remedy v to correct or solve a problem
 reminisce v to talk or think happily about the past
 remnant n a small part that is left when the rest is gone
 remorse n a strong feeling of being sorry for something bad you did
+remotely r in even a small way, or from far away
 render v to cause someone or something to be in a certain state
 rendezvous n an arranged and often secret meeting
 renegade n a person who leaves a group and turns against it
 renew v to make something last longer, or start it again
 renounce v to say publicly that you give something up
 rental n something you pay to use for a short time, such as a car or house
+reopen v to start again, or let people in again after being closed
 rep n one repeat of an exercise, a person who sells for a company, or a good name
 repay v to give back money you owe, or do something good in return
 repent v to feel sorry for the bad things you have done
@@ -2042,16 +2471,20 @@ reprimand v to officially tell someone that they did wrong
 reprisal n a violent act done to punish an enemy
 repugnant a so unpleasant that it causes disgust
 repulsive a extremely disgusting
+requirement n something you must have or do
 reschedule v to change the time of something to later
+resemblance n the fact of looking like someone or something
 resemble v to look like someone or something
 resent v to feel angry about something you think is unfair
 resentment n anger you feel about something unfair
 reserve v to keep something for a certain person or time
+reset v to put something back to how it was at the start
 residence n the place where someone lives
 resign v to officially give up your job
 resignation n the act of leaving your job, or a letter that says you are leaving
 resilient a able to recover quickly from difficulties
 resistance n fighting back or refusing to accept something
+resolution n a firm promise to yourself, the end of a problem, or how sharp a picture is
 resolve v to find an answer to a problem, or to decide firmly
 resort n a place where people go on holiday, or the only choice left
 resourceful a good at finding ways to solve problems
@@ -2063,6 +2496,7 @@ restraint n calm self-control, or something that stops a person from moving
 restrict v to limit what someone can do or how much they can have
 restricted a limited, or only open to certain people
 resume v to start again after stopping
+resurrection n the act of coming back to life after death
 retain v to keep something
 retaliate v to hurt someone because they hurt you first
 retard v to slow something down; "retarded" is a rude word for stupid
@@ -2083,11 +2517,14 @@ ridicule v to laugh at someone in an unkind way
 rig v to set something up dishonestly so you get the result you want
 righteous a morally good, or believing strongly that you are right
 rigorous a very careful, strict and complete
+rim n the outer edge of something round
 riot n a violent public disturbance by a large crowd
 ripe a ready to be picked and eaten
+rite n a traditional ceremony, often religious
 ritual n a set of actions always done in the same way, often for religion
 rival n a person who competes with you for the same thing
 roach n a large brown insect that lives in dirty places
+roadblock n something that stops cars on a road, or a problem that stops progress
 roam v to wander around without a clear direction
 roar v to make a loud, deep sound like a lion
 rodeo n a contest where cowboys ride wild horses and bulls
@@ -2097,6 +2534,8 @@ ronin n a samurai without a master
 rookie n a person who is new to a job or sport
 rooster n a male chicken
 rot v to slowly go bad and fall apart
+rotate v to turn around in a circle, or take turns doing something
+rotation n movement in a circle, or the act of taking turns
 rout v to defeat an enemy completely
 royalty n kings, queens and their families, or money paid to a writer for each sale
 rubbish n things you throw away, or something that is stupid or untrue
@@ -2109,7 +2548,13 @@ rumour n a story people tell that may not be true
 runaway n a young person who has left home without telling anyone
 runaway a out of control and moving fast
 runway n the long road where planes take off and land, or a stage for fashion models
+rupture v to break or burst suddenly
+rupture n a sudden break or burst
 ruse n a clever trick
+rust n the red-brown stuff that forms on old wet iron
+rust v to become covered in red-brown stuff, as old wet iron does
+rustle v to make a soft dry sound like paper or leaves, or steal farm animals
+rustle n a soft dry sound like paper or leaves
 ruthless a cruel and not caring who gets hurt
 rye n a grain used to make dark bread and whiskey
 sabotage v to damage something on purpose to stop it from working
@@ -2117,12 +2562,15 @@ sacrilege n treating something holy without respect
 sadistic a enjoying making other people suffer
 sag v to bend or hang down in the middle
 salient a most noticeable or important
+saline n salt water used in hospitals
+saline a containing salt
 salmon n a large fish that is pink inside
 salon n a shop where people have their hair or nails done
 saloon n a bar in the old American West
 salty a containing salt; also annoyed or bitter (slang)
 salvage v to save something from a disaster or a bad situation
 salvation n being saved from danger, evil or sin
+samurai n a Japanese soldier of long ago
 sanctuary n a safe place where people or animals are protected
 sane a having a healthy mind and thinking normally
 sap n the liquid inside a tree, or a foolish person
@@ -2136,6 +2584,7 @@ savage a very cruel and violent
 savvy a having practical knowledge and good judgment
 scalp n the skin on top of your head
 scalp v to cut the skin off someone's head, or sell tickets at a very high price
+scalpel n a small, very sharp knife used by doctors
 scam n a dishonest trick to get people's money
 scandal n something shocking that makes the public angry or upset
 scanner n a machine that reads or looks inside things using light or waves
@@ -2151,12 +2600,14 @@ scholar n a person who has studied a subject very deeply
 schoolteacher n a person who teaches children
 scissors n a tool with two blades for cutting paper or cloth
 scoff v to laugh at something because you think it is stupid
+scoot v to move over a little, or leave quickly
 scope n the range of things that something includes, or a tube for seeing far away
 scorn n a strong feeling that someone deserves no respect
 scorpion n a small desert animal with a poisonous sting in its tail
 scoundrel n a dishonest man who treats others badly
 scour v to search a place very carefully
 scowl v to look at someone in an angry way
+scram v to go away quickly
 scramble v to move quickly in a hurried way, or to mix things up
 scrap n a small piece of something, or a small fight
 scrape v to remove something with a hard edge, or hurt your skin by rubbing it on something rough
@@ -2167,12 +2618,14 @@ scrutiny n careful and detailed examination
 sculpture n a work of art made from stone, wood or metal
 scum n a very bad or worthless person
 secondary a less important than the main thing, or for pupils aged about 11 to 18
+secrecy n the act of keeping things hidden from others
 sedate v to give someone a drug to make them calm or sleepy
 sedative n a drug that makes you calm or sleepy
 seduce v to tempt someone into sex or into doing something wrong
 seething a extremely angry but trying to hide it
 seize v to take hold of something suddenly and with force
 seizure n a sudden attack of illness that makes the body shake
+seldom r not often
 select v to choose someone or something carefully
 selection n a group of things to choose from, or the act of choosing
 semen n the liquid from a man's body that carries sperm
@@ -2181,20 +2634,27 @@ senile a confused and forgetful because of old age
 senpai n an older student or senior colleague (Japanese)
 sensational a extremely good or exciting, or meant to shock people
 sensei n teacher or master (Japanese)
+sensitivity n the ability to understand feelings, or the state of being easily hurt
 sentiment n a feeling or an opinion based on emotion
 sentimental a showing too much soft emotion, or connected with happy memories
 separation n the state of being apart, or of a married couple living apart
 serene a calm and peaceful
 serenity n the state of being calm and peaceful
 serial a happening one after another in a series, as with a serial killer
+sermon n a religious talk given in church
 serum n a liquid used to cure or prevent an illness, or to make someone tell the truth
 setup n the way something is arranged, or a trick to make someone look guilty
 sever v to cut off completely
 severe a very bad or serious
+severely r very badly or very strictly
 sewer n an underground pipe that carries away waste water
+sexuality n a person's sexual feelings, or who they are attracted to
 shack n a small, badly built house
 shade n an area out of the sun, or a slightly different colour
 shade v to keep the sun or light off something
+shag v to a rude British word for having sex
+shag n a thick carpet, or a haircut with uneven layers
+shaky a trembling, weak or not certain
 shallow a not deep, or not interested in serious things
 shampoo n a liquid soap for washing hair
 shampoo v to wash hair with a liquid soap
@@ -2206,18 +2666,23 @@ shinobi n a ninja (Japanese)
 shithead n a very rude word for a bad or stupid person
 shiver v to shake slightly because of cold or fear
 shoddy a badly made or done
+shortage n a situation where there is not enough of something
 shortcut n a quicker way to go somewhere or do something
+showtime n the time when a performance starts
 shred v to cut or tear something into very small pieces
 shred n a very small piece or amount
 shrewd a quick to understand a situation and use it to your advantage
+shrine n a holy place where people go to pray
 shrug v to raise your shoulders to show you do not know or care
 shuffle v to mix playing cards, or walk without lifting your feet
 shuffle n a mixing of cards or songs, or a slow walk
 shun v to avoid someone on purpose
 shuttle n a bus, train or spacecraft that goes back and forth between two places
 shuttle v to travel back and forth between two places
+sidekick n a person who helps a more important person
 sidewalk n a path for people to walk on beside a road
 siege n surrounding a place with an army to force it to give up
+significance n the importance or meaning of something
 significant a important or large enough to be noticed
 simp n someone too eager to please a person they like (slang)
 sincere a honest and really meaning what you say
@@ -2226,29 +2691,42 @@ sinister a seeming evil or dangerous
 sip v to drink a very small amount at a time
 sip n a very small drink of something
 siren n a loud warning sound made by police cars and ambulances
+skater n a person who moves on ice or on a board with wheels
 skeleton n all the bones of a body
 skeptical a having doubts that something is true
+skid v to slide sideways on a wet or icy road
+skid n a slide on a wet road; "on the skids" means failing
 skunk n a small black and white animal that makes a terrible smell
 slack n freedom from strict treatment, or the loose part of a rope
 slack a loose, or not working hard enough
 slack v to work less hard than you should
 slander n the crime of saying false things to damage someone's name
 slash v to cut something with a quick, violent movement
+slate n a dark grey rock; "a clean slate" means a fresh start
+slate v to plan something for a certain time
 slaughter n the cruel killing of many people or animals
 slaughter v to kill many people or animals cruelly
 slavery n the system of owning people and forcing them to work without pay
+slay v to kill in battle, or in slang, do something extremely well
+slayer n a person who kills, especially monsters
+sled n a small vehicle for sliding over snow
+sled v to slide over snow on a small vehicle
+sleigh n a vehicle pulled over snow by horses or reindeer
 slick a smooth and slippery, or clever but not quite honest
+slimy a wet and slippery in an unpleasant way, or not honest
 sling n a piece of cloth that holds up a broken arm
 sling v to throw something, or hang it over your shoulder
 slippery a smooth or wet, and hard to hold or stand on
 slit v to make a long narrow cut
 slit n a long narrow cut or opening
 slob n a lazy, dirty or untidy person
+slogan n a short phrase used in advertising or politics
 slope n ground that goes up or down
 slope v to go up or down at an angle
 sloppy a careless and untidy
 slot n a narrow opening, or a time set aside for something
 slot v to fit something into a space
+slum n a very poor, crowded and dirty part of a city
 smear v to spread something wet or sticky over a surface, or tell lies to hurt someone
 smear n a dirty mark, or lies told to hurt someone
 smirk v to smile in an unpleasant, too satisfied way
@@ -2256,6 +2734,8 @@ smite v to hit someone very hard, in old stories
 smother v to kill someone by covering their face so they cannot breathe
 smug a annoyingly pleased with yourself
 smuggle v to take something into or out of a country secretly and illegally
+snag n a small problem you did not expect
+snag v to catch on something sharp, or get something before others can
 snail n a small slow animal with a round shell on its back
 snarl v to speak or growl in an angry way, showing your teeth
 snatch v to grab something quickly and suddenly
@@ -2269,7 +2749,10 @@ snitch n a person who secretly tells the police or a teacher what others did
 snobby a thinking you are better than people of a lower social class
 snoop v to look around secretly to find private information
 snore v to breathe loudly through your nose or mouth while you sleep
+snort v to breathe in a drug, or make a noise by blowing air through your nose
+snort n a loud noise made by blowing air through the nose
 soak v to leave something in liquid until it is very wet
+soar v to fly or rise very high
 sob v to cry loudly, with short quick breaths
 sober a not drunk, or serious and thoughtful
 sofa n a long soft seat for two or more people
@@ -2285,11 +2768,16 @@ somewhat r a little, but not very much
 sonar n a machine that finds things under water by using sound
 soothe v to make someone feel calmer, or make pain less
 sophisticated a knowing a lot about fashion and culture, or very advanced
+sophomore n a student in the second year of high school or college in America
 sorcerer n a man who uses magic, often for evil
 sorcery n magic, especially when used for evil
 sordid a immoral, dishonest and unpleasant
 sorrow n great sadness
 sour a having a sharp taste like lemon, or bad-tempered
+southeast n the direction between south and east
+southeast r in the direction between south and east
+southwest n the direction between south and west
+southwest r in the direction between south and west
 souvenir n a thing you keep to remember a place you visited
 sovereign n a king or queen
 spa n a place where people go for massages and beauty treatments
@@ -2307,6 +2795,7 @@ specialty n something a person or place is especially good at
 specimen n a small amount or one example taken for testing
 spectacular a very impressive to look at
 sperm n the male cell that joins with an egg to make a baby
+spicy a with a strong, hot taste
 spinal a connected with the bones down your back
 spine n the row of bones down the middle of your back
 spineless a having no courage
@@ -2319,6 +2808,12 @@ spontaneous a done suddenly, without planning
 spook v to frighten someone suddenly
 spooky a strange and a little frightening, like a ghost story
 sporadic a happening only sometimes and not regularly
+spotlight n a strong light pointed at one person, or a lot of public attention
+spotlight v to make people notice something
+sprout v to start to grow
+sprout n a small round green vegetable like a tiny cabbage
+spur v to make someone act or something happen faster
+spur n a sharp metal wheel on a rider's boot; "spur of the moment" means without planning
 squadron n a group of military planes, ships or soldiers
 squalor n very dirty and unpleasant living conditions
 squander v to waste money, time or a chance
@@ -2334,6 +2829,7 @@ squeal v to make a long, high cry, or to tell the police about someone's crime
 squirm v to twist your body because you are nervous or uncomfortable
 squirt v to push liquid out in a thin fast line
 squirt n a small amount of liquid pushed out, or a rude word for a small person
+stabilize v to make something steady, so it stops getting worse
 stadium n a very large place with rows of seats for watching sports
 stagger v to walk as if you are about to fall
 stagnant a not moving or developing
@@ -2343,18 +2839,24 @@ stalemate n a situation where neither side can win
 stalk v to follow someone secretly and often, in a way that frightens them
 stalker n a person who secretly follows or watches someone again and again
 stall v to delay on purpose, or to suddenly stop working like an engine
+stallion n an adult male horse
+standby n the state of being ready to be used or to go if needed
 starboard n the right side of a ship when you face the front
 startle v to surprise or frighten someone suddenly
 stash n a secret supply of something
 static n noise that spoils a radio, phone or TV signal, or electricity on clothes
 static a not moving or changing
+statistics n facts shown in numbers
 steadfast a firm and loyal, never changing
 steer v to control the direction of a car, ship or conversation
+stem n the long thin part of a plant that holds the flower
+stem v to be caused by something ("stem from")
 stepmother n a woman who marries your father but is not your mother
 stereo n a machine that plays music through two speakers
 stern a very serious and strict
 stew n meat and vegetables cooked slowly in liquid
 stew v to cook slowly in liquid, or sit and worry about something
+steward n a man who looks after passengers on a plane or ship
 stewardess n a woman who looks after passengers on a plane
 sticky a covered with something that stays on your fingers when you touch it
 stiff a hard to bend or move
@@ -2362,6 +2864,7 @@ stifle v to stop something from happening or being expressed
 stifling a too hot or too strict to be comfortable
 stimulate v to make something more active or make someone interested
 stir v to mix a liquid with a spoon, or to cause strong feelings
+stockholder n a person who owns part of a company
 stoic a not showing pain or emotion
 stomp v to walk or step down with very heavy feet
 stool n a seat with no back, or solid waste from the body
@@ -2375,20 +2878,26 @@ streak n a long thin mark, or a series of wins or losses
 strenuous a needing a lot of effort or energy
 strict a demanding that rules are always obeyed
 strictly r in a way that must be obeyed with no exceptions
+stride n a long step; "take it in your stride" means deal with it calmly
+stride v to walk with long steps
 stroke n a sudden illness in the brain that can stop part of the body from moving
 stroll v to walk slowly in a relaxed way
 stubborn a refusing to change your mind even when others disagree
+stuffy a without enough fresh air, or too formal
 stumble v to nearly fall while walking, or to find something by chance
 stump n the short part left after a tree or leg has been cut off
 stump v to ask someone a question that is too hard to answer
 stun v to shock someone so much that they cannot react
 stunning a extremely beautiful or very surprising
 stunt n a dangerous or surprising action done to entertain or get attention
+stutter v to have trouble speaking, repeating the first sound of words
+stutter n a speech problem that makes a person repeat the first sound of words
 subdue v to bring someone under control by force
 submit v to give in to someone's power, or to hand something in
 subpoena n an official order to appear in court
 subside v to become weaker or less strong
 substance n a particular kind of solid, liquid or gas
+substantial a large in amount or importance
 substitute n a person or thing that takes the place of another
 substitute v to use one thing or person instead of another
 subtle a not obvious and therefore hard to notice
@@ -2401,8 +2910,11 @@ suffocate v to die or feel ill because you cannot breathe
 suggestive a making people think of something, often of sex
 suitable a right for a particular person or purpose
 sullen a silent and bad-tempered
+sultan n the ruler of some Muslim countries
+summit n the top of a mountain, or a meeting between leaders of countries
 summon v to order someone to come; call up
 sumptuous a very expensive and impressive
+sundown n the time when the sun goes down
 sunglasses n dark glasses that protect your eyes from the sun
 sunlight n the light from the sun
 sunrise n the time when the sun comes up
@@ -2411,6 +2923,7 @@ superfluous a more than is needed
 superintendent n a person in charge of a building, a school area or police officers
 supermarket n a large shop that sells food and things for the home
 supernatural a caused by magic, ghosts or gods and not explained by science
+superstar n an extremely famous performer or sports player
 superstitious a believing in magic, luck and signs
 supervise v to watch over people or work to make sure all is done right
 supervisor n a person in charge of other workers
@@ -2418,6 +2931,7 @@ supple a able to bend easily
 supposedly r according to what people say, though it may not be true
 suppress v to stop something by force, or to hide a feeling
 surmise v to guess something from what you already know
+surprisingly r in a way that you did not expect
 surrogate n a person or thing that takes the place of another
 survey n a set of questions that asks many people what they think
 survey v to look at or measure an area carefully
@@ -2427,6 +2941,7 @@ sushi n Japanese food made of cold rice, often with raw fish
 suspend v to stop something for a time, or to send someone away from work or school as punishment
 suspension n being sent away from school or work as a punishment
 suspicion n a feeling that someone has done something wrong
+sustain v to keep something going, suffer an injury, or in court, agree with a lawyer's objection
 suture n a stitch used by a doctor to close a wound
 suture v to close a wound with stitches
 swab n a small piece of soft material used to clean a wound or take a test
@@ -2434,6 +2949,8 @@ swab v to clean something or take a test with a small piece of soft material
 swamp n an area of very wet, soft land
 swap v to give one thing and get another in return
 swap n an exchange of one thing for another
+swarm n a large group of insects flying together
+swarm v to move together in a large crowd
 sway v to move slowly from side to side, or to change someone's opinion
 swift a very fast
 swine n a pig, or a very unpleasant person
@@ -2445,6 +2962,8 @@ sympathetic a kind to someone who is hurt or sad
 sympathy n the feeling of being sorry for someone who is suffering
 symphony n a long piece of music for a large orchestra
 symptom n a sign in your body that you are ill
+sync n the state of two things happening at exactly the same time
+sync v to make two devices or things match at the same time
 syndrome n a group of signs that together show an illness
 syrup n a thick sweet liquid
 tacit a understood without being said
@@ -2457,20 +2976,31 @@ tad n a very small amount
 tailor n a person who makes or changes clothes to fit you
 tailor v to make something fit exactly what someone needs
 tame a not dangerous or wild anymore
+tamper v to touch or change something you should not
 tangle v to become twisted together, or get into a fight with someone
 tangle n a twisted mass of hair, string or wires
 tangled a twisted together in an untidy way
 tango n a dramatic dance for two people from Argentina
 tantrum n a sudden outburst of anger, like that of a small child
+tar n a thick black sticky liquid used on roads
+tar v to cover something with a thick black sticky liquid
 tarnish v to damage someone's good name, or to lose shine
+tart n a small open pie with a sweet filling, or a rude word for a woman
+tart a sour in taste, or sharp and unkind
 tasty a having a very good taste
 taunt v to say cruel things to make someone angry or upset
+tavern n an old word for a bar or an inn
 tease v to make fun of someone in a playful or unkind way
 tech n computers and modern machines, or a person who works with them
 technician n a person whose job is to work with special machines or equipment
 tedious a long, slow and boring
 teen n a person between 13 and 19 years old
 teen a connected with people between 13 and 19 years old
+telegraph n an old system for sending messages by wire
+telegraph v to send a message by an old wire system, or show too early what you will do
+telescope n a long tube with glass in it, used to look at the stars
+temp n a person who works in an office for a short time only
+temp v to work somewhere for a short time only
 temperamental a changing mood quickly and often
 temporarily r for a short time only
 tempt v to make someone want something, especially something they should not have
@@ -2488,29 +3018,38 @@ tequila n a strong alcoholic drink from Mexico
 terminal a causing death and impossible to cure
 terminal n the building where a journey by plane, bus or ship begins or ends
 terminate v to end something; in action films, to kill
+terrace n a flat area outside a house where you can sit
 terrify v to frighten someone very badly
 terror n a feeling of extreme fear
 terrorism n the use of violence to frighten people for political reasons
+testicle n one of the two round parts of a man's body that make sperm
 testify v to tell a court what you know about a case
 testimony n what a witness says in court
 text n a message sent by phone, or written words
 text v to send someone a written message by phone
+textbook n a book used to study a school subject
+textbook a done exactly as it should be, like an example in a book
 thankful a pleased and grateful
 theatrics n behaviour that is too emotional and done to get attention
 thee x you, as the object (old-fashioned)
 theft n the crime of stealing
 therapist n a person trained to help people with emotional or physical problems
+thesis n a long piece of writing for a university degree, or an idea to be proved
 thine x yours (old-fashioned)
+thirst n the feeling of needing a drink, or of wanting something badly
 thorough a done carefully, with attention to every detail
 thoroughly r completely, with great care
 thou x you, one person (old-fashioned)
 thread n a very thin string used for sewing, or a line of messages online
 thread v to put a string through a small hole
+thrive v to grow strong or do very well
 throne n the special chair of a king or queen, or their power
 throng n a large crowd of people
 throughout x in every part of something, or during the whole time
 thrust v to push something suddenly and hard
 thug n a violent person, often a criminal
+thump v to hit something with a heavy, dull sound
+thump n a heavy, dull sound
 thwart v to stop a plan from succeeding
 thy x your (old-fashioned)
 tide n the regular rise and fall of the sea, or a change in events
@@ -2521,6 +3060,7 @@ tile n a flat square piece used to cover floors, walls or roofs
 tile v to cover a floor, wall or roof with flat square pieces
 tilt v to lean to one side
 tilt n a position in which one side is higher
+timber n wood used for building
 titty n a rude word for a woman's breast
 toad n an animal like a frog, with dry rough skin
 tobacco n a plant whose dried leaves are smoked in cigarettes and cigars
@@ -2531,6 +3071,7 @@ toll v to ring slowly, as a large bell does
 tomb n a large grave, often built of stone
 tonic n water with bubbles and a bitter taste, or a drink that gives you energy
 toothbrush n a small brush for cleaning your teeth
+toothpaste n the cream you use to clean your teeth
 topic n a subject that people talk or write about
 torch n a stick with fire at one end, carried for light
 torch v to set fire to something on purpose
@@ -2538,6 +3079,7 @@ torment v to make someone suffer very much
 torpedo n an underwater weapon that explodes when it hits a ship
 torrent n a large amount of water or words that comes very fast
 touche x said to admit someone made a good point
+touchy a easily upset, or needing care when you talk about it
 toxic a poisonous, or very harmful to be around
 toxin n a poisonous substance made by a living thing
 tractor n a strong farm vehicle that pulls heavy things
@@ -2546,6 +3088,8 @@ trample v to walk heavily on something and damage it
 tranquil a calm and quiet
 transform v to change something completely
 transgression n an act that breaks a rule or law
+transit n the act of moving people or goods from place to place
+transition n a change from one state to another
 translation n words changed from one language into another
 transmission n the sending of a signal or disease, or the part of a car that changes gears
 transmit v to send a signal or message, or pass on a disease
@@ -2565,6 +3109,7 @@ tremendous a very great in size, amount or quality
 trench n a long deep hole dug in the ground, often by soldiers
 trepidation n fear about something that is going to happen
 trespass v to go onto someone's land without permission
+triad n a secret Chinese criminal group, or a group of three
 triangle n a shape with three sides
 tribe n a group of families who share the same culture and leaders
 tribute n something you do or say to show respect for someone
@@ -2576,19 +3121,34 @@ trivial a not important or serious
 troll n an ugly creature in stories, or a person who posts to upset others online
 troll v to write things online to make people angry
 trooper n a police officer or a soldier of low rank
+tropical a from or like the hottest parts of the world
 trousers n clothes that cover each leg separately
 trout n a river fish that people eat
 truce n an agreement between enemies to stop fighting for a time
 trumpet n a metal musical instrument that you blow
 trumpet v to announce something loudly and proudly
 tuck v to push something into a small or safe place so it stays neat
+tug v to pull something hard and quickly
+tug n a hard quick pull, or a small strong boat that pulls ships
 tuition n the money paid for lessons at a college
+tumble v to fall and roll over
+tumble n a sudden fall
+tummy n a child's word for stomach
 tumor n a lump of cells growing in the body where it should not
 tumult n great noise and confusion
+turd n a rude word for a piece of solid body waste
 turf n short thick grass, or an area that a gang says it controls
 turmoil n a state of great confusion and worry
 tutor n a teacher who gives private lessons
 tutor v to give someone private lessons
+tux n a black suit with a bow tie, worn at formal events
+tuxedo n a black suit with a bow tie, worn at formal events
+twilight n the time just after the sun goes down, when there is a little light
+twinkle v to shine with a light that keeps changing, like a star
+twinkle n a light that keeps changing, or a happy look in the eyes
+twitch v to make a small sudden movement you cannot control
+twitch n a small sudden movement you cannot control
+typewriter n an old machine with keys that print letters on paper
 tyranny n cruel and unfair rule by someone with total power
 tyrant n a ruler who uses power in a cruel and unfair way
 tyre n the rubber ring around the wheel of a car
@@ -2605,11 +3165,19 @@ underestimate v to think someone or something is weaker or less important than t
 undermine v to slowly make someone or something weaker
 underwater a below the surface of the water
 underwater r below the surface of the water
+underworld n the world of criminals, or the place of the dead in old stories
 undo v to open something that is tied, or remove the effect of something done
+undoubtedly r certainly
+unemployed a without a job
+unemployment n the state of not having a job
 unhinged a mentally unstable
+unicorn n an animal in stories, like a white horse with one horn
+unidentified a not known or not named
 universal a true for or shared by everyone in the world
+unleash v to let something powerful go free
 unload v to take things off a truck or ship, or out of a car
 unprecedented a never having happened before
+unpredictable a changing in a way you cannot know before
 unreasonable a not fair, or asking for too much
 unruly a hard to control
 unscathed a not hurt at all
@@ -2618,6 +3186,8 @@ unwarranted a not deserved or without good reason
 upgrade v to change to something newer or better
 upgrade n a newer or better version of something
 uphold v to support or defend a law or decision
+upright r straight up, not lying or bent
+upright a standing straight up, or honest
 uproar n a lot of noise and anger from many people
 uptight a nervous and unable to relax
 uptown r in or to the northern or richer part of a city
@@ -2649,6 +3219,7 @@ variety n many different types of something
 various a several different kinds of
 vase n a container for cut flowers
 vast a extremely large
+veal n meat from a very young cow
 vegetarian n a person who does not eat meat
 vegetarian a without any meat
 veil n a thin cloth that covers a woman's face
@@ -2660,6 +3231,8 @@ venomous a producing poison, or full of hate
 vent v to express strong anger or other feelings
 venture n a new activity or business that involves risk
 verdict n the decision a jury makes in court about whether someone is guilty
+verge n the point where something is about to happen ("on the verge of")
+verge v to be very close to being something
 verify v to check that something is true
 vermin n small animals or people seen as harmful and disgusting
 versatile a able to do many different things
@@ -2671,6 +3244,7 @@ veteran n a person who was a soldier, or who has done something for many years
 vex v to annoy or worry someone
 viable a able to work or succeed
 vibe n the feeling you get from a person or place
+vibration n a very fast shaking movement
 vicious a violent, cruel and wanting to hurt
 videotape n a plastic case of tape used to record film
 videotape v to record something on film with a camera
@@ -2683,6 +3257,8 @@ villa n a large house, often with a garden, for holidays
 villain n the bad person in a story
 vindicate v to prove that someone was right or not guilty
 vindictive a wanting to hurt someone who has hurt you
+vine n a plant that climbs, such as one that grapes grow on
+vineyard n a piece of land where grapes are grown for wine
 violate v to break a law, promise or rule, or to treat something without respect
 violation n an action that breaks a rule, law or agreement
 violin n a small wooden instrument with four strings, held under the chin
@@ -2694,18 +3270,24 @@ visa n an official mark in a passport that lets you enter a country
 visible a able to be seen
 visual a connected with seeing
 vital a extremely important or necessary for life
+vitals n signs such as heart rate and temperature that show how a body is working
 vitamin n something in food, or a pill, that keeps your body healthy
+vocal a connected with the voice, or saying what you think loudly
+vocal n the sung part of a song
 void n a large empty space, or a feeling of emptiness
 voila x there it is; said when showing a result
 volatile a likely to change suddenly and become dangerous
 volcano n a mountain that can throw out hot melted rock
 vomit v to bring food back up from the stomach through the mouth
 voodoo n a religion that some people connect with magic and curses
+vouch v to say that you know someone can be trusted ("vouch for")
 vow n a serious promise
 voyage n a long journey by ship or in space
 vulgar a rude and not polite, often about sex
 vulnerable a easily hurt, attacked or influenced
 vulture n a large bird that eats dead animals
+wacko n a crazy person
+wacky a funny in a strange and silly way
 waffle n a flat crisp cake with a pattern of squares, eaten with syrup
 waffle v to talk a lot without saying anything important
 wage n money paid for work, usually by the hour or week
@@ -2714,8 +3296,12 @@ wager n an agreement to risk money on a result
 wages n the money paid for work
 wail v to make a long, loud, sad cry
 waist n the middle part of your body, where you wear a belt
+wallpaper n decorated paper for walls, or the picture behind the icons on a screen
+wallpaper v to cover walls with decorated paper
+walnut n a nut with a hard round shell
 waltz n a smooth dance for two people
 waltz v to walk in or out as if you own the place
+wand n a thin stick used to do magic
 warden n the person in charge of a prison
 wardrobe n a tall cupboard for clothes, or all the clothes someone has
 warehouse n a large building where goods are stored
@@ -2731,7 +3317,12 @@ wealth n a large amount of money or property
 weary a very tired
 weasel n a small thin animal, or a person who is not honest
 weasel v to get out of doing something in a dishonest way
+weave v to make cloth or baskets by crossing threads, or move between things
+weave n false hair added to someone's own hair, or a pattern of crossed threads
 website n a set of pages on the internet
+wedge n a piece that is thick at one end and thin at the other
+wedge v to push something tightly into a narrow space
+weenie n a small sausage, or a weak person
 weep v to cry quietly because you are very sad
 weirdo n a strange person
 werewolf n a person in stories who becomes a wolf at full moon
@@ -2748,6 +3339,8 @@ whilst x during the time that; while
 whim n a sudden wish to do something without a good reason
 whimper v to make small, weak crying sounds
 whine v to complain in an annoying, sad voice
+whir v to make a low continuous sound, like a machine or wings
+whir n a low continuous sound, like a machine or wings make
 whisky n a strong brown alcoholic drink
 whither x to what place (old-fashioned)
 whiz n a person who is extremely good at something
@@ -2760,17 +3353,24 @@ wiggle v to move with small quick movements from side to side
 wiggle n a small quick movement from side to side
 wily a clever at getting what you want by tricks
 wimp n a weak person who is easily afraid
+windshield n the large front window of a car
 wink v to close one eye quickly as a friendly or secret sign
 wink n a quick close of one eye as a friendly or secret sign
 wisdom n the ability to make good decisions because of experience
 wit n the ability to say clever and funny things
 withdraw v to take something back, or to move away from a place or activity
+withdrawal n the act of taking money out or moving back, or the sickness when you stop a drug
 wither v to become weak and dry and begin to die
 withhold v to refuse to give someone something, such as information
 witty a clever and funny with words
 wizard n a man with magic powers
 woe n great sadness or trouble
+womb n the part of a woman's body where a baby grows
 wooden a made of wood
+wool n the soft hair of sheep, used to make warm clothes
+workshop n a place where things are made or repaired, or a class where you learn by doing
+worldwide a in all parts of the earth
+worldwide r in all parts of the earth
 worship v to pray to a god, or to love and admire someone too much
 worthless a having no value or use
 worthwhile a good enough to be worth the time or money
@@ -2779,6 +3379,7 @@ wreak v to cause great damage or harm
 wrench v to pull or twist something suddenly and hard
 wrestle v to fight by holding and throwing someone, or to struggle with a problem
 wretch n a very unlucky or a very bad person
+wretched a very unhappy or very bad
 wrinkle n a line in the skin or a fold in cloth
 wrinkle v to get lines or folds in it
 wry a showing that you find a bad situation slightly funny
@@ -2790,8 +3391,13 @@ yield v to give up or give way
 yikes x said when shocked or alarmed
 yoga n exercises that stretch the body and calm the mind
 yokai n spirits and monsters in Japanese folklore
+yonder r over there (old-fashioned)
+youngster n a child or young person
 yummy a tasting very good
+zap v to hit or destroy something with electricity or a ray
 zealot n a person with extreme beliefs, often about religion
 zealous a very enthusiastic, sometimes too much
+zipper n two rows of metal teeth that close clothes or bags
+zipper v to close clothes or a bag with two rows of metal teeth
 zombie n a dead person in stories who walks again and attacks people
 zoom v to go somewhere very fast, or make a picture look closer
