@@ -21,6 +21,8 @@
   .found .word { font: 700 21px/1.2 var(--display); }
   .found button { padding: 6px 12px; }
   .found .dim { font-size: 14px; }
+  #reports { background: var(--panel); border-radius: 12px; padding: 14px; }
+  #reports .dim { font-size: 14px; }
   #library { padding: 12px; font-size: 16px; }
   #check, #guide { padding: 6px 8px; }
 </style>
@@ -35,6 +37,11 @@
   <div class="group">
     <form id="search"><input id="query" type="search" placeholder="Look up any word" aria-label="Look up any word" autocomplete="off" spellcheck="false"><button>Look up</button></form>
     <div id="result" aria-live="polite"></div>
+  </div>
+  <div id="reports" class="group" hidden>
+    <p id="reports-text" class="name" role="status"></p>
+    <p id="reports-note" class="dim"></p>
+    <div class="row"><button id="reports-yes"></button><button id="reports-no" class="quiet"></button></div>
   </div>
   <div class="group"><button id="library" class="main"></button><div class="row"><button id="check" class="quiet"></button><button id="guide" class="quiet">Shortcut keys</button></div></div>
 </main>

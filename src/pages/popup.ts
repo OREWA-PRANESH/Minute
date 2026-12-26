@@ -1,4 +1,5 @@
 import type { Card, WordRecord } from '../shared/types.ts';
+import { reportPage, type Report } from '../shared/report.ts';
 import { $, bindChoice, bindSites, el, getSettings, getWords, roundLevel, saveSettings, send } from './common.ts';
 import { drawScene } from './scene.ts';
 
@@ -14,6 +15,32 @@ async function showStatus(enabled: boolean) {
     : last && Date.now() - last < 60_000 ? 'Reading the subtitles on this page.'
     : builtIn || $<HTMLInputElement>('sites').checked ? `No subtitles seen in this tab yet. Turn on English subtitles in the player${/crunchyroll\.com\/(.+\/)?watch\//.test(url) ? ', or reload the page if it was open before you added MeanIt' : ''}.`
     : 'MeanIt is not on for this site yet. Turn this on to use it on every video site.';
+}
+
+/** Meanings flagged on the card. First those still to send; then the question whether they were posted, as MeanIt cannot see that. */
+async function showReports() {
+  const all = Object.entries(await chrome.storage.local.get(null)).filter(([k]) => k.startsWith('r:')) as [string, Report][];
+  const fresh = all.filter(([, r]) => !r.opened).sort((a, b) => a[1].at - b[1].at), list = fresh.length ? fresh : all, keys = list.map(([k]) => k);
+  const forget = async () => { await chrome.storage.local.remove(keys); await showReports(); };
+  const mark = (some: [string, Report][], opened: boolean) => chrome.storage.local.set(Object.fromEntries(some.map(([k, r]) => [k, { ...r, opened }])));
+  const say = (text: string, note: string, yes: string, no: string) => { $('reports-text').textContent = text; $('reports-note').textContent = note; $('reports-yes').textContent = yes; $('reports-no').textContent = no; };
+  $('reports').hidden = !list.length;
+  if (!list.length) return;
+  const many = list.length > 1;
+  if (fresh.length) {
+    say(`${list.length} wrong meaning${many ? 's' : ''} to report`, 'You can check it on GitHub before you post it. Needs a free GitHub account.', 'Report on GitHub', many ? 'Delete them' : 'Delete it');
+    $('reports-yes').onclick = async () => {
+      const { url, count } = reportPage(list.map(([, r]) => r), chrome.runtime.getManifest().version);
+      await mark(list.slice(0, count), true);
+      await showReports();
+      void chrome.tabs.create({ url });
+    };
+    $('reports-no').onclick = forget;
+  } else {
+    say(`Did you post your report${many ? 's' : ''}?`, 'MeanIt cannot see this, so it keeps them until you answer.', 'Yes, posted', 'No, not yet');
+    $('reports-yes').onclick = forget;
+    $('reports-no').onclick = async () => { await mark(list, false); await showReports(); };
+  }
 }
 
 async function main() {
@@ -36,6 +63,7 @@ async function main() {
   $('check').textContent = settings.levelChecked ? `Level: ${roundLevel(settings.level)} words` : 'Check my level';
   $('check').onclick = () => open('welcome.html');
   $('guide').onclick = () => open('welcome.html?guide');
+  await showReports();
   await showStatus(settings.enabled);
 
   $('search').onsubmit = async (e) => {

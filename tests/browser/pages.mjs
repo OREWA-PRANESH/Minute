@@ -108,9 +108,30 @@ await t.step('popup switches save', async () => {
   await popup.evaluate(() => document.querySelector('input[name=amount][value=more]').click());
   await until(async () => (await stored('settings')).amount === 'more', 'amount');
 });
+await t.step('popup sends the reported meanings to GitHub, and forgets them only when told', async () => {
+  const report = (word, at) => ({ [`r:${word}|Wrong.`]: { word, pos: 'noun', def: 'Wrong.', line: `The ${word} was there.`, at } });
+  const kept = () => worker.evaluate(() => chrome.storage.local.get(null).then((all) => Object.keys(all).filter((k) => k.startsWith('r:'))));
+  assert.equal(await popup.$eval('#reports', (e) => e.hidden), true, 'nothing to send yet');
+  await worker.evaluate((r) => chrome.storage.local.set(r), { ...report('sage', 1), ...report('slick', 2) });
+  const p = await open('popup', 348, 640);
+  await until(async () => /^2 wrong meanings/.test(await text(p, '#reports-text')), 'count');
+  await p.screenshot({ path: `${shots}/popup-reports.png` });
+  const urls = await p.evaluate(async () => { const urls = []; chrome.tabs.create = async ({ url }) => { urls.push(url); }; window.close = () => {}; document.getElementById('reports-yes').click(); await new Promise((r) => setTimeout(r, 400)); return urls; });
+  assert.equal(urls.length, 1); const url = new URL(urls[0]);
+  assert.equal(url.origin + url.pathname, 'https://github.com/OREWA-PRANESH/MeanIt/issues/new');
+  assert.match(url.searchParams.get('body'), /sage \(noun\)[\s\S]*The slick was there\.[\s\S]*MeanIt \d+\.\d+\.\d+/);
+  assert.equal((await kept()).length, 2, 'kept until the viewer says they were posted');
+  assert.match(await text(p, '#reports-text'), /^Did you post/);
+  await p.screenshot({ path: `${shots}/popup-posted.png` });
+  await p.click('#reports-no'); await until(async () => /^2 wrong meanings/.test(await text(p, '#reports-text')), 'ready to send again');
+  await p.evaluate(() => document.getElementById('reports-yes').click()); await until(async () => /^Did you post/.test(await text(p, '#reports-text')), 'asked again');
+  await p.click('#reports-yes'); await until(async () => (await kept()).length === 0, 'forgotten');
+  await until(() => p.$eval('#reports', (e) => e.hidden), 'row gone');
+  await p.close();
+});
 await worker.evaluate(() => chrome.storage.local.set({
-  'w:loathe': { status: 'saved', pos: 'verb', def: 'find repugnant', rank: 7632, line: 'I have always loathed the winters in this place.', source: 'The Siege of Winter - Episode 4', url: 'https://www.youtube.com/watch?v=x', at: Date.now() - 1000, shift: 0 },
-  'w:grovel': { status: 'saved', pos: 'verb', def: 'show submission or fear', rank: 9000, line: '- <b>Stop</b> grovelling, "please".', source: 'x', url: 'javascript:alert(1)', at: Date.now() - 2000, shift: 0 },
+  'w:loathe': { status: 'saved', pos: 'verb', def: 'find repugnant', rank: 7632, line: 'I have always loathed the winters in this place.', source: 'The Siege of Winter - Episode 4', url: 'https://www.youtube.com/watch?v=x', at: Date.now() - 60_000, shift: 0 },
+  'w:grovel': { status: 'saved', pos: 'verb', def: 'show submission or fear', rank: 9000, line: '- <b>Stop</b> grovelling, "please".', source: 'x', url: 'javascript:alert(1)', at: Date.now() - 120_000, shift: 0 },
   'w:deem': { status: 'known', pos: 'verb', def: 'keep in mind as a view', rank: 6000, line: '', source: '', url: '', at: Date.now(), shift: 0 },
 }));
 const lib = await open('library');
