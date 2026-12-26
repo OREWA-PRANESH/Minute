@@ -50,6 +50,13 @@ button:hover::after, button:focus-visible::after { opacity: 1; transform: none; 
 /* The practice card in the guide points at the button to press. */
 [data-hint=save] .save, [data-hint=know] .know, [data-hint=undo] .undo { animation: hint 1.4s infinite; }
 .def { margin: .3em .35em 0 0; font-size: .97em; line-height: 1.42; text-wrap: pretty; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.card:has(.report) .def { margin-right: 1.7em; }
+.report { position: absolute; right: .5em; bottom: .5em; width: 1.7em; height: 1.7em; background: none; opacity: .5; }
+.report svg { width: .95em; height: .95em; }
+.card:hover .report, .report:focus-visible, .report[aria-pressed=true] { opacity: 1; }
+.report[aria-pressed=true]:not(:hover) { color: #ffd84a; }
+.report[aria-pressed=true] svg { fill: currentColor; }
+.keys .report { display: none; }
 .done { display: flex; align-items: center; justify-content: space-between; gap: .6em; font-size: .97em; margin-bottom: -.2em; }
 @keyframes arrive { from { opacity: 0; transform: translateY(-.6em) scale(.96); } }
 @keyframes pop { from { transform: scale(.4); } }

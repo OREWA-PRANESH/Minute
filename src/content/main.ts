@@ -1,6 +1,7 @@
 import { Overlay } from './overlay.ts';
 import { SubtitleReader } from './subtitles.ts';
 import { keyFor } from '../shared/card.ts';
+import { reportKey, type Report } from '../shared/report.ts';
 import { DEFAULTS, type Card, type Request, type Settings, type WordRecord } from '../shared/types.ts';
 
 declare global { interface Window { __meanit?: () => void } }
@@ -37,6 +38,10 @@ async function start() {
       });
     },
     longer(word, line) { marks = marks.then(() => send({ type: 'longer', word, line })); },
+    report({ word, pos, def }, line, on) {
+      const key = reportKey(word, def), report: Report = { word, pos, def, line, at: Date.now() };
+      marks = marks.then(() => (on ? chrome.storage.local.set({ [key]: report }) : chrome.storage.local.remove(key))).catch(() => { if (!chrome.runtime?.id) stop(); });
+    },
     async moved(x, y) {
       const { settings: s } = await chrome.storage.local.get('settings');
       await chrome.storage.local.set({ settings: { ...DEFAULTS, ...s as object, x, y } });

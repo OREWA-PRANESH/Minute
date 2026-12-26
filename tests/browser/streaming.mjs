@@ -171,6 +171,26 @@ await t.step('the keys leave typing alone, and reach the page when no card is up
   await page.keyboard.press('KeyB');
   assert.equal(await page.evaluate(() => window.keys), keys + 1);
 });
+await t.step('the flag reports a wrong meaning, a second click takes it back, and the word is not marked', async () => {
+  await say('Such an insidious plan.');
+  const { def } = await waitWord(page, 'insidious'), key = `r:insidious|${def}`, clicks = await page.evaluate(() => window.playerClicks);
+  await page.screenshot({ path: `${shots}/flag.png`, clip: { x: 880, y: 0, width: 400, height: 240 } });
+  await click('insidious', '.report');
+  const r = await until(() => stored(key), 'report kept');
+  assert.equal(r.word, 'insidious'); assert.equal(r.pos, 'adjective'); assert.equal(r.def, def); assert.equal(r.line, 'Such an insidious plan.');
+  assert.deepEqual(Object.keys(r).sort(), ['at', 'def', 'line', 'pos', 'word'], 'nothing about the page or the viewer');
+  await page.screenshot({ path: `${shots}/flagged.png`, clip: { x: 880, y: 0, width: 400, height: 240 } });
+  await click('insidious', '.report'); await until(async () => !(await stored(key)), 'taken back');
+  await say('Such an insidious plan. And so simple.'); // the rest of the line arrives after the report
+  await click('insidious', '.report'); await until(async () => (await stored(key))?.line === 'Such an insidious plan. And so simple.', 'whole line');
+  await say('Such an insidious plan. And so simple. My compliments.');
+  await until(async () => /compliments/.test((await stored(key)).line), 'the rest of the line');
+  await page.keyboard.press('KeyB'); await until(async () => (await stored('w:insidious'))?.status === 'saved', 'saved as well');
+  assert.equal(await page.evaluate(() => document.querySelector('[data-meanit-overlay]').shadowRoot.querySelector('.report').getAttribute('aria-pressed')), 'true', 'still reported');
+  assert.equal(await page.evaluate(() => window.playerClicks), clicks);
+  await page.keyboard.press('KeyX');
+  await until(async () => (await cards(page)).length === 0, 'closed');
+});
 await t.step('Alt+K from earlier versions still works', async () => {
   await say('She is so tenacious.');
   await waitWord(page, 'tenacious');

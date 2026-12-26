@@ -1,15 +1,17 @@
 import css from './overlay.css';
-import { cardFontSize, fillCard, fillKnown, SHADES, type CardButton, type CardKey } from '../shared/card.ts';
+import { addFlag, cardFontSize, fillCard, fillKnown, SHADES, type CardButton, type CardKey } from '../shared/card.ts';
 import type { Card, Settings, Status } from '../shared/types.ts';
 
-/** was: whether the word was saved before this card. changed: when a button was last pressed, to undo the latest first. */
-interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean; was: boolean; changed: number }
+/** was: whether the word was saved before this card. changed: when a button was last pressed, to undo the latest first. reported: its meaning was flagged as wrong. */
+interface Item { card: Card; line: string; el: HTMLElement; left: number; done: boolean; was: boolean; changed: number; reported: boolean }
 
 export interface OverlayEvents {
   /** back: the word is again as it was before this card. */
   mark(card: Card, status: Status | null, line: string, back: boolean): void;
   /** More of the line has arrived since the word was marked. */
   longer?(word: string, line: string): void;
+  /** The meaning is wrong, or on second thought it is not. Without this, the card has no flag. */
+  report?(card: Card, line: string, on: boolean): void;
   moved(x: number, y: number): void;
 }
 
@@ -72,7 +74,7 @@ export class Overlay {
     for (const card of cards.slice(0, maxCards)) {
       const same = this.items.find((i) => i.card.word === card.word && !i.done);
       if (same) { same.left = seconds * 1000; continue; }
-      const item: Item = { card, line, el: document.createElement('div'), left: seconds * 1000, done: false, was: card.saved, changed: 0 };
+      const item: Item = { card, line, el: document.createElement('div'), left: seconds * 1000, done: false, was: card.saved, changed: 0, reported: false };
       this.render(item);
       this.items.unshift(item);
       this.stack.prepend(item.el);
@@ -92,6 +94,7 @@ export class Overlay {
       if (line === i.line || !line.startsWith(i.line)) continue;
       i.line = line;
       if (i.changed) this.events.longer?.(i.card.word, line);
+      if (i.reported) this.events.report?.(i.card, line, true);
     }
   }
 
@@ -140,6 +143,7 @@ export class Overlay {
       const { save, other } = fillCard(el, card, changed);
       save.addEventListener('click', () => this.change(item, !card.saved));
       if (changed) undo = other; else other.addEventListener('click', () => this.change(item, card.saved, true));
+      if (this.events.report) addFlag(el, item.reported).addEventListener('click', () => this.report(item));
     }
     undo?.addEventListener('click', () => this.change(item, item.done ? card.saved : was));
   }
@@ -154,6 +158,14 @@ export class Overlay {
     this.render(item);
     this.showKeys();
     this.place();
+  }
+
+  private report(item: Item) {
+    item.reported = !item.reported;
+    item.left = Math.max(item.left, TIME_TO_UNDO);
+    this.events.report?.(item.card, item.line, item.reported);
+    this.render(item);
+    this.showKeys();
   }
 
   private remove(item: Item, now = false) {
