@@ -97,7 +97,7 @@ The browser tests run on Windows. On other systems, set `CHROMIUM` and `FFMPEG` 
 - `src/pages`: level check, popup, vocabulary and settings
 - `site`: the landing page. The build puts it in `docs/`. It is a flight through a city drawn with WebGL; `site/classic` is the earlier version
 - `motion`: the 22-second ad, drawn frame by frame from code. `finish.sh` says how to make it. It is left out of the download above
-- `data-src/meanings.txt`: about 1,560 meanings written for MeanIt, shown before the dictionary's own
+- `data-src/meanings.txt`: the meanings written for MeanIt (about 3,560 words), shown before the dictionary's own
 
 **The easiest way to help is a better meaning.** Add or change a line in `data-src/meanings.txt`, run `npm run data` and `npm run build`, and open a pull request. Include the rebuilt `dist` and `docs` folders.
 

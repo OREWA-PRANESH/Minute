@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "MeanIt: subtitle word meanings",
   "short_name": "MeanIt",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Explains the difficult words in your subtitles in a small see-through card, so you never have to pause and search.",
   "minimum_chrome_version": "120",
   "permissions": ["storage", "scripting"],
