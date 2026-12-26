@@ -11,6 +11,7 @@ const ICONS = {
   forward: 'M9.5 5.5 16 12l-6.5 6.5',
   remove: 'M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10.5 11v4.8M13.5 11v4.8',
   close: 'M6.5 6.5l11 11M17.5 6.5l-11 11',
+  report: 'M6.5 20.5V4.5M6.5 5h11l-2.6 4 2.6 4h-11',
   move: 'M12 3v18M3 12h18M9.4 5.6 12 3l2.6 2.6M9.4 18.4 12 21l2.6-2.6M5.6 9.4 3 12l2.6 2.6M18.4 9.4 21 12l-2.6 2.6',
 };
 export type Icon = keyof typeof ICONS;
@@ -66,6 +67,14 @@ export function fillCard(el: HTMLElement, card: Pick<Card, 'word' | 'pos' | 'def
   top.append(make('span', card.word.length > 14 ? 'word long' : 'word', card.word), make('span', 'pos', card.pos), marks);
   el.replaceChildren(top, make('p', 'def', card.def));
   return { save, other };
+}
+
+/** Adds the small flag for a wrong meaning, in the corner under the marks. It has no key, because it is needed far less often. */
+export function addFlag(el: HTMLElement, reported: boolean) {
+  const flag = iconButton('report', reported ? 'Reported. Send it from the MeanIt menu' : 'Wrong meaning?');
+  flag.setAttribute('aria-pressed', String(reported));
+  el.append(flag);
+  return flag;
 }
 
 /** The short note that replaces a card once its word is marked as known. */
